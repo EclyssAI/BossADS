@@ -257,7 +257,7 @@ function render(t) {
   $('bezel').style.opacity = E.softLand(clamp((t - 5.4) / 0.35));
   $('bezel').style.transform = `scale(${lerp(1.06, 1, E.softLand(clamp((t - 5.4) / 0.5)))})`;
   // screen goes paper at max occlusion (camera is whipping in) -> becomes the end card
-  $('endscreen').style.transform = `translateY(${-102 * (1 - E.hardExit(clamp((t - 7.95) / 0.35)))}%)`;
+  $('endscreen').style.transform = `translateY(${-102 * (1 - E.hardExit(clamp((t - 8.0) / 0.4)))}%)`;  // the sheet lands ON the hit (8.40)
 
   /* strip: drops away after the cut */
   const sx = E.accelExit(clamp((t - 3.3) / 0.45));
