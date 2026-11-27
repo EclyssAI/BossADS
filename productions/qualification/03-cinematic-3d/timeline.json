@@ -31,11 +31,11 @@
   },
   {
    "t": 6.7,
-   "shot": "tilt de zenital para frontal acompanhando o quadro que sobe e vira 9:16"
+   "shot": "tilt de zenital para frontal; atravessa até o corte 9:16 ocupar ~90% da tela (vira o Reel)"
   },
   {
    "t": 8.4,
-   "shot": "órbita lenta -26° em ângulo heroico; logo se monta (hit)"
+   "shot": "recua em órbita -26° revelando a marca que se monta (hit)"
   }
  ],
  "lighting": {
@@ -112,13 +112,20 @@
    ]
   ],
   "fade_out": 1.4,
-  "gain_db": -6
+  "gain_db": -6,
+  "duck": [
+   [
+    0.0,
+    4.55,
+    -5
+   ]
+  ]
  },
  "sfx": [
   {
    "t": 0.0,
    "type": "tick",
-   "gain_db": -23,
+   "gain_db": -27,
    "pitch": 0.8
   },
   {
@@ -131,31 +138,31 @@
   {
    "t": 0.667,
    "type": "tick",
-   "gain_db": -23,
+   "gain_db": -27,
    "pitch": 0.8500000000000001
   },
   {
    "t": 1.333,
    "type": "tick",
-   "gain_db": -23,
+   "gain_db": -27,
    "pitch": 0.9
   },
   {
    "t": 2.0,
    "type": "tick",
-   "gain_db": -23,
+   "gain_db": -27,
    "pitch": 0.9500000000000001
   },
   {
    "t": 2.667,
    "type": "tick",
-   "gain_db": -23,
+   "gain_db": -27,
    "pitch": 1.0
   },
   {
    "t": 3.333,
    "type": "tick",
-   "gain_db": -23,
+   "gain_db": -27,
    "pitch": 1.05
   },
   {

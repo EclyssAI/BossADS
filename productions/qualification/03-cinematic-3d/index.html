@@ -14,7 +14,7 @@ canvas#gl{position:absolute;left:0;top:0}
 #t2 b{color:#ff795f;font-weight:400}
 #wm{top:150px;font-size:118px}
 #wm b{color:#ff795f;font-weight:400}
-#tag{top:1760px;font:700 46px Inter;letter-spacing:-.01em}
+#tag{top:318px;font:700 52px Inter;letter-spacing:-.01em}
 #vig{position:absolute;inset:0;z-index:4;background:radial-gradient(120% 80% at 50% 48%,transparent 55%,rgba(5,4,8,.65) 100%)}
 #grain{position:absolute;inset:0;z-index:6;mix-blend-mode:overlay;opacity:.13;transform-origin:0 0}
 </style>
@@ -130,7 +130,7 @@ composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.26, 0.55, 0.9));
 
 let TX;
 const ready = makeTextures().then((tx) => { TX = tx;
-  ground.material.map = tx.paper; ground.material.color.set('#b9b2c8'); ground.material.needsUpdate = true;
+  ground.material.map = tx.paper; ground.material.color.set('#e2dcef'); ground.material.needsUpdate = true;
   for (let i = 0; i < NF; i++) { const hero = i === P;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.8), new THREE.MeshStandardMaterial({ map: hero ? tx.hero : tx.land[i % 8], roughness: 0.42, emissive: '#ffffff', emissiveMap: hero ? tx.hero : tx.land[i % 8], emissiveIntensity: 0.22 }));
     m.receiveShadow = true; m.castShadow = true; base.add(m); frames.push(m); }
@@ -148,10 +148,12 @@ function camAt(t) {
     const fov = track(t, [[0, 40], [4.3, 34, E.cameraIO], [6.7, 32, E.cameraIO]]);
     return { pos, look, roll, fov };
   }
-  const a = THREE.MathUtils.degToRad(lerp(0, -26, E.cameraIO(clamp((t - 6.7) / 1.7))) + lerp(0, -4, clamp((t - 8.4) / 1.6)));
-  const R = lerp(12.6, 11.2, E.cameraIO(clamp((t - 6.7) / 1.7))) - 0.35 * clamp((t - 8.4) / 1.6);
-  const y = lerp(3.2, 1.9, E.cameraIO(clamp((t - 6.7) / 1.7)));
-  return { pos: [PEAK.x + Math.sin(a) * R, y, Math.cos(a) * R], look: [PEAK.x, 2.35, 0], roll: lerp(0, -1.2, clamp((t - 6.7) / 3)), fov: 32 };
+  // push THROUGH to feed scale: the cut fills ~90 % of the frame (it becomes the Reel), then pull back to reveal the mark
+  const a = THREE.MathUtils.degToRad(lerp(0, -8, E.cameraIO(clamp((t - 6.7) / 0.9))) + lerp(0, -18, E.cameraIO(clamp((t - 8.15) / 0.75))));
+  const R = track(t, [[6.7, 12.6], [7.55, 6.15, E.softLand], [8.15, 5.95, E.cruise], [8.9, 11.4, E.cameraIO], [10, 11.0, E.cruise]]);
+  const y = track(t, [[6.7, 3.2], [7.55, 2.75, E.softLand], [8.15, 2.75], [8.9, 1.95, E.cameraIO]]);
+  const ly = track(t, [[6.7, 2.35], [7.55, 2.72, E.softLand], [8.15, 2.72], [8.9, 2.3, E.cameraIO]]);
+  return { pos: [PEAK.x + Math.sin(a) * R, y, Math.cos(a) * R], look: [PEAK.x, ly, 0], roll: lerp(0, -1.2, clamp((t - 8.15) / 1.8)), fov: 32 };
 }
 
 function render(t) {
