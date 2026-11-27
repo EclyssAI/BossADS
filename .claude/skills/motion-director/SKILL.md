@@ -17,7 +17,9 @@ Read only what the task needs (token economy): this file → the one reference y
 6. **No dead frames.** Holds only after a payoff (0.5–1.0 s) or a designed breath; end card ≤ 1.4 s; last frame visible and alive.
 7. **Sound is designed, not wallpaper.** 1–3 hand-picked hits tied to visible events; clear the bed before the biggest move; −14 LUFS, ≤ −1 dBTP. → `references/07-sound.md`
 8. **Never self-certify.** Gates come from `tools/qa.py`; scores come from the independent `md-qa-reviewer` agent with evidence. Gates ≠ quality ≠ virality.
-9. Do not alter client SaaS code, publish, or hire paid services. Ask before any spend.
+9. **Never end on a hard cut**: the last 0.5 s keeps moving and the score resolves with a tail (gate G8); loop seam back to frame 0 when possible.
+10. Narrated films: VO drives the picture; karaoke captions of the VO in the product's caption style (`references/12-narration-ui-viral.md`).
+11. Do not alter client SaaS code, publish, or hire paid services. Ask before any spend (ElevenLabs credits included: check usage first).
 
 ## Flow (always in this order)
 1. **Intake** the brief (Marketing Intelligence format → `templates/BRIEF.md`). Missing inputs: pick sensible defaults and say so.
@@ -40,8 +42,9 @@ Read only what the task needs (token economy): this file → the one reference y
 | `tools/render.mjs` | Playwright → FFmpeg; `--sub 6` motion blur, `--jobs 3`, `--webgl`, `--stills`, `--root` |
 | `tools/audio_engine.py` | score + SFX + mix from timeline; deterministic loudness (−14 LUFS, true-peak safe for AAC) |
 | `tools/produce.sh` | full pipeline for one production folder |
-| `tools/qa.py` | gates G1–G7 (format, integrity, loudness, sync, motion, ending, beat grid) + sheets/strips |
+| `tools/qa.py` | gates G1–G8 (format, integrity, loudness, sync, motion, ending, beat grid, soft ending) + sheets/strips |
 | `tools/analyze_video.py` | reference decomposition: cuts, shot lengths, motion energy, curve shapes, camera, palette, tempo, cut-to-onset sync |
+| `tools/vo_align.py` | word timings for narration takes (local Whisper) → script-exact karaoke captions |
 | `tools/assets/*.py` | licensed asset fetch + collage treatments (cutout, torn, duotone, grade, halftone, screen replace, crop) |
 
 Setup (once): `npm ci --prefix vendor` (three.js), Python venv with `librosa scenedetect opencv-python-headless soundfile scipy pillow rembg[cpu]`. Playwright Chromium is pre-installed (never `playwright install`).
@@ -57,6 +60,7 @@ Setup (once): `npm ci --prefix vendor` (three.js), Python venv with `librosa sce
 - `references/08-qa-and-scoring.md` — gates, 0–100 rubric, independent review protocol
 - `references/09-studio-decompositions.md` — Ordinary Folk, Motionwisp, Buck, School of Motion: measured principles
 - `references/10-toolchain.md` — stack decision, benchmarks, licenses, security
+- `references/12-narration-ui-viral.md` — ElevenLabs narration, real-UI capture, karaoke, viral rules, soft endings, PhotoCraft
 - `references/11-lessons-log.md` — what independent reviews caught and how it was fixed (read before a new film)
 
 ## Agents (`.claude/agents/`)

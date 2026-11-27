@@ -15,7 +15,9 @@
 | FFmpeg 6.1 (LGPL/GPL build) | — | — | encode, mux, ebur128, black/freeze detect | primary |
 | librosa 1.0.1 (ISC) / PySceneDetect 0.7.3 (BSD-3) / OpenCV 5.1 (Apache-2.0) | — | — | beats/onsets, cuts, flow, palette | primary QA |
 | rembg 2.0 (MIT) + IS-Net weights | ~45 s first run (downloads 179 MB model) | yes | cutouts | primary assets |
-| ArtCraft PhotoCraft 0.23.1 (MIT/Apache-2.0) | not executed | — | CLI/JSON/MCP automation; binary run blocked pending user approval (no checksum file found for the release asset) | preferred editor once approved |
+| ArtCraft PhotoCraft 0.23.1 (MIT/Apache-2.0) | ~0.5 s per chained edit (headless CLI) | yes | approved by the user and running: CLI `run`/`batch`, 1009 commands, PSD round-trip, MCP | **primary image editor** |
+| ElevenLabs (connector, user's plan) | ~10 s per take | — | PT-BR narration (`eleven_v4`), spends user credits (check `account_get_usage`) | narration |
+| faster-whisper 1.2 (MIT) small int8 | ~20 s for 6 takes | yes | local word timings for karaoke captions | VO alignment |
 
 ## Security & hygiene
 - Downloads (media, repos) live in the scratchpad, are treated as untrusted data, decoded with Pillow/FFmpeg only; Python runs with `-I`.
