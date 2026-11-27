@@ -16,10 +16,10 @@
   },
   "G3_loudness": {
    "pass": true,
-   "integrated_lufs": -14.2,
+   "integrated_lufs": -14.1,
    "true_peak_dbtp": -1.8,
-   "lra": 2.9,
-   "tail_rms_db": -46.2
+   "lra": 2.8,
+   "tail_rms_db": -45.9
   },
   "G5_motion": {
    "pass": true,
@@ -94,7 +94,7 @@
   "G8_soft_ending": {
    "pass": true,
    "tail_motion": 23.057,
-   "last_100ms_db": -65.7,
+   "last_100ms_db": -65.4,
    "audio_decays": true
   }
  },
