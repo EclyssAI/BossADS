@@ -15,7 +15,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--i
 #A{background:url(/_assets/bg_paper_ink.jpg) center/cover}
 .col{position:absolute;transform-origin:50% 50%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
 #stA1{width:420px;left:600px;top:1420px}#stA2{width:470px;left:40px;top:180px}#stA3{width:380px;left:690px;top:120px}
-#wordA{left:0;width:1080px;top:640px;text-align:center;color:var(--paper);font-size:170px}
+#wordA{left:0;width:1080px;top:600px;text-align:center;color:var(--paper);font-size:170px}
 #railA{left:190px;top:1180px;width:700px;height:8px;border-radius:4px;background:rgba(244,243,239,.16);transform-origin:50% 50%}
 #railFill{left:0;top:0;height:8px;border-radius:4px;background:var(--coral)}
 .node{position:absolute;top:-106px;width:220px;height:220px;margin-left:-110px;border-radius:50px;background:#1c1a22;box-shadow:inset 0 0 0 3px rgba(244,243,239,.12);display:flex;align-items:center;justify-content:center}
@@ -32,7 +32,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--i
 #B{background-blend-mode:multiply!important}
 /* C */
 #C{background:url(/_assets/bg_paper_ink.jpg) center/cover}
-#headC{left:0;top:150px;width:1080px;text-align:center;color:var(--paper);font-size:128px;z-index:5}
+#headC{left:0;top:140px;width:1080px;text-align:center;color:var(--paper);font-size:142px;z-index:5}
 #headC .acc{color:var(--coral)}
 #deck{left:0;top:0;width:1080px;height:1920px;perspective:2200px}
 .vc{position:absolute;left:260px;top:520px;width:560px;height:996px;border-radius:46px;padding:14px;background:var(--edge);box-shadow:0 50px 110px rgba(0,0,0,.6)}
@@ -48,7 +48,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--i
 #icon{left:390px;top:650px;width:300px;height:300px;border-radius:66px;background:var(--ink)}
 #word{left:0;width:1080px;top:1010px;text-align:center;font-family:'Archivo Black';font-size:132px;letter-spacing:-.04em;color:var(--ink)}
 #word b{color:var(--coral);font-weight:400}
-#tag{left:0;width:1080px;top:1190px;text-align:center;font:600 48px Inter;color:#3b3b42}
+#tag{left:0;width:1080px;top:1180px;text-align:center;font:700 58px Inter;color:#26262b}
+#cta{left:50%;top:1330px;font:800 44px Inter;color:#f4f3ef;background:#101013;padding:22px 46px;border-radius:60px;white-space:nowrap}
+#sig{left:0;width:1080px;top:1690px;text-align:center;font:700 34px Inter;color:#55555c;letter-spacing:.05em}
+#word b{color:#d6452b!important}
 #grain{position:absolute;inset:0;z-index:50;mix-blend-mode:overlay;opacity:.14;transform-origin:0 0}
 </style></head>
 <body>
@@ -62,7 +65,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--i
       <div id="ring" class="abs"></div>
     </div>
     <div id="head" class="abs"></div>
-    <img class="col" id="stA1" src="/_assets/controller_sticker.png"><img class="col" id="stA2" src="/_assets/desk_torn.png"><img class="col" id="stA3" src="/_assets/palm_b.png">
+    <img class="col" id="stA1" src="/_assets/controller_sticker.png"><img class="col" id="stA2" src="/_assets/desk_torn.png">
   </section>
   <section class="sec" id="B">
     <div class="abs disp num" id="numB">1</div>
@@ -77,6 +80,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--i
     <div id="icon" class="abs"></div>
     <div id="word" class="abs">Clipei<b>AKI</b></div>
     <div id="tag" class="abs">Sua live rende cortes.</div>
+    <div id="cta" class="abs">Escolha seu plano</div><div id="sig" class="abs">UMA MARCA ECLYSS</div>
   </section>
 </div>
 <canvas id="grain" width="540" height="960"></canvas>
@@ -90,7 +94,7 @@ const at = (b) => b * SPB;                                      // beat -> secon
   for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (R() - 0.5) * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); })();
 
 /* ---------------- A: the flow, played ON the beat ---------------- */
-const WORDS_A = [[0, 'Sua live'], [2, 'vira'], [4, 'corte'], [6, 'vertical.']];     // word per 2 beats (hard cut on the beat)
+const WORDS_A = [[0, 'Sua live', 212], [2, 'vira', 330], [4, 'corte', 280], [6, 'vertical.', 196]];     // word per 2 beats (hard cut on the beat)
 const NODE_B = [0, 2, 4];                                                            // head arrives on these beats
 /* ---------------- B: four real product steps (landing copy) ---------------- */
 const STEPS = [
@@ -130,7 +134,7 @@ function render(t) {
     // word swaps on even beats: hard cut, word lands oversized and settles (no fade, no slide)
     const w = [...WORDS_A].reverse().find(([bb]) => b >= bb);
     const lt = t - at(w[0]);
-    $('wordA').textContent = w[1];
+    $('wordA').textContent = w[1]; $('wordA').style.fontSize = w[2] + 'px';
     $('wordA').style.transform = `scale(${lerp(1.16, 1, E.snapSettle(clamp(lt / 0.3)))})`;
     // rail draws on beat 0; head travels between nodes and ARRIVES on the beat (accelerate in, tiny settle)
     const draw = E.softLand(clamp(t / 0.3));
@@ -152,7 +156,7 @@ function render(t) {
     // live ring radiates on beats 0..1
     const rk = clamp((t % 0.5) / 0.45);
     $('ring').style.cssText = `left:0;top:0;opacity:${t < 1 ? (1 - rk) * 0.8 : 0};transform:scale(${1 + rk * 0.9})`;
-    [['stA1', 1, -10], ['stA2', 3, 4], ['stA3', 5, -6]].forEach(([id, bb, r]) => { const k = t - at(bb), e = $(id);
+    [['stA1', 1, -10], ['stA2', 3, 4]].forEach(([id, bb, r]) => { const k = t - at(bb), e = $(id);
       e.style.opacity = k < 0 ? 0 : 1; e.style.transform = `rotate(${r}deg) scale(${k < 0 ? 0 : (k < 0.034 ? 1.12 : lerp(1.12, 1, E.snapSettle(clamp((k - 0.034) / 0.3))))})`; });
     // exit: camera rolls INTO the cut (accelerating), cut at 4.0 at peak velocity
     const ex = E.hardExit(clamp((t - 3.78) / 0.22));
@@ -188,7 +192,7 @@ function render(t) {
     const lt = t - at(swapB);
     // slam in on the drop (from 1.6x, 3 frames), then a micro-punch on every swap
     const slam = E.snapSettle(clamp((t - 8) / 0.3));
-    const sc = lerp(1.6, 1, slam) * (1 + 0.035 * Math.exp(-lt / 0.09));
+    const sc = lerp(1.22, 1, slam) * (1 + 0.035 * Math.exp(-lt / 0.09));
     const tilt = (k % 2 ? 1 : -1) * 3 * Math.exp(-lt / 0.12);
     hero.el.style.transform = `scale(${sc}) rotate(${tilt}deg)`;
     hero.el.style.zIndex = 3;
@@ -215,6 +219,8 @@ function render(t) {
     const wk = clamp((lt - 0.12) / 0.4);
     $('word').style.cssText = `opacity:${clamp((lt - 0.12) / 0.04)};transform:translateY(${(1 - E.softLand(wk)) * 60}px)`;
     $('tag').style.cssText = `opacity:${clamp((lt - 0.3) / 0.1)};transform:translateY(${(1 - E.softLand(clamp((lt - 0.3) / 0.4))) * 40}px)`;
+    const ck = clamp((lt - 0.45) / 0.3); $('cta').style.opacity = clamp(ck * 4); $('cta').style.transform = `translateX(-50%) scale(${lt < 0.45 ? 0.9 : lerp(1.12, 1, E.snapSettle(ck))})`;
+    $('sig').style.opacity = clamp((lt - 0.55) / 0.2);
     cam = { zoom: 1 + 0.015 * lt, x: 540, y: 960, rot: 0 };
   }
   $('world').style.transform = camCSS(cam, 1080, 1920);
