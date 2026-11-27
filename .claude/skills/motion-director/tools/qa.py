@@ -11,6 +11,7 @@ Gates (PASS/FAIL, never "justified"):
   G5 motion      mechanical (linear) share <= 0.15 of motion-event frames; longest unplanned still <= 1.0 s
   G6 ending      last frame is not black, end card <= 1.4 s still
   G7 beat grid   (qa.beat_sync) >= 90 % of detected cuts within ±1 frame of the half-beat grid
+  G8 soft ending last 0.5 s still in motion and audio decaying to <= -24 dBFS (never end on a hard cut)
 Writes <outdir>/qa.json, qa.md, sheet + energy plot (analyze_video), and a 12-frame strip around each hit.
 """
 import json
@@ -145,6 +146,13 @@ def main():
             break
         end_still += 1 / fps_a
     gates["G6_ending"] = {"pass": last_luma > 8 and end_still <= 1.4, "last_frame_luma": round(last_luma, 1), "end_still_s": round(end_still, 2)}
+    # G8 soft ending (owner rule: never end on a hard cut): picture still moving in the last 0.5 s and audio decaying into the end
+    if q.get("soft_ending", True):
+        tail_motion = float(np.mean(energy[-int(0.5 * fps_a):]))
+        hop = int(0.1 * sr); seg_db = [20 * np.log10(np.sqrt(np.mean(y[i:i + hop] ** 2)) + 1e-9) for i in range(max(0, len(y) - 10 * hop), len(y) - hop + 1, hop)]
+        decaying = len(seg_db) >= 3 and seg_db[-1] <= max(seg_db[:-1]) - 6
+        gates["G8_soft_ending"] = {"pass": bool(tail_motion >= 0.08 and decaying and seg_db[-1] <= -24), "tail_motion": round(tail_motion, 3),
+                                   "last_100ms_db": round(seg_db[-1], 1) if seg_db else None, "audio_decays": bool(decaying)}
     av_res = {"cuts": [round(c, 3) for c in cuts], "energy_mean": round(float(energy.mean()), 3), "moving_ratio": round(float((energy > 0.6).mean()), 3),
               "camera_pan_p90": round(float(np.percentile(np.hypot(px, py), 90)), 3), "palette": av.palette(pix)}
     res = {"file": os.path.basename(path), "gates": gates, "metrics": av_res, "events": events,

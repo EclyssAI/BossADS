@@ -1,0 +1,339 @@
+{
+ "meta": {
+  "title": "ClipeiAKI — B: Live inteira? (rodada 2)",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "duration": 16.0,
+  "bpm": 120,
+  "offset": 0.0,
+  "key_root": 55,
+  "seed": 52,
+  "lufs": -14
+ },
+ "intent": "Music-led com narração. Cada frase = um capítulo com layout próprio; troca no quarto de batida anterior à palavra. UI real nos passos; drop na marca; grade de cortes; loop de volta ao LIVE sem corte seco.",
+ "vo": {
+  "file": "../_vo/B2_take2.mp3",
+  "t": 0.25,
+  "duck_db": 8,
+  "mix_db": -1
+ },
+ "captions": [
+  {
+   "w": "Live",
+   "s": 0.25,
+   "e": 0.57
+  },
+  {
+   "w": "inteira?",
+   "s": 0.57,
+   "e": 1.17
+  },
+  {
+   "w": "Vira",
+   "s": 1.43,
+   "e": 1.79
+  },
+  {
+   "w": "vários",
+   "s": 1.79,
+   "e": 2.21
+  },
+  {
+   "w": "cortes!",
+   "s": 2.21,
+   "e": 2.85
+  },
+  {
+   "w": "Envia",
+   "s": 3.11,
+   "e": 3.33
+  },
+  {
+   "w": "o",
+   "s": 3.33,
+   "e": 3.43
+  },
+  {
+   "w": "vídeo!",
+   "s": 3.43,
+   "e": 3.73
+  },
+  {
+   "w": "Ele",
+   "s": 4.07,
+   "e": 4.21
+  },
+  {
+   "w": "acha",
+   "s": 4.21,
+   "e": 4.45
+  },
+  {
+   "w": "os",
+   "s": 4.45,
+   "e": 4.61
+  },
+  {
+   "w": "picos.",
+   "s": 4.61,
+   "e": 4.97
+  },
+  {
+   "w": "Corta",
+   "s": 5.31,
+   "e": 5.69
+  },
+  {
+   "w": "na",
+   "s": 5.69,
+   "e": 5.75
+  },
+  {
+   "w": "vertical,",
+   "s": 5.75,
+   "e": 6.07
+  },
+  {
+   "w": "legenda",
+   "s": 6.51,
+   "e": 6.97
+  },
+  {
+   "w": "sozinho.",
+   "s": 6.97,
+   "e": 7.57
+  },
+  {
+   "w": "Você",
+   "s": 7.81,
+   "e": 8.07
+  },
+  {
+   "w": "aprova!",
+   "s": 8.07,
+   "e": 8.59
+  },
+  {
+   "w": "E",
+   "s": 8.87,
+   "e": 8.91
+  },
+  {
+   "w": "baixa",
+   "s": 8.91,
+   "e": 9.35
+  },
+  {
+   "w": "em",
+   "s": 9.35,
+   "e": 9.43
+  },
+  {
+   "w": "MP4.",
+   "s": 9.43,
+   "e": 10.09
+  },
+  {
+   "w": "ClipeiAKI.",
+   "s": 10.33,
+   "e": 11.03
+  },
+  {
+   "w": "Sua",
+   "s": 11.45,
+   "e": 11.69
+  },
+  {
+   "w": "live",
+   "s": 11.69,
+   "e": 12.03
+  },
+  {
+   "w": "rende",
+   "s": 12.03,
+   "e": 12.45
+  },
+  {
+   "w": "cortes.",
+   "s": 12.45,
+   "e": 13.09
+  }
+ ],
+ "music": {
+  "sections": [
+   {
+    "t0": 0,
+    "t1": 3.0,
+    "layers": [
+     "pad",
+     "hat",
+     "pluck",
+     "halfkick"
+    ],
+    "energy": 0.58
+   },
+   {
+    "t0": 3.0,
+    "t1": 7.75,
+    "layers": [
+     "kick",
+     "snare",
+     "hat",
+     "bass",
+     "pad",
+     "pluck"
+    ],
+    "energy": 0.72
+   },
+   {
+    "t0": 7.75,
+    "t1": 10.25,
+    "layers": [
+     "kick",
+     "snare",
+     "hat",
+     "hat16",
+     "bass",
+     "pad",
+     "lead"
+    ],
+    "energy": 0.82
+   },
+   {
+    "t0": 10.5,
+    "t1": 13.0,
+    "layers": [
+     "kick",
+     "snare",
+     "hat",
+     "hat16",
+     "ohat",
+     "bass",
+     "pad",
+     "lead"
+    ],
+    "energy": 0.95
+   },
+   {
+    "t0": 13.0,
+    "t1": 13.5,
+    "layers": [
+     "pad",
+     "sub"
+    ],
+    "energy": 0.5
+   }
+  ],
+  "chords": [
+   [
+    0,
+    "min"
+   ],
+   [
+    -4,
+    "maj7"
+   ],
+   [
+    -7,
+    "add9"
+   ],
+   [
+    -2,
+    "sus2"
+   ]
+  ],
+  "gaps": [
+   [
+    10.25,
+    10.5,
+    -16
+   ]
+  ],
+  "ending": "resolve",
+  "resolve_at": 13.5,
+  "fade_out": 1.4,
+  "gain_db": -4,
+  "swing": 0.53,
+  "tail": 1.0
+ },
+ "sfx": [
+  {
+   "t": 1.5,
+   "type": "snip",
+   "gain_db": -15
+  },
+  {
+   "t": 2.0,
+   "type": "snip",
+   "gain_db": -14,
+   "pitch": 1.1
+  },
+  {
+   "t": 2.5,
+   "type": "snip",
+   "gain_db": -12,
+   "pitch": 1.2
+  },
+  {
+   "t": 3.5,
+   "type": "pop",
+   "gain_db": -17
+  },
+  {
+   "t": 8.0,
+   "type": "click",
+   "gain_db": -9
+  },
+  {
+   "t": 9.0,
+   "type": "click",
+   "gain_db": -9,
+   "pitch": 0.9
+  },
+  {
+   "t": 10.5,
+   "type": "impact",
+   "gain_db": -5
+  },
+  {
+   "t": 10.5,
+   "type": "snip",
+   "gain_db": -9,
+   "pitch": 0.8
+  },
+  {
+   "t": 12.5,
+   "type": "thud",
+   "gain_db": -11
+  },
+  {
+   "t": 13.05,
+   "type": "shimmer",
+   "gain_db": -18
+  }
+ ],
+ "qa": {
+  "hits": [
+   {
+    "t": 3.0,
+    "kind": "cut"
+   },
+   {
+    "t": 5.5,
+    "kind": "appear"
+   },
+   {
+    "t": 8.0,
+    "kind": "contact"
+   },
+   {
+    "t": 10.5,
+    "kind": "contact"
+   }
+  ],
+  "beat_sync": true,
+  "holds": [],
+  "soft_ending": true
+ }
+}

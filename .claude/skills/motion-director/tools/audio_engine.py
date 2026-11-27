@@ -215,6 +215,44 @@ def hat(rng, open_=False):
     return hp(noise(n, rng), 7000) * env_exp(n, 0.07 if open_ else 0.012) * 0.28
 
 
+def snare(rng):
+    n = int(0.32 * SR); t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * (185 + 60 * np.exp(-t / 0.02)) * t) * env_exp(n, 0.07)
+    wires = bp(noise(n, rng), 1800, 9000) * env_exp(n, 0.11)
+    return np.tanh((body * 0.7 + wires * 0.9) * 1.4) * 0.55
+
+
+def pluck(f, n, bright=0.6):
+    t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * h * t) * (bright ** (h - 1)) / h for h in range(1, 7))
+    return x * env_exp(n, 0.22) * np.clip(t / 0.003, 0, 1)
+
+
+def lead_voice(f, n, en):
+    t = np.arange(n) / SR
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.clip((t - 0.12) / 0.2, 0, 1)
+    ph = np.cumsum(f * vib) / SR
+    x = (2 * (ph % 1) - 1) * 0.5 + np.sign(np.sin(2 * np.pi * ph * 1.003)) * 0.25 + np.sin(2 * np.pi * ph) * 0.6
+    x = sweep_filter(x, 900 + 2600 * en, 1400 + 900 * en, "low")
+    return x * adsr(n, 0.008, 0.12, 0.65, 0.08)
+
+
+def stereo_delay(x, spb, fb=0.38, mix=0.28):
+    d = int(spb * 0.75 * SR); out = x.copy()
+    tap = x.copy()
+    for k in range(1, 5):
+        tap = np.roll(tap, d, axis=0); tap[:d] = 0; tap = lp(tap, 4500) * fb if tap.ndim == 1 else np.stack([lp(tap[:, c], 4500) for c in range(2)], axis=1) * fb
+        side = np.array([1.0, 0.35]) if k % 2 else np.array([0.35, 1.0])
+        out = out + tap * side[None, :] * mix / fb
+    return out
+
+
+def motif(rng, length=8):
+    # a 2-bar 8th-note motif: chord-tone indices (None = rest); contour = rise, answer, fall
+    base = [0, None, 2, 1, None, 2, 3, None]
+    return [b if (b is None or rng.random() > 0.15) else (b + 1) % 4 for b in base][:length]
+
+
 def saw(f, n, detune=0.0):
     t = np.arange(n) / SR
     return 2 * ((t * f * (1 + detune)) % 1) - 1
@@ -228,10 +266,12 @@ def music(tl):
     root = meta.get("key_root", 57)
     rng = np.random.default_rng(meta.get("seed", 5))
     n = int(dur * SR)
-    bus = {k: np.zeros((n, 2)) for k in ("drums", "bass", "pad", "arp")}
+    bus = {k: np.zeros((n, 2)) for k in ("drums", "bass", "pad", "arp", "lead")}
     chords = mus.get("chords", [[0, "min"], [-4, "maj"], [-2, "maj"], [-5, "sus2"]])
     sections = mus.get("sections", [{"t0": 0, "t1": dur, "layers": ["kick", "hat", "bass", "pad"], "energy": 0.7}])
-    K, C, H, OH = kick(rng), clap(rng), hat(rng), hat(rng, True)
+    K, C, H, OH, SN = kick(rng), clap(rng), hat(rng), hat(rng, True), snare(rng)
+    swing = mus.get("swing", 0.54)  # 8th-note swing (0.5 = straight)
+    MOT = motif(np.random.default_rng(meta.get("seed", 5) + 7))
     kick_times = []
 
     def put(b, x, t, gain=1.0, pan=0.0):
@@ -258,8 +298,14 @@ def music(tl):
             put("drums", K, t, 0.9); kick_times.append(t)
         if "clap" in L and beat_in_bar in (1, 3):
             put("drums", C, t, 0.55 * (0.7 + 0.3 * en), 0.05)
+        if "snare" in L and beat_in_bar in (1, 3):
+            put("drums", SN, t, 0.6 * (0.75 + 0.25 * en), 0.03)
+            if beat_in_bar == 3 and en > 0.7:
+                put("drums", SN, t + spb * 0.75, 0.16, -0.1)  # ghost note
         if "hat" in L:
-            put("drums", H, t + spb / 2, 0.5 * en, 0.25)
+            put("drums", H, t + spb * swing, 0.5 * en * (0.85 + 0.3 * rng.random()), 0.25)
+            if "hat16" in L:
+                put("drums", H, t, 0.22 * en, -0.25)
             if en > 0.75:
                 put("drums", H, t + spb * 0.75, 0.25 * en, -0.2)
         if "ohat" in L:
@@ -291,17 +337,46 @@ def music(tl):
                 nn = int(spb * 0.45 * SR)
                 x = (np.sin(2 * np.pi * midi_hz(m) * np.arange(nn) / SR) + 0.3 * np.sin(2 * np.pi * 2 * midi_hz(m) * np.arange(nn) / SR)) * env_exp(nn, 0.09)
                 put("arp", x, t + k * spb / 2, 0.16 * en, 0.35 if k else -0.35)
+        if "lead" in L and beat_in_bar == 0 and bar % 2 == 0:
+            # authorial motif over 2 bars (8 eighths, swung), varied every 4 bars, chord-tone aware
+            for k8, idx in enumerate(MOT):
+                if idx is None:
+                    continue
+                b2 = bar + (k8 // 4)
+                cr, cq = chords[b2 % len(chords)]
+                tones = [root + cr + iv for iv in CHORD[cq]] + [root + cr + CHORD[cq][0] + 12]
+                m = tones[idx % len(tones)] + 12 + (2 if (bar // 4) % 2 and k8 == 6 else 0)
+                tt = t + k8 * spb + (k8 % 2) * spb * (swing - 0.5)  # one note per beat over 2 bars, off-beats pushed by the swing
+                nn = int(spb * (1.6 if k8 in (3, 7) else 0.7) * SR)
+                put("lead", lead_voice(midi_hz(m), nn, en), tt, 0.2 * (0.6 + 0.4 * en), 0.12 if k8 % 2 else -0.12)
+        if "pluck" in L:
+            for k in range(2):
+                m = notes[(bi + k * 2) % len(notes)] + 24
+                put("arp", pluck(midi_hz(m), int(spb * 0.6 * SR)), t + (spb * swing if k else 0.0), 0.12 * en, 0.4 if k else -0.4)
+    # resolution: the last section can end on a sustained tonic chord with a long tail (never a hard stop)
+    if mus.get("ending") == "resolve":
+        tr = mus.get("resolve_at", meta["duration"] - 1.6)
+        nn = int((dur - tr) * SR)
+        if nn > 0:
+            x = np.zeros(nn)
+            for m in [root + iv for iv in (0, 7, 12, 16, 19)]:
+                for dt in (-0.004, 0.0, 0.005):
+                    x += saw(midi_hz(m), nn, dt)
+            x = lp(x, 1500) * adsr(nn, 0.05, 0.6, 0.55, nn / SR * 0.7) / 15
+            put("pad", np.stack([x, np.roll(x, int(0.017 * SR))], axis=1) * 0.9, tr)
+            put("bass", np.sin(2 * np.pi * midi_hz(root - 24) * np.arange(nn) / SR) * adsr(nn, 0.02, 0.3, 0.7, nn / SR * 0.7) * 0.5, tr)
+    bus["lead"] = stereo_delay(bus["lead"], spb)
     # sidechain (pump) on bass/pad from kicks
     sc = np.ones(n)
     for kt in kick_times:
         i = int(kt * SR); m = min(n - i, int(0.3 * SR))
         if m > 0:
             sc[i:i + m] = np.minimum(sc[i:i + m], 1 - 0.55 * env_exp(m, 0.09)[::1])
-    for b in ("bass", "pad", "arp"):
-        bus[b] *= sc[:, None]
+    for b in ("bass", "pad", "arp", "lead"):
+        bus[b] *= (1 - (1 - sc) * (0.5 if b == "lead" else 1))[:, None]
     ir = reverb_ir(1.8)
-    wet = np.stack([signal.fftconvolve(bus["pad"][:, c] + bus["arp"][:, c] * 0.8 + bus["drums"][:, c] * 0.08, ir[:, c])[:n] for c in range(2)], axis=1)
-    mix = bus["drums"] * 0.9 + bus["bass"] * 0.85 + bus["pad"] * 0.8 + bus["arp"] * 0.8 + wet * 0.35
+    wet = np.stack([signal.fftconvolve(bus["pad"][:, c] + bus["arp"][:, c] * 0.8 + bus["lead"][:, c] * 0.5 + bus["drums"][:, c] * 0.08, ir[:, c])[:n] for c in range(2)], axis=1)
+    mix = bus["drums"] * 0.9 + bus["bass"] * 0.85 + bus["pad"] * 0.8 + bus["arp"] * 0.8 + bus["lead"] * 0.75 + wet * 0.35
     return mix
 
 
@@ -417,7 +492,23 @@ def build(tl_path, out):
     if fo:
         k = int(fo * SR); m[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5
     fx = place_sfx(n, tl.get("sfx", []))
-    mix = m * 10 ** (mus.get("gain_db", -6) / 20) + fx
+    vo = np.zeros((n, 2))
+    if tl.get("vo"):
+        import librosa
+        v = tl["vo"]; base = os.path.dirname(os.path.abspath(tl_path))
+        y, _ = librosa.load(os.path.join(base, v["file"]), sr=SR, mono=True)
+        y = hp(y, 90) * 10 ** (v.get("gain_db", 0) / 20)
+        i0 = int(v.get("t", 0) * SR); j = min(n, i0 + len(y)); vo[i0:j] += np.stack([y[:j - i0]] * 2, axis=1)
+        # sidechain duck: music -dB under speech (attack 80 ms, release 300 ms)
+        env = np.abs(vo[:, 0]); win = int(0.05 * SR)
+        env = np.convolve(env, np.ones(win) / win, mode="same"); on = env > (np.abs(y).max() * 0.04)
+        g = np.where(on, 10 ** (-v.get("duck_db", 9) / 20), 1.0).astype(np.float64)
+        a_, r_ = np.exp(-1 / (0.08 * SR)), np.exp(-1 / (0.3 * SR)); sm = np.empty_like(g); cur = 1.0
+        for k in range(len(g)):
+            c = a_ if g[k] < cur else r_
+            cur = g[k] + (cur - g[k]) * c; sm[k] = cur
+        m = m * sm[:, None]
+    mix = m * 10 ** (mus.get("gain_db", -6) / 20) + fx + vo * 10 ** (tl.get("vo", {}).get("mix_db", -1) / 20)
     mix = limiter(norm(mix, 0.95))
     stems = os.path.splitext(out)[0]
     write_wav(stems + "_music.wav", norm(m, 0.9)); write_wav(stems + "_sfx.wav", norm(fx, 0.9) if np.abs(fx).max() > 0 else fx)

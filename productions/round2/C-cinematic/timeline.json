@@ -1,0 +1,375 @@
+{
+ "meta": {
+  "title": "ClipeiAKI — C: Toda live guarda um momento (rodada 2)",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "duration": 19.5,
+  "bpm": 90,
+  "offset": 0.0,
+  "key_root": 50,
+  "seed": 63,
+  "lufs": -14
+ },
+ "intent": "3D cinematográfico guiado pela narração: a fita da live corre, a câmera sobe até o momento escondido, as lâminas cortam na palavra 'corta', o quadro vira o corte vertical com legenda, a câmera atravessa até a tela real de revisão (aprova/baixa), vários cortes sobem da fita em 'rende cortes', a marca se monta; órbita contínua até o último quadro.",
+ "vo": {
+  "file": "../_vo/C2_take2.mp3",
+  "t": 0.3,
+  "duck_db": 8,
+  "mix_db": -1
+ },
+ "captions": [
+  {
+   "w": "Toda",
+   "s": 0.3,
+   "e": 0.58
+  },
+  {
+   "w": "live",
+   "s": 0.58,
+   "e": 0.94
+  },
+  {
+   "w": "guarda",
+   "s": 0.94,
+   "e": 1.38
+  },
+  {
+   "w": "um",
+   "s": 1.38,
+   "e": 1.42
+  },
+  {
+   "w": "momento.",
+   "s": 1.42,
+   "e": 1.88
+  },
+  {
+   "w": "Ele",
+   "s": 2.42,
+   "e": 2.54
+  },
+  {
+   "w": "passa",
+   "s": 2.54,
+   "e": 2.78
+  },
+  {
+   "w": "rápido",
+   "s": 2.78,
+   "e": 3.26
+  },
+  {
+   "w": "e",
+   "s": 3.26,
+   "e": 3.84
+  },
+  {
+   "w": "some",
+   "s": 3.84,
+   "e": 4.22
+  },
+  {
+   "w": "no",
+   "s": 4.22,
+   "e": 4.42
+  },
+  {
+   "w": "meio",
+   "s": 4.42,
+   "e": 4.62
+  },
+  {
+   "w": "de",
+   "s": 4.62,
+   "e": 4.8
+  },
+  {
+   "w": "horas",
+   "s": 4.8,
+   "e": 5.22
+  },
+  {
+   "w": "de",
+   "s": 5.22,
+   "e": 5.44
+  },
+  {
+   "w": "vídeo.",
+   "s": 5.44,
+   "e": 5.8
+  },
+  {
+   "w": "O",
+   "s": 6.22,
+   "e": 6.36
+  },
+  {
+   "w": "ClipeiAKI",
+   "s": 6.36,
+   "e": 6.9
+  },
+  {
+   "w": "acha",
+   "s": 7.14,
+   "e": 7.34
+  },
+  {
+   "w": "esse",
+   "s": 7.34,
+   "e": 7.58
+  },
+  {
+   "w": "momento,",
+   "s": 7.58,
+   "e": 8.02
+  },
+  {
+   "w": "corta",
+   "s": 8.36,
+   "e": 8.92
+  },
+  {
+   "w": "e",
+   "s": 8.92,
+   "e": 9.22
+  },
+  {
+   "w": "entrega",
+   "s": 9.22,
+   "e": 9.66
+  },
+  {
+   "w": "na",
+   "s": 9.66,
+   "e": 9.74
+  },
+  {
+   "w": "vertical,",
+   "s": 9.74,
+   "e": 10.3
+  },
+  {
+   "w": "com",
+   "s": 10.72,
+   "e": 10.8
+  },
+  {
+   "w": "legenda.",
+   "s": 10.8,
+   "e": 11.32
+  },
+  {
+   "w": "Revise.",
+   "s": 11.62,
+   "e": 12.02
+  },
+  {
+   "w": "Aprove.",
+   "s": 12.48,
+   "e": 13.02
+  },
+  {
+   "w": "Baixe.",
+   "s": 13.32,
+   "e": 13.88
+  },
+  {
+   "w": "Sua",
+   "s": 14.08,
+   "e": 14.22
+  },
+  {
+   "w": "live",
+   "s": 14.22,
+   "e": 14.64
+  },
+  {
+   "w": "rende",
+   "s": 14.64,
+   "e": 15.1
+  },
+  {
+   "w": "cortes.",
+   "s": 15.1,
+   "e": 15.64
+  }
+ ],
+ "music": {
+  "sections": [
+   {
+    "t0": 0,
+    "t1": 8.1,
+    "layers": [
+     "pad",
+     "sub",
+     "pluck"
+    ],
+    "energy": 0.45
+   },
+   {
+    "t0": 8.36,
+    "t1": 14.0,
+    "layers": [
+     "pad",
+     "pluck",
+     "bass",
+     "hat",
+     "lead"
+    ],
+    "energy": 0.62
+   },
+   {
+    "t0": 14.0,
+    "t1": 15.6,
+    "layers": [
+     "kick",
+     "snare",
+     "hat",
+     "bass",
+     "pad",
+     "lead"
+    ],
+    "energy": 0.82
+   },
+   {
+    "t0": 15.6,
+    "t1": 16.2,
+    "layers": [
+     "pad",
+     "sub"
+    ],
+    "energy": 0.5
+   }
+  ],
+  "chords": [
+   [
+    0,
+    "min7"
+   ],
+   [
+    -4,
+    "maj7"
+   ],
+   [
+    -2,
+    "add9"
+   ],
+   [
+    -7,
+    "sus2"
+   ]
+  ],
+  "gaps": [
+   [
+    8.1,
+    8.36,
+    -16
+   ],
+   [
+    15.4,
+    15.6,
+    -12
+   ]
+  ],
+  "duck": [
+   [
+    0,
+    4.0,
+    -3
+   ]
+  ],
+  "ending": "resolve",
+  "resolve_at": 16.2,
+  "fade_out": 1.8,
+  "gain_db": -5,
+  "swing": 0.5,
+  "tail": 1.0
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "type": "tick",
+   "gain_db": -26,
+   "pitch": 0.8
+  },
+  {
+   "t": 1.333,
+   "type": "tick",
+   "gain_db": -26,
+   "pitch": 0.9
+  },
+  {
+   "t": 2.667,
+   "type": "tick",
+   "gain_db": -26
+  },
+  {
+   "t": 8.3,
+   "type": "swish",
+   "gain_db": -13
+  },
+  {
+   "t": 8.36,
+   "type": "snip",
+   "gain_db": -4
+  },
+  {
+   "t": 8.36,
+   "type": "impact",
+   "gain_db": -9
+  },
+  {
+   "t": 10.6,
+   "type": "whoosh",
+   "dur": 0.8,
+   "gain_db": -15,
+   "pitch": 0.8
+  },
+  {
+   "t": 12.48,
+   "type": "click",
+   "gain_db": -9
+  },
+  {
+   "t": 13.32,
+   "type": "click",
+   "gain_db": -9,
+   "pitch": 0.9
+  },
+  {
+   "t": 15.1,
+   "type": "thud",
+   "gain_db": -12
+  },
+  {
+   "t": 15.6,
+   "type": "snip",
+   "gain_db": -8,
+   "pitch": 0.8
+  },
+  {
+   "t": 15.6,
+   "type": "subdrop",
+   "gain_db": -10
+  }
+ ],
+ "qa": {
+  "hits": [
+   {
+    "t": 8.36,
+    "kind": "contact"
+   },
+   {
+    "t": 12.48,
+    "kind": "contact"
+   },
+   {
+    "t": 15.6,
+    "kind": "contact"
+   }
+  ],
+  "holds": [],
+  "soft_ending": true
+ }
+}

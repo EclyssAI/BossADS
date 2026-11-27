@@ -1,0 +1,418 @@
+{
+ "meta": {
+  "title": "ClipeiAKI — A: Esse momento quase se perdeu (rodada 2)",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "duration": 19.0,
+  "bpm": 100,
+  "offset": 0.0,
+  "key_root": 57,
+  "seed": 41,
+  "lufs": -14
+ },
+ "intent": "Voice-led. Cold open no pico; o momento se perde numa fita de horas; o produto real (UI capturada) encontra, corta, legenda; você aprova e baixa com toques reais; a live rende uma grade de cortes; a marca se monta; o último segundo volta ao primeiro quadro (loop) — sem corte seco.",
+ "vo": {
+  "file": "../_vo/A_take1.mp3",
+  "t": 0.25,
+  "duck_db": 9,
+  "mix_db": -1
+ },
+ "captions": [
+  {
+   "w": "Esse",
+   "s": 0.25,
+   "e": 0.47
+  },
+  {
+   "w": "momento",
+   "s": 0.47,
+   "e": 0.83
+  },
+  {
+   "w": "quase",
+   "s": 0.83,
+   "e": 1.29
+  },
+  {
+   "w": "se",
+   "s": 1.29,
+   "e": 1.53
+  },
+  {
+   "w": "perdeu!",
+   "s": 1.53,
+   "e": 2.05
+  },
+  {
+   "w": "Horas",
+   "s": 2.53,
+   "e": 2.79
+  },
+  {
+   "w": "de",
+   "s": 2.79,
+   "e": 2.91
+  },
+  {
+   "w": "live",
+   "s": 2.91,
+   "e": 3.25
+  },
+  {
+   "w": "e",
+   "s": 3.25,
+   "e": 3.73
+  },
+  {
+   "w": "o",
+   "s": 3.73,
+   "e": 3.83
+  },
+  {
+   "w": "melhor",
+   "s": 3.83,
+   "e": 4.09
+  },
+  {
+   "w": "dura",
+   "s": 4.09,
+   "e": 4.51
+  },
+  {
+   "w": "segundos.",
+   "s": 4.51,
+   "e": 5.07
+  },
+  {
+   "w": "O",
+   "s": 5.63,
+   "e": 5.73
+  },
+  {
+   "w": "ClipeiAKI",
+   "s": 5.73,
+   "e": 6.33
+  },
+  {
+   "w": "encontra",
+   "s": 6.33,
+   "e": 6.73
+  },
+  {
+   "w": "os",
+   "s": 6.73,
+   "e": 6.99
+  },
+  {
+   "w": "momentos",
+   "s": 6.99,
+   "e": 7.23
+  },
+  {
+   "w": "fortes,",
+   "s": 7.23,
+   "e": 7.97
+  },
+  {
+   "w": "corta",
+   "s": 8.07,
+   "e": 8.43
+  },
+  {
+   "w": "na",
+   "s": 8.43,
+   "e": 8.49
+  },
+  {
+   "w": "vertical",
+   "s": 8.49,
+   "e": 8.91
+  },
+  {
+   "w": "e",
+   "s": 8.91,
+   "e": 9.21
+  },
+  {
+   "w": "legenda",
+   "s": 9.21,
+   "e": 9.67
+  },
+  {
+   "w": "pra",
+   "s": 9.67,
+   "e": 9.83
+  },
+  {
+   "w": "você.",
+   "s": 9.83,
+   "e": 10.13
+  },
+  {
+   "w": "Você",
+   "s": 10.49,
+   "e": 10.69
+  },
+  {
+   "w": "só",
+   "s": 10.69,
+   "e": 10.91
+  },
+  {
+   "w": "revisa,",
+   "s": 10.91,
+   "e": 11.41
+  },
+  {
+   "w": "aprova",
+   "s": 11.65,
+   "e": 12.19
+  },
+  {
+   "w": "e",
+   "s": 12.19,
+   "e": 12.53
+  },
+  {
+   "w": "baixa.",
+   "s": 12.53,
+   "e": 12.89
+  },
+  {
+   "w": "Sua",
+   "s": 13.27,
+   "e": 13.49
+  },
+  {
+   "w": "live",
+   "s": 13.49,
+   "e": 13.79
+  },
+  {
+   "w": "rende",
+   "s": 13.79,
+   "e": 14.21
+  },
+  {
+   "w": "cortes.",
+   "s": 14.21,
+   "e": 14.83
+  },
+  {
+   "w": "ClipeiAKI.",
+   "s": 15.05,
+   "e": 15.73
+  }
+ ],
+ "scenes": [
+  {
+   "id": "S1_cold_open",
+   "t0": 0,
+   "t1": 2.4
+  },
+  {
+   "id": "S2_horas",
+   "t0": 2.4,
+   "t1": 5.4,
+   "hit": 4.51
+  },
+  {
+   "id": "S3_ui_encontra",
+   "t0": 5.4,
+   "t1": 7.9
+  },
+  {
+   "id": "S4_corta_legenda",
+   "t0": 7.9,
+   "t1": 10.3
+  },
+  {
+   "id": "S5_aprova_baixa",
+   "t0": 10.3,
+   "t1": 13.0,
+   "hit": 11.65
+  },
+  {
+   "id": "S6_rende",
+   "t0": 13.0,
+   "t1": 15.0
+  },
+  {
+   "id": "S7_marca_loop",
+   "t0": 15.0,
+   "t1": 19.0,
+   "hit": 15.49
+  }
+ ],
+ "music": {
+  "sections": [
+   {
+    "t0": 0,
+    "t1": 2.4,
+    "layers": [
+     "pad",
+     "pluck"
+    ],
+    "energy": 0.5
+   },
+   {
+    "t0": 2.4,
+    "t1": 5.4,
+    "layers": [
+     "pad",
+     "hat",
+     "bass",
+     "pluck"
+    ],
+    "energy": 0.62
+   },
+   {
+    "t0": 5.4,
+    "t1": 13.0,
+    "layers": [
+     "kick",
+     "snare",
+     "hat",
+     "bass",
+     "pad",
+     "lead"
+    ],
+    "energy": 0.75
+   },
+   {
+    "t0": 13.0,
+    "t1": 15.4,
+    "layers": [
+     "kick",
+     "snare",
+     "hat",
+     "hat16",
+     "bass",
+     "pad",
+     "lead"
+    ],
+    "energy": 0.9
+   },
+   {
+    "t0": 15.4,
+    "t1": 16.2,
+    "layers": [
+     "pad",
+     "sub"
+    ],
+    "energy": 0.5
+   }
+  ],
+  "chords": [
+   [
+    0,
+    "min7"
+   ],
+   [
+    -4,
+    "maj7"
+   ],
+   [
+    -2,
+    "add9"
+   ],
+   [
+    -5,
+    "sus2"
+   ]
+  ],
+  "gaps": [
+   [
+    4.3,
+    4.51,
+    -14
+   ],
+   [
+    15.25,
+    15.49,
+    -12
+   ]
+  ],
+  "ending": "resolve",
+  "resolve_at": 16.2,
+  "fade_out": 1.3,
+  "gain_db": -5,
+  "swing": 0.55,
+  "tail": 1.0
+ },
+ "sfx": [
+  {
+   "t": 1.6,
+   "type": "whoosh",
+   "dur": 0.8,
+   "gain_db": -15,
+   "pitch": 0.8
+  },
+  {
+   "t": 4.51,
+   "type": "snip",
+   "gain_db": -6
+  },
+  {
+   "t": 4.51,
+   "type": "thud",
+   "gain_db": -12
+  },
+  {
+   "t": 6.33,
+   "type": "pop",
+   "gain_db": -18
+  },
+  {
+   "t": 8.07,
+   "type": "swish",
+   "gain_db": -14
+  },
+  {
+   "t": 11.65,
+   "type": "click",
+   "gain_db": -8
+  },
+  {
+   "t": 12.53,
+   "type": "click",
+   "gain_db": -9,
+   "pitch": 0.9
+  },
+  {
+   "t": 14.21,
+   "type": "thud",
+   "gain_db": -12
+  },
+  {
+   "t": 15.49,
+   "type": "snip",
+   "gain_db": -7,
+   "pitch": 0.85
+  },
+  {
+   "t": 15.49,
+   "type": "subdrop",
+   "gain_db": -10
+  }
+ ],
+ "qa": {
+  "hits": [
+   {
+    "t": 4.51,
+    "kind": "contact"
+   },
+   {
+    "t": 11.65,
+    "kind": "contact"
+   },
+   {
+    "t": 15.49,
+    "kind": "contact"
+   }
+  ],
+  "holds": [],
+  "soft_ending": true
+ }
+}

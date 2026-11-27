@@ -9,3 +9,4 @@ productions/**/out/mix_sfx.wav
 productions/**/out/*.part*.mp4
 productions/**/out/*.concat.txt
 productions/**/out/produce.log
+productions/**/out/picture.part*.mp4

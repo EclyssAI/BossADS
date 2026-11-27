@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>ClipeiAKI — A: Esse momento quase se perdeu</title>
+<style>
+@font-face{font-family:'Archivo Black';src:url(/qualification/_brand/fonts/ArchivoBlack.woff) format('woff');font-display:block}
+@font-face{font-family:'Inter';src:url(/qualification/_brand/fonts/Inter.woff) format('woff');font-weight:100 900;font-display:block}
+:root{--ink:#101013;--paper:#f4f3ef;--coral:#ff795f;--edge:linear-gradient(145deg,#ff795f 0%,#efa9ce 30%,#7865ac 65%,#a4e5dc 100%)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+*{box-sizing:border-box}
+.abs{position:absolute}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#bg{position:absolute;inset:-8%;background:url(/qualification/_assets/bg_paper_ink.jpg) center/cover}
+img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* S1: the live */
+#liveF{left:40px;top:600px;width:1000px;height:563px;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55);transform-origin:50% 50%}
+#badge{left:70px;top:110px;display:flex;gap:12px;align-items:center;font:800 30px Inter;color:#fff;background:rgba(16,16,19,.66);padding:10px 18px;border-radius:14px;z-index:3}
+#badge i{width:18px;height:18px;border-radius:50%;background:#ff3b30;display:inline-block}
+#chat{right:64px;top:0;bottom:0;width:360px;overflow:hidden;z-index:3;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 25%)}
+#chat .m{position:absolute;right:0;font:700 25px/1.2 Inter;color:#fff;background:rgba(16,16,19,.7);padding:8px 14px;border-radius:14px;white-space:nowrap}
+#chat .m b{color:#a4e5dc;margin-right:8px}
+#chat .m.hot{background:#ff795f;color:#101013}#chat .m.hot b{color:#101013}
+/* S2: hours of live as a strip of frames */
+#strip{left:0;top:870px;width:1080px;height:200px;z-index:1}
+.fr{position:absolute;top:0;width:300px;height:169px;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.tc{position:absolute;top:184px;width:300px;text-align:center;font:600 24px Inter;color:rgba(244,243,239,.5)}
+.mk{position:absolute;width:8px;border-radius:4px;background:var(--coral);box-shadow:0 0 22px rgba(255,121,95,.6);z-index:5}
+/* the travelling picture (viewport space) */
+#pv{position:absolute;overflow:hidden;z-index:12;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#pv img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover}
+#pvcap{position:absolute;left:0;right:0;bottom:22%;text-align:center;font:900 64px Inter;color:#FFD400;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-transform:uppercase}
+/* UI layers */
+.ui{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.ring{position:absolute;border:6px solid var(--coral);border-radius:26px;box-shadow:0 0 40px rgba(255,121,95,.55);z-index:5}
+#finger{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(244,243,239,.94);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 6px rgba(16,16,19,.12);z-index:14}
+/* S6: grid of cuts */
+#grid{position:absolute;inset:0;z-index:11}
+.gc{position:absolute;width:340px;height:604px;border-radius:24px;overflow:hidden;padding:8px;background:var(--edge);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.gc .in{position:relative;width:100%;height:100%;border-radius:17px;overflow:hidden}
+.gc .gcap{position:absolute;left:0;right:0;bottom:16%;text-align:center;font:900 36px Inter;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-transform:uppercase}
+.gc .gcap b{color:#FFD400;font-weight:900}
+/* karaoke captions of the narration (the product's caption style) */
+#kc{position:absolute;left:0;right:0;top:1380px;text-align:center;z-index:30;font:900 78px/1.06 Inter;text-transform:uppercase;letter-spacing:-.01em}
+#kc span{display:inline-block;margin:0 .18em;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;transform-origin:50% 70%}
+#kc span.on{color:#FFD400}
+/* end card (viewport) */
+#end{position:absolute;inset:0;z-index:20;background:url(/qualification/_assets/bg_paper_light.jpg) center/cover;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#icon{position:absolute;left:390px;top:600px;width:300px;height:300px;border-radius:66px}
+#word{position:absolute;left:0;width:1080px;top:960px;text-align:center;font-family:'Archivo Black';font-size:136px;letter-spacing:-.04em;color:var(--ink)}
+#word b{color:#d6452b;font-weight:400}
+#tag{position:absolute;left:0;width:1080px;top:1145px;text-align:center;font:700 60px Inter;color:#26262b;letter-spacing:-.015em}
+#cta{position:absolute;left:50%;top:1290px;font:800 46px Inter;color:#f4f3ef;background:#101013;padding:24px 50px;border-radius:60px;white-space:nowrap}
+#sig{position:absolute;left:0;width:1080px;top:1520px;text-align:center;font:700 34px Inter;color:#55555c;letter-spacing:.05em}
+#grain{position:absolute;inset:0;z-index:50;mix-blend-mode:overlay;opacity:.13;transform-origin:0 0}
+</style></head>
+<body>
+<div id="world">
+  <div id="bg"></div>
+  <div class="abs" id="strip"></div>
+  <img class="ui" id="ui04" src="/round2/_ui/04_projeto.png">
+  <img class="ui" id="ui06" src="/round2/_ui/06_antes_aprovar.png">
+  <img class="ui" id="ui07" src="/round2/_ui/07_aprovado.png">
+  <div class="ring" id="ring2"></div><div class="ring" id="ring3"></div>
+  <div class="abs" id="liveF"><img class="fill" id="liveImg" src="/qualification/_assets/live_trails.jpg">
+    <div class="abs" id="badge"><i id="dot"></i><span>AO VIVO</span><span id="clock">02:47:13</span></div><div class="abs" id="chat"></div></div>
+  <div class="mk" id="mA"></div><div class="mk" id="mB"></div>
+</div>
+<div id="pv"><img id="pvImg" src="/qualification/_assets/live_trails.jpg"><div id="pvcap">QUE JOGADA</div></div>
+<div id="finger"></div>
+<div id="grid"></div>
+<div id="kc"></div>
+<div id="end"><div id="icon"></div><div id="word">Clipei<b>AKI</b></div><div id="tag">Sua live rende cortes.</div><div id="cta">Escolha seu plano</div><div id="sig">UMA MARCA ECLYSS</div></div>
+<canvas id="grain" width="540" height="960"></canvas>
+<script src="/_mdk/mdk.js"></script>
+<script>
+const { E, clamp, lerp, track, logTrack, spring, SPRING, springTrack, mulberry32, camera2D, camCSS, mount } = MDK;
+const $ = (id) => document.getElementById(id);
+let TL = null;
+(() => { const g = $('grain').getContext('2d'), R = mulberry32(13), im = g.createImageData(540, 960);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (R() - 0.5) * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); })();
+const A = '/qualification/_assets/';
+const PHOTOS = [['live_trails.jpg', '30% 50%'], ['neon_vertical.jpg', '50% 30%'], ['live_trails_b.jpg', '40% 50%'], ['la_palm_vertical.jpg', '50% 45%'], ['live_trails.jpg', '75% 50%'], ['live_trails_b.jpg', '80% 50%']];
+
+/* ---- chat (illustrative, fictional handles) ---- */
+const CHAT = [['ana', 'boa noite chat'], ['rafa_gg', 'que live'], ['lu', 'kkkkk'], ['mel', 'olha isso'], ['tico', 'NÃO ACREDITO'], ['ana', 'CLIPA ISSO', 1], ['jp', 'KKKKKKK'], ['rafa_gg', 'JOGADA DO ANO', 1], ['mel', 'CLIPA!!', 1], ['bia', 'repete'], ['lu', 'clipa ai']];
+$('chat').innerHTML = CHAT.map(([u, m, h]) => `<div class="m${h ? ' hot' : ''}"><b>${u}</b>${m}</div>`).join('');
+const chatEls = [...$('chat').children];
+const fmt = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s) % 60].map((v) => String(v).padStart(2, '0')).join(':');
+
+/* ---- S2 strip: many moments of a long live ---- */
+const NF = 34, PIDX = 22, SP = 320;
+$('strip').innerHTML = Array.from({ length: NF }, (_, i) => { const p = i === PIDX ? PHOTOS[0] : PHOTOS[(i * 5 + 1) % PHOTOS.length];
+  return `<div class="fr" style="left:${i * SP}px"><img class="fill" src="${A}${p[0]}" style="object-position:${p[1]}"></div><div class="tc" style="left:${i * SP}px">${fmt(7200 + i * 271)}</div>`; }).join('');
+const scrollX = (t) => { const target = PIDX * SP + 150 - 540, start = target - 4200; // fast hours, calm landing ON "segundos"
+  return lerp(start, target, E.calmLand(clamp((t - 1.9) / (4.51 - 1.9)))); };
+
+/* ---- S6 grid of cuts ---- */
+const GCAPS = [['QUE', 'JOGADA'], ['OLHA', 'ISSO'], ['NÃO', 'ACREDITO'], ['CLIPA', 'AÍ'], ['MELHOR', 'PARTE'], ['DE', 'NOVO'], ['QUE', 'ISSO'], ['CHAT', 'PIROU'], ['FIM', 'DE JOGO']];
+const SLOTS = Array.from({ length: 9 }, (_, i) => ({ x: 8 + (i % 3) * 356, y: 30 + Math.floor(i / 3) * 620 }));
+$('grid').innerHTML = SLOTS.map((s, i) => { const p = PHOTOS[i % PHOTOS.length];
+  return `<div class="gc" id="g${i}"><div class="in"><img class="fill" src="${A}${p[0]}" style="object-position:${p[1]}"><div class="gcap"><b>${GCAPS[i][0]}</b> ${GCAPS[i][1]}</div></div></div>`; }).join('');
+const gEls = SLOTS.map((_, i) => $('g' + i));
+const GT = [13.27, 13.36, 13.45, 13.49, 13.58, 13.67, 13.79, 13.88, 13.97];
+
+/* ---- karaoke blocks from the central timeline ---- */
+let BLOCKS = [];
+function buildBlocks() {
+  const W = TL.captions; let cur = [];
+  W.forEach((w, i) => { cur.push(w); const end = /[.,!?]$/.test(w.w) || cur.length === 3 || i === W.length - 1; if (end) { BLOCKS.push(cur); cur = []; } });
+}
+function karaoke(t) {
+  const el = $('kc');
+  if (t > 14.95 || t < 0.2) { el.innerHTML = ''; return; }
+  const b = BLOCKS.find((bk, i) => t >= bk[0].s - 0.06 && t < (BLOCKS[i + 1] ? BLOCKS[i + 1][0].s - 0.06 : bk[bk.length - 1].e + 0.4));
+  if (!b) { el.innerHTML = ''; return; }
+  const k0 = t - (b[0].s - 0.06);
+  el.innerHTML = b.map((w) => { const on = t >= w.s - 0.03, act = on && t < w.e + 0.05, kk = t - (w.s - 0.03);
+    const sc = act ? lerp(1.16, 1.08, E.snapSettle(clamp(kk / 0.18))) : 1;
+    return `<span class="${act ? 'on' : ''}" style="opacity:${on || k0 > 0 ? 1 : 0};transform:scale(${on ? sc : 0.9})">${w.w.replace(/[,]/g, '')}</span>`; }).join(' ');
+  el.style.transform = `translateY(${(1 - E.softLand(clamp(k0 / 0.2))) * 24}px)`;
+}
+
+/* ---- the travelling picture ---- */
+function setPV(cx, cy, w, h, r, src, objPos, cap, rot = 0) {
+  const pv = $('pv'); pv.style.display = 'block';
+  pv.style.cssText = `display:block;left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px;border-radius:${r}px;transform:rotate(${rot}deg)`;
+  const im = $('pvImg'); if (!im.src.endsWith(src)) im.src = A + src; im.style.objectPosition = objPos;
+  $('pvcap').style.display = cap ? 'block' : 'none'; $('pvcap').style.fontSize = Math.max(18, w * 0.12) + 'px'; $('pvcap').style.webkitTextStroke = Math.max(3, w * 0.018) + 'px #000';
+}
+const CARD06 = { cx: 272, cy: 320, w: 455, h: 840 };      // card 1 thumbnail in the real review screen (scrolled)
+const CARD04 = { cx: 272, cy: 1265, w: 455, h: 835 };     // card 1 thumbnail in the real project screen
+
+function render(t) {
+  const tq = Math.floor(t * 30) / 30;
+  ['ui04', 'ui06', 'ui07'].forEach((id) => ($(id).style.display = 'none'));
+  $('pv').style.display = 'none'; $('finger').style.display = 'none'; $('grid').style.display = 'none';
+  ['ring2', 'ring3', 'mA', 'mB'].forEach((id) => ($(id).style.display = 'none'));
+  let cam = { zoom: 1, x: 540, y: 960, rot: 0 };
+
+  // loop seam: the last 0.8 s replays the cold-open frame under a sheet that slides away (no hard cut)
+  const seam = t >= 18.2; const ts = seam ? (t - 18.2) * 0.25 : t;
+
+  /* S1 cold open + S2 strip (world) */
+  const s1 = ts < 5.4;
+  $('liveF').style.display = ts < 2.5 ? 'block' : 'none';
+  $('strip').style.display = ts >= 1.85 && ts < 5.45 ? 'block' : 'none';
+  $('bg').style.display = (ts < 5.4 || (t >= 13.0 && t < 15.4)) ? 'block' : 'none';
+  if (ts < 2.5) {
+    // feed-scale live at its peak; on "perdeu" it recedes into the hours of the live
+    const rec = E.accelExit(clamp((ts - 1.53) / 0.85)), sh = E.cameraIO(clamp((ts - 1.3) / 0.5));
+    const W = lerp(1080, 1000, sh), H = lerp(1920, 563, sh), Y = lerp(0, 600, sh), X = lerp(0, 40, sh);
+    $('liveF').style.left = X + 'px'; $('liveF').style.top = Y + 'px'; $('liveF').style.width = W + 'px'; $('liveF').style.height = H + 'px';
+    $('liveF').style.borderRadius = lerp(0, 28, sh) + 'px';
+    const sc = lerp(1.0, 0.3, rec), y = lerp(880, 960, rec);
+    $('liveF').style.transform = `translate(0px,${(y - 880) * rec}px) scale(${sc})`;
+    $('liveF').style.opacity = 1 - clamp((ts - 2.25) / 0.2);
+    chatEls.forEach((e, i) => { e.style.top = (900 + i * 62 - (40 * tq + 560 * E.softLand(clamp(tq / 1.25)))) + 'px'; e.style.fontSize = '30px'; });
+    $('clock').textContent = fmt(10033 + Math.floor(tq * 41));
+    $('dot').style.transform = `scale(${1 + 0.35 * Math.abs(Math.sin(tq * Math.PI / 0.6))})`;
+    $('liveImg').style.transform = `scale(${1.06 + 0.04 * ts}) translateX(${-ts * 14}px)`;
+    cam = { zoom: lerp(1.06, 1.0, E.cameraIO(clamp(ts / 1.3))) + 0.02 * Math.exp(-Math.max(0, ts - 1.28) / 0.15) * (ts >= 1.28 ? 1 : 0), x: 540, y: 960, rot: lerp(-1.2, 0, clamp(ts / 1.3)) };
+  }
+  if (ts >= 1.85 && ts < 5.45) {
+    $('strip').style.transform = `translateX(${-scrollX(ts)}px)`;
+    $('strip').style.opacity = clamp((ts - 1.85) / 0.25);
+    const pk = E.snapSettle(clamp((ts - 4.51) / 0.3));
+    const fr = $('strip').children[PIDX * 2]; fr.style.transform = `scale(${ts >= 4.51 ? lerp(1.22, 1.12, pk) : 1})`; fr.style.zIndex = 3;
+    if (ts >= 4.51) { // in/out marks snap onto the chosen moment (the cut)
+      ['mA', 'mB'].forEach((id, i) => { const e = $(id); e.style.display = 'block'; e.style.left = (540 + (i ? 1 : -1) * 186 - 4) + 'px'; e.style.top = (870 - 30) + 'px'; e.style.height = (229 * E.snapSettle(clamp((ts - 4.51) / 0.2))) + 'px'; });
+    }
+    if (ts > 2.4) cam = { zoom: lerp(1.0, 1.55, E.cameraIO(clamp((ts - 2.0) / 0.9))) * (1 + 0.03 * Math.exp(-Math.max(0, ts - 4.51) / 0.14) * (ts >= 4.51 ? 1 : 0)), x: 540, y: 955, rot: 0 };
+  }
+  /* S2 -> S3: the chosen frame becomes the travelling picture, grows, then lands as card 1 of the real UI */
+  if (!seam && t >= 4.6 && t < 6.33) {
+    const g = E.hardExit(clamp((t - 4.6) / 0.8));               // grow to feed width (accelerating into the switch)
+    const m = E.cameraIO(clamp((t - 5.4) / 0.93));               // morph into the card (16:9 -> 9:16 crop)
+    const w0 = lerp(520, 1080, g), h0 = lerp(293, 1920 * 0.62, g);
+    const cx = t < 5.4 ? 540 : lerp(540, CARD04.cx, m), cy = t < 5.4 ? 960 : lerp(960, CARD04.cy, m);
+    const w = t < 5.4 ? w0 : lerp(1080, CARD04.w, m), h = t < 5.4 ? h0 : lerp(1190, CARD04.h, m);
+    setPV(cx, cy, w, h, lerp(14, 26, g), 'live_trails.jpg', '30% 50%', t >= 5.4 && m > 0.6);
+  }
+  /* S3 real project screen: the pipeline lights up on the words */
+  if (!seam && t >= 5.4 && t < 7.95) {
+    $('ui04').style.display = 'block';
+    const r2 = $('ring2'); r2.style.display = t >= 6.33 ? 'block' : 'none';
+    r2.style.cssText += `;display:${t >= 6.33 ? 'block' : 'none'};left:${292}px;top:${380}px;width:${236}px;height:${170}px;opacity:${1 - clamp((t - 7.4) / 0.3)};transform:scale(${lerp(1.15, 1, E.snapSettle(clamp((t - 6.33) / 0.3)))})`;
+    const r3 = $('ring3');
+    r3.style.cssText += `;display:${t >= 6.99 ? 'block' : 'none'};left:${528}px;top:${380}px;width:${240}px;height:${170}px;opacity:${1 - clamp((t - 7.7) / 0.2)};transform:scale(${lerp(1.15, 1, E.snapSettle(clamp((t - 6.99) / 0.3)))})`;
+    cam = camera2D(t, { keys: [[5.4, 1.0, 540, 960, 0], [7.2, 1.06, 540, 1000, 0, E.cameraIO], [7.95, 1.9, 272, 1265, 0, E.hardExit]], punches: [{ t: 6.33, amt: 0.02 }, { t: 6.99, amt: 0.015 }] });
+  }
+  /* S4 corta / vertical / legenda: the cut fills the feed */
+  if (!seam && t >= 7.95 && t < 10.9) {
+    const fill = E.snapSettle(clamp((t - 7.95) / 0.12)), back = E.cameraIO(clamp((t - 10.3) / 0.6));
+    const cx = lerp(540, CARD06.cx, back), cy = lerp(960, CARD06.cy, back), w = lerp(1080, CARD06.w, back), h = lerp(1920, CARD06.h, back);
+    const rot = t < 8.49 ? 0 : lerp(-3, 0, E.snapSettle(clamp((t - 8.49) / 0.4)));
+    setPV(cx, cy, w + 2 * (1 - fill) * 40, h, lerp(0, 26, back), 'live_trails.jpg', `${50 - 8 * Math.sin((t - 7.95) * 0.7)}% 50%`, false, rot);
+    $('pvImg').style.transform = `scale(${1.04 + 0.04 * (t - 7.95)})`;
+    if (t >= 10.3) $('ui06').style.display = 'block';
+    $('kc').style.top = '1380px';
+  }
+  /* S5 real review: tap "Aprovar corte" (aprova) then "Baixar MP4" (baixa) */
+  if (!seam && t >= 10.9 && t < 13.05) {
+    const approved = t >= 11.65;
+    $(approved ? 'ui07' : 'ui06').style.display = 'block';
+    const fx = track(t, [[10.9, 980], [11.55, 300, E.softLand], [12.3, 300], [12.45, 300]]), fy = track(t, [[10.9, 1900], [11.55, 975, E.softLand], [12.05, 995, E.cameraIO], [12.45, 975, E.softLand]]);
+    const press = (tp) => (t >= tp && t < tp + 0.1 ? 0.8 : 1);
+    const f = $('finger'); f.style.display = 'block'; f.style.left = fx + 'px'; f.style.top = fy + 'px'; f.style.transform = `scale(${press(11.65) * press(12.53)})`;
+    if (t >= 12.53) { // the approved cut is downloaded: it lifts out of the card and flies to the centre
+      const d = E.cameraIO(clamp((t - 12.53) / 0.5));
+      setPV(lerp(CARD06.cx, 540, d), lerp(CARD06.cy, 960, d), lerp(CARD06.w, 300, d), lerp(CARD06.h, 534, d), 24, 'live_trails.jpg', '30% 50%', true, lerp(0, -6, d));
+      f.style.opacity = 1 - clamp((t - 12.6) / 0.15);
+    }
+    cam = { zoom: 1 + 0.018 * Math.exp(-Math.max(0, t - 11.65) / 0.12) * (t >= 11.65 ? 1 : 0) + 0.018 * Math.exp(-Math.max(0, t - 12.53) / 0.12) * (t >= 12.53 ? 1 : 0), x: 540, y: 960, rot: 0 };
+  }
+  /* S6 "Sua live rende cortes": a grid of cuts fills the frame */
+  if (!seam && t >= 13.0 && t < 15.45) {
+    $('grid').style.display = 'block';
+    const conv = E.accelExit(clamp((t - 15.05) / 0.35));
+    gEls.forEach((g, i) => { const s = SLOTS[i], k = springTrack(t, [[0, 0], [GT[i], 1]], SPRING.base), born = t >= GT[i];
+      const punch = 1 + 0.05 * Math.exp(-Math.max(0, t - 14.21) / 0.12) * (t >= 14.21 ? 1 : 0);
+      const x = lerp(540 - 170, s.x, k), y = lerp(960 - 302, s.y, k);
+      g.style.cssText = `left:${lerp(x, 540 - 170, conv)}px;top:${lerp(y, 960 - 302, conv)}px;opacity:${born ? 1 : 0};transform:scale(${lerp(0.5, 1, k) * punch * lerp(1, 0.2, conv)}) rotate(${(i % 2 ? 1 : -1) * 3 * (1 - k)}deg)`; });
+    if (t < 13.3) setPV(540, 960, 300, 534, 24, 'live_trails.jpg', '30% 50%', true, -6 * (1 - clamp((t - 13.0) / 0.3)));
+    cam = { zoom: 1.0 + 0.02 * clamp((t - 13) / 2), x: 540, y: 960, rot: 0 };
+  }
+  /* S7 the mark builds (contact on "aqui"), lockup, living hold, then the loop seam */
+  const endOn = !seam ? t >= 15.3 : true;
+  $('end').style.display = endOn ? 'block' : 'none';
+  if (endOn) {
+    const fly = E.hardExit(clamp((t - 15.3) / 0.19)), sq = t >= 15.49 && t < 15.556 ? 0.86 : 1, off = (1 - fly) * 70, rotb = (1 - fly) * 50;
+    $('icon').style.background = t >= 15.49 ? '#101013' : 'transparent';
+    $('icon').innerHTML = `<svg viewBox="0 0 64 64" width="300" height="300" style="overflow:visible"><g transform="translate(${-off} 0) rotate(${-rotb} 20 32) translate(0 ${32 * (1 - sq)}) scale(1 ${sq})"><path fill="#ff795f" d="M15 13h19L23 34l11 17H15L5 34z"/></g><g transform="translate(${off} 0) rotate(${rotb} 44 32) translate(0 ${32 * (1 - sq)}) scale(1 ${sq})"><path fill="#ff795f" d="M39 13h19L47 34l11 17H39L29 34z"/></g></svg>`;
+    $('icon').style.transform = `scale(${lerp(1.12, 1, E.snapSettle(clamp((t - 15.49) / 0.4))) * (1 + 0.015 * Math.sin(t * 2.2))})`;
+    const sub = (id, t0, d = 50) => { const k = clamp((t - t0) / 0.45); $(id).style.opacity = clamp((t - t0) / 0.06); $(id).style.transform = `${id === 'cta' ? 'translateX(-50%) ' : ''}translateY(${(1 - E.softLand(k)) * d}px)`; };
+    sub('word', 15.7); sub('tag', 15.95, 40); sub('cta', 16.2, 30); sub('sig', 16.45, 20);
+    const lift = seam ? E.hardExit(clamp((t - 18.2) / 0.8)) : 0;
+    $('end').style.transform = `translateY(${-lift * 2000}px) scale(${1 + 0.02 * clamp((t - 15.5) / 2.7)})`;
+  }
+  if (seam) { // under the sheet: the cold-open frame, as at t = 0 (the loop point)
+    $('liveF').style.display = 'block'; $('liveF').style.opacity = 1; $('liveF').style.transform = 'none';
+    $('liveF').style.left = '0px'; $('liveF').style.top = '0px'; $('liveF').style.width = '1080px'; $('liveF').style.height = '1920px'; $('liveF').style.borderRadius = '0px';
+    chatEls.forEach((e, i) => { e.style.top = (900 + i * 62) + 'px'; });
+    $('bg').style.display = 'block'; cam = { zoom: 1.06, x: 540, y: 960, rot: -1.2 };
+  }
+  karaoke(t);
+  $('world').style.transform = camCSS(cam, 1080, 1920);
+  $('grain').style.transform = `translate(${(Math.floor(t * 24) % 7) * -3}px,${(Math.floor(t * 24) % 5) * -3}px) scale(2.03)`;
+}
+mount({ duration: 19, fps: 30, render, ready: fetch('timeline.json').then((r) => r.json()).then((j) => { TL = j; buildBlocks(); })
+  .then(() => document.fonts.load("136px 'Archivo Black'")).then(() => document.fonts.load('900 78px Inter')) });
+</script>
+</body></html>
