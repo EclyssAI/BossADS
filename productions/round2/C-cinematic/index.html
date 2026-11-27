@@ -105,6 +105,9 @@ const SPACING = 2.05, NF = 34, P = 9, FLOW = 18, U0 = FLOW - P * SPACING;
 const BEAT = 60 / 90, STEPS = 6;
 const flow = (t) => { const k = Math.min(STEPS, Math.floor(t / BEAT)), ph = t / BEAT - k;
   return FLOW * Math.min(1, (k + (k < STEPS ? E.snapSettle(clamp(ph / 0.55)) : 0)) / STEPS); };
+// round 2: the projector steps run in REAL time on the 90 BPM grid (the narration time-warp made them drift into a constant crawl)
+const STEPS_R = 8, flowR = (T) => { const k = Math.min(STEPS_R, Math.floor(T / BEAT)), ph = T / BEAT - k;
+  return FLOW * Math.min(1, (k + (k < STEPS_R ? E.snapSettle(clamp(ph / 0.55)) : 0)) / STEPS_R); };
 const base = new THREE.Group(); scene.add(base);
 { // film base: a long dark band following the path
   const pts = [], N = 160, Wb = 3.95; const pos = [], idx = [];
@@ -183,7 +186,7 @@ const pv = new THREE.Vector3();
 function render(T) {
   if (!TX) return;
   const t = warp(T);
-  const f = flow(t), fall = E.accelExit(clamp((t - 5.45) / 1.6));
+  const f = flowR(T), fall = E.accelExit(clamp((t - 5.45) / 1.6));
   const glow = E.calmLand(clamp((t - 3.7) / 1.1)) * (1 - E.cameraIO(clamp((t - 5.6) / 1.0)));
   base.position.y = -fall * 6; base.visible = t < 7.4;
   // frames slide along the path (the live flows), the chosen one is hidden once the hero takes over
