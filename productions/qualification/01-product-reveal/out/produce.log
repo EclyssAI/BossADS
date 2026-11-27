@@ -1,5 +1,0 @@
-30/300 frames  33s60/300 frames  64s90/300 frames  95s120/300 frames  128s150/300 frames  161s180/300 frames  199s210/300 frames  243s240/300 frames  285s270/300 frames  330s300/300 frames  379s
-/home/user/BossADS/productions/qualification/01-product-reveal/out/picture.mp4: 300 frames x 6 sub in 384.3s (1281 ms/frame)
-audio -> /home/user/BossADS/productions/qualification/01-product-reveal/out/mix.wav  -14.1 LUFS  -1.9 dBTP
-{"G1_format": true, "G2_integrity": true, "G3_loudness": true, "G5_motion": true, "G4_sync": true, "G6_ending": true} PASS
-final -> /home/user/BossADS/productions/qualification/01-product-reveal/out/final.mp4

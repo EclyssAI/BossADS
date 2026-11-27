@@ -1,5 +1,0 @@
-30/450 frames  19s60/450 frames  39s90/450 frames  58s120/450 frames  79s150/450 frames  101s180/450 frames  125s210/450 frames  153s240/450 frames  184s270/450 frames  214s300/450 frames  242s330/450 frames  269s360/450 frames  297s390/450 frames  319s420/450 frames  339s450/450 frames  362s
-/home/user/BossADS/productions/qualification/02-beat-sync/out/picture.mp4: 450 frames x 6 sub in 373.3s (829 ms/frame)
-audio -> /home/user/BossADS/productions/qualification/02-beat-sync/out/mix.wav  -14.1 LUFS  -2.8 dBTP
-{"G1_format": true, "G2_integrity": true, "G3_loudness": true, "G5_motion": true, "G4_sync": true, "G7_beat_grid": false, "G6_ending": true} FAIL
-final -> /home/user/BossADS/productions/qualification/02-beat-sync/out/final.mp4
