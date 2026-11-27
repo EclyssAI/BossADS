@@ -1,5 +1,15 @@
 # 11 — Lessons log (from independent reviews; newest first). Read before directing a new film.
 
+## 2026-11-27 · Final independent review (all three): 59.3 / 58.5 / 58.8 — NOT yet qualified (target ≥ 75)
+Structural gaps that repeat across films (fix these first on the next film):
+1. Card/mockup on a void during the payoff — the payoff must fill the frame or live inside a world.
+2. No real product on screen — get real UI captures (or honest recreations of real UI atoms, labelled) before animating; stock photos cannot carry a product film.
+3. Identical chapter layouts read as a deck — vary layout per chapter or morph inside the frame.
+4. Sound arc: hook within 4–6 dB of the body, drop +4–6 dB over the build, music resolves (no cut tail), ≤ 10 SFX per 10 s.
+5. Every film ends with a readable mark build (≥ 6 frames of visible assembly), a verified CTA and the signature.
+6. Motion between beats: add secondary motion/overlap so beat-locked films don't "blink and stop".
+7. Write risers as `ends_at` in the timeline (the engine already ends them on the event) so reviewers read them right.
+
 ## 2026-11-27 · Qualification test 3 (Cinematic 3D) — reviewer 57 → fixes applied
 1. **The payoff must take the screen.** A 9:16 "cut" floating at 0.5 × 0.5 of the frame for 3 s is a card on a void. Push THROUGH until the protagonist fills ~90 % (it becomes the Reel), then pull back for the mark.
 2. **Constant-speed conveyors read as mechanical** (G5 43 %). Give flow a meaning and a rhythm: film advancing one eased step per beat (projector).
