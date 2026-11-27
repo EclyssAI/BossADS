@@ -1,0 +1,5 @@
+30/300 frames  92s60/300 frames  160s90/300 frames  232s120/300 frames  294s150/300 frames  355s180/300 frames  421s210/300 frames  493s240/300 frames  567s270/300 frames  638s300/300 frames  707s
+/home/user/BossADS/productions/qualification/03-cinematic-3d/out/picture.mp4: 300 frames x 4 sub in 710.8s (2369 ms/frame)
+audio -> /home/user/BossADS/productions/qualification/03-cinematic-3d/out/mix.wav  -14.1 LUFS  -2.0 dBTP
+{"G1_format": true, "G2_integrity": true, "G3_loudness": true, "G5_motion": false, "G4_sync": true, "G6_ending": true} FAIL
+final -> /home/user/BossADS/productions/qualification/03-cinematic-3d/out/final.mp4
