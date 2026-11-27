@@ -49,7 +49,7 @@
    "t1": 10.0,
    "beat": "assinatura",
    "camera": "cortina de papel sobre a tela + câmera entra na tela; lâminas voam e montam o ícone no hit",
-   "hit": 8.4
+   "hit": 8.55
   }
  ],
  "music": {
@@ -214,18 +214,18 @@
    "gain_db": -14
   },
   {
-   "t": 8.4,
+   "t": 8.55,
    "type": "snip",
    "gain_db": -8,
    "pitch": 0.8
   },
   {
-   "t": 8.4,
+   "t": 8.55,
    "type": "subdrop",
    "gain_db": -9
   },
   {
-   "t": 8.45,
+   "t": 8.6,
    "type": "shimmer",
    "gain_db": -16
   }
@@ -241,13 +241,13 @@
     "kind": "appear"
    },
    {
-    "t": 8.4,
+    "t": 8.55,
     "kind": "contact"
    }
   ],
   "holds": [
    [
-    8.95,
+    9.1,
     10.0
    ]
   ]
