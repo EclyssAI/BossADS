@@ -92,7 +92,10 @@ const prac = new THREE.PointLight('#ff795f', 0, 7, 2); scene.add(prac);
 // ribbon path: the live as a strip of film lying on the floor
 const pathX = (u) => 1.4 * Math.sin(u * 0.07 + 0.6);
 const SPACING = 2.05, NF = 34, P = 9, FLOW = 18, U0 = FLOW - P * SPACING;
-const flow = (t) => FLOW * E.calmLand(clamp(t / 4.3));
+// the live advances like film in a projector: one eased step per beat (90 BPM = 0.667 s), 6 steps, then it rests on the peak
+const BEAT = 60 / 90, STEPS = 6;
+const flow = (t) => { const k = Math.min(STEPS, Math.floor(t / BEAT)), ph = t / BEAT - k;
+  return FLOW * Math.min(1, (k + (k < STEPS ? E.snapSettle(clamp(ph / 0.55)) : 0)) / STEPS); };
 const base = new THREE.Group(); scene.add(base);
 { // film base: a long dark band following the path
   const pts = [], N = 160, Wb = 3.95; const pos = [], idx = [];
