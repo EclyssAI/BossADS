@@ -4,7 +4,7 @@
   "w": 1080,
   "h": 1920,
   "fps": 30,
-  "duration": 19.0,
+  "duration": 17.6,
   "bpm": 100,
   "offset": 0.0,
   "key_root": 57,
@@ -15,8 +15,9 @@
  "vo": {
   "file": "../_vo/A_take1.mp3",
   "t": 0.25,
-  "duck_db": 9,
-  "mix_db": -1
+  "duck_db": 14,
+  "mix_db": -1,
+  "carve_db": 8
  },
  "captions": [
   {
@@ -296,7 +297,7 @@
    },
    {
     "t0": 15.4,
-    "t1": 16.2,
+    "t1": 15.9,
     "layers": [
      "pad",
      "sub"
@@ -335,20 +336,14 @@
    ]
   ],
   "ending": "resolve",
-  "resolve_at": 16.2,
-  "fade_out": 1.3,
-  "gain_db": -5,
+  "resolve_at": 15.9,
+  "fade_out": 0.5,
+  "gain_db": -9,
   "swing": 0.55,
-  "tail": 1.0
+  "tail": 1.0,
+  "resolve_db": -4
  },
  "sfx": [
-  {
-   "t": 1.6,
-   "type": "whoosh",
-   "dur": 0.8,
-   "gain_db": -15,
-   "pitch": 0.8
-  },
   {
    "t": 4.51,
    "type": "snip",
@@ -360,30 +355,21 @@
    "gain_db": -12
   },
   {
-   "t": 6.33,
-   "type": "pop",
-   "gain_db": -18
-  },
-  {
    "t": 8.07,
-   "type": "swish",
-   "gain_db": -14
+   "type": "snip",
+   "gain_db": -12,
+   "pitch": 1.15
   },
   {
    "t": 11.65,
    "type": "click",
-   "gain_db": -8
+   "gain_db": -7
   },
   {
    "t": 12.53,
    "type": "click",
-   "gain_db": -9,
+   "gain_db": -11,
    "pitch": 0.9
-  },
-  {
-   "t": 14.21,
-   "type": "thud",
-   "gain_db": -12
   },
   {
    "t": 15.49,
