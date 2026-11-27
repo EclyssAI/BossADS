@@ -35,3 +35,14 @@ Structural gaps that repeat across films (fix these first on the next film):
 8. **Thrown/ejected cards must clear fast** (softLand 0.34 s) or they hide the new content and its captions.
 9. **Risers must lead INTO a hit**, not start on one; don't stack 3 SFX on one frame; ~10 SFX in 10 s is the upper bound.
 10. **Shutter convention**: trailing shutter so hard cuts stay on their frame (centred shutter made a 1-frame dissolve, detected +33 ms late).
+
+## 2026-11-27 · Round 2 (narrated films): review of film A (62.5) and the B sync failure, with fixes
+1. **Measure voice against music; don't assume.** The stems are now written at the mix's own scale (`mix_vo.wav` / `mix_music.wav`), and the engine prints `speech-over-music`. Round-2 v1 measured only +2.5 to +6 dB. Target: ≥ +10 dB RMS in speech regions, with `vo.duck_db` 14 and `music.gain_db` −9.
+2. **Align SFX by ATTACK, not by argmax.** The "snip" has two blade clicks, and its peak is the second one, 28 ms after the attack. Aligning by peak put the attack 28 ms early, and G4 measured −34 ms. `place_sfx` now aligns on the 50 % crossing of a 2 ms envelope.
+3. **A consonant can own the hit.** When the narration's syllable falls 40–90 ms from the hit, its onset beats the SFX. `vo.carve_db` (8 dB, from −90 to +40 ms around each `qa.hits`) opens space in the voice. A plain click under speech needs about −6 dB to read.
+4. **Karaoke: quantize to the frame and reserve width.** With subframe motion blur, the block swap blended two blocks ("ghosts"). Scaling inline-block words by 1.12 swallowed the spaces between them. Fix: `t = floor(t·fps)/fps` in `karaoke()`, margin .27em, scale ≤ 1.1.
+5. **Captions move by scene, only at block boundaries,** and never over the UI's own text, a toast or the grid tiles. On a grid, the caption goes on a torn-paper strip (collage) instead of floating over the tiles.
+6. **The verbs in the script must happen on screen.** "Corta / vertical / legenda" was 2.3 s of wallpaper. Now blades cut the 16:9 frame, the 9:16 slab becomes the screen, and the caption is stamped on it. Don't fake a UI that doesn't exist: the real editor is a form, not a timeline.
+7. **One photo must not play every role.** Using the same image in 6 places makes the "moment" a non-event. The moment needs to happen: a burst that flashes on the word "quase", with the chat exploding.
+8. **End-card rules (owner): no hard cut into the card.** The grid collapses into the icon point, and the paper world opens from there. The lockup lasts ≤ 1.4 s with a continuous push. The loop seam ends with the sheet fully gone on the last frame, so the last frame equals frame 0.
+9. **Live UI recapture** works without touching the SaaS: swap the demo media in the isolated scratch DB, reset the clip status there, and re-run the Playwright script.

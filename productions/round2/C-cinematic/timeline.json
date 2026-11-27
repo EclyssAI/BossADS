@@ -15,8 +15,9 @@
  "vo": {
   "file": "../_vo/C2_take2.mp3",
   "t": 0.3,
-  "duck_db": 8,
-  "mix_db": -1
+  "duck_db": 14,
+  "mix_db": -1,
+  "carve_db": 8
  },
  "captions": [
   {
@@ -282,7 +283,7 @@
   "ending": "resolve",
   "resolve_at": 16.2,
   "fade_out": 1.8,
-  "gain_db": -5,
+  "gain_db": -9,
   "swing": 0.5,
   "tail": 1.0
  },

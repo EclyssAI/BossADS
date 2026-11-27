@@ -356,15 +356,15 @@ def music(tl):
     # resolution: the last section can end on a sustained tonic chord with a long tail (never a hard stop)
     if mus.get("ending") == "resolve":
         tr = mus.get("resolve_at", meta["duration"] - 1.6)
-        nn = int((dur - tr) * SR)
+        nn = int((dur - tr) * SR); rg = 10 ** (mus.get("resolve_db", 0) / 20)  # resolve_db: keep the chord under the climax
         if nn > 0:
             x = np.zeros(nn)
             for m in [root + iv for iv in (0, 7, 12, 16, 19)]:
                 for dt in (-0.004, 0.0, 0.005):
                     x += saw(midi_hz(m), nn, dt)
             x = lp(x, 1500) * adsr(nn, 0.05, 0.6, 0.55, nn / SR * 0.7) / 15
-            put("pad", np.stack([x, np.roll(x, int(0.017 * SR))], axis=1) * 0.9, tr)
-            put("bass", np.sin(2 * np.pi * midi_hz(root - 24) * np.arange(nn) / SR) * adsr(nn, 0.02, 0.3, 0.7, nn / SR * 0.7) * 0.5, tr)
+            put("pad", np.stack([x, np.roll(x, int(0.017 * SR))], axis=1) * 0.9 * rg, tr)
+            put("bass", np.sin(2 * np.pi * midi_hz(root - 24) * np.arange(nn) / SR) * adsr(nn, 0.02, 0.3, 0.7, nn / SR * 0.7) * 0.5 * rg, tr)
     bus["lead"] = stereo_delay(bus["lead"], spb)
     # sidechain (pump) on bass/pad from kicks
     sc = np.ones(n)
@@ -402,8 +402,10 @@ def place_sfx(n, cues, seed=21):
         x = sfx(c["type"], c.get("dur"), c.get("pitch", 1.0), seed + i)
         if c.get("pan"):
             x = x * np.array([1 - max(0, c["pan"]), 1 + min(0, c["pan"])])[None, :]
-        # align the transient peak (not the file start) to the event time
-        lead = int(np.argmax(np.abs(x).sum(axis=1))) if c.get("align", "peak") == "peak" else 0
+        # align the ATTACK (first 2 ms-envelope crossing of 50 % of peak) to the event time: aligning the argmax
+        # misplaces multi-transient sounds (a snip's second blade click is its peak, 28 ms after its attack)
+        a = np.abs(x).sum(axis=1); w = max(1, int(0.002 * SR)); e = np.convolve(a, np.ones(w) / w, "same")
+        lead = int(np.argmax(e >= 0.5 * e.max())) if c.get("align", "attack") in ("attack", "peak") else 0
         if c["type"] in ("riser",):
             lead = len(x)  # risers END on the event
         i0 = int(round(c["t"] * SR)) - lead
@@ -508,10 +510,25 @@ def build(tl_path, out):
             c = a_ if g[k] < cur else r_
             cur = g[k] + (cur - g[k]) * c; sm[k] = cur
         m = m * sm[:, None]
-    mix = m * 10 ** (mus.get("gain_db", -6) / 20) + fx + vo * 10 ** (tl.get("vo", {}).get("mix_db", -1) / 20)
-    mix = limiter(norm(mix, 0.95))
+        # hit carve: a short VO dip around each sync hit so the hit transient, not a consonant, owns the onset
+        # (vo.carve_db, default 0 = off; window [t-90 ms, t+40 ms], 15 ms ramps)
+        cd = v.get("carve_db", 0)
+        if cd:
+            hits = [h if isinstance(h, (int, float)) else h["t"] for h in tl.get("qa", {}).get("hits", [])]
+            vo = apply_gain_ranges(vo, [[t - 0.09, t + 0.04, -abs(cd)] for t in hits], ramp=0.015, release=0.015)
+    mg = 10 ** (mus.get("gain_db", -6) / 20); vg = 10 ** (tl.get("vo", {}).get("mix_db", -1) / 20)
+    mix = m * mg + fx + vo * vg
+    k = 0.95 / (np.abs(mix).max() + 1e-9)
+    mix = limiter(mix * k)
     stems = os.path.splitext(out)[0]
-    write_wav(stems + "_music.wav", norm(m, 0.9)); write_wav(stems + "_sfx.wav", norm(fx, 0.9) if np.abs(fx).max() > 0 else fx)
+    # stems at the mix's own scale (pre-limiter), so speech-vs-music level can be measured
+    write_wav(stems + "_music.wav", m * mg * k); write_wav(stems + "_sfx.wav", fx * k)
+    if tl.get("vo"):
+        write_wav(stems + "_vo.wav", vo * vg * k)
+        sp = np.abs(vo[:, 0]) > np.abs(vo[:, 0]).max() * 0.02
+        if sp.any():
+            r = lambda a: 10 * np.log10((a[sp] ** 2).mean() + 1e-12)
+            print(f"speech-over-music (RMS, speech regions): {r(vo[:, 0] * vg) - r((m * mg)[:, 0]):+.1f} dB")
     i, tp = loudnorm(mix, out, meta.get("lufs", -14.0))
     print(f"audio -> {out}  {i:.1f} LUFS  {tp:.1f} dBTP")
 
