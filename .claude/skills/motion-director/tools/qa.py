@@ -149,7 +149,7 @@ def main():
     # G8 soft ending (owner rule: never end on a hard cut): picture still moving in the last 0.5 s and audio decaying into the end
     if q.get("soft_ending", True):
         tail_motion = float(np.mean(energy[-int(0.5 * fps_a):]))
-        hop = int(0.1 * sr); seg_db = [20 * np.log10(np.sqrt(np.mean(y[i:i + hop] ** 2)) + 1e-9) for i in range(max(0, len(y) - 10 * hop), len(y) - hop + 1, hop)]
+        hop = int(0.1 * sr); seg_db = [float(20 * np.log10(np.sqrt(np.mean(y[i:i + hop] ** 2)) + 1e-9)) for i in range(max(0, len(y) - 10 * hop), len(y) - hop + 1, hop)]
         decaying = len(seg_db) >= 3 and seg_db[-1] <= max(seg_db[:-1]) - 6
         gates["G8_soft_ending"] = {"pass": bool(tail_motion >= 0.08 and decaying and seg_db[-1] <= -24), "tail_motion": round(tail_motion, 3),
                                    "last_100ms_db": round(seg_db[-1], 1) if seg_db else None, "audio_decays": bool(decaying)}
