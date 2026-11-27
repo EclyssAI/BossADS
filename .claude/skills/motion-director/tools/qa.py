@@ -10,6 +10,7 @@ Gates (PASS/FAIL, never "justified"):
   G4 sync        every timeline.qa.hits[t]: visual event peak and audio onset within ±1 frame of t
   G5 motion      mechanical (linear) share <= 0.15 of motion-event frames; longest unplanned still <= 1.0 s
   G6 ending      last frame is not black, end card <= 1.4 s still
+  G7 beat grid   (qa.beat_sync) >= 90 % of detected cuts within ±1 frame of the half-beat grid
 Writes <outdir>/qa.json, qa.md, sheet + energy plot (analyze_video), and a 12-frame strip around each hit.
 """
 import json
@@ -130,6 +131,13 @@ def main():
     tol = round(f_ms + 1, 1)
     ok4 = all(ok_row(r) for r in rows)
     gates["G4_sync"] = {"pass": bool(ok4) if rows else None, "tolerance_ms": round(tol, 1), "hits": rows}
+    # beat alignment (music-led films): every detected cut vs the half-beat grid from timeline.meta
+    if q.get("beat_sync") and meta.get("bpm"):
+        spb = 60.0 / meta["bpm"]; off = meta.get("offset", 0.0); grid = spb / 2
+        offs = [round(1000 * (c - (off + round((c - off) / grid) * grid)), 1) for c in cuts]
+        within = [abs(o) <= 1000 / fps_a + 1 for o in offs]
+        gates["G7_beat_grid"] = {"pass": (sum(within) / len(within) >= 0.9) if within else None, "cuts": len(cuts),
+                                 "cuts_on_half_beat_ratio": round(sum(within) / len(within), 3) if within else None, "offsets_ms": offs}
     last_luma = float(lum[-1])
     end_still = 0.0
     for s in still[::-1]:

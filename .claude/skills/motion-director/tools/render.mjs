@@ -119,7 +119,8 @@ async function main() {
       const enc = encoder(parts[j]);
       for (let f = a; f < b; f++) {
         for (let s = 0; s < SUB; s++) {
-          const t = SUB > 1 ? f / FPS + (((s + 0.5) / SUB) - 0.5) * SHUTTER / FPS : f / FPS;
+          // trailing shutter (like a real camera: opens AT the frame time) so hard cuts stay on their frame
+          const t = SUB > 1 ? f / FPS + (s / SUB) * SHUTTER / FPS : f / FPS;
           await enc.write(await grab(page, Math.max(0, t)));
         }
         if (++doneFrames % 30 === 0) process.stdout.write(`\r${doneFrames}/${N} frames  ${((Date.now() - t0) / 1000).toFixed(0)}s`);

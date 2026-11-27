@@ -40,7 +40,7 @@ Read only what the task needs (token economy): this file → the one reference y
 | `tools/render.mjs` | Playwright → FFmpeg; `--sub 6` motion blur, `--jobs 3`, `--webgl`, `--stills`, `--root` |
 | `tools/audio_engine.py` | score + SFX + mix from timeline; deterministic loudness (−14 LUFS, true-peak safe for AAC) |
 | `tools/produce.sh` | full pipeline for one production folder |
-| `tools/qa.py` | gates G1–G6 (format, integrity, loudness, sync, motion, ending) + sheets/strips |
+| `tools/qa.py` | gates G1–G7 (format, integrity, loudness, sync, motion, ending, beat grid) + sheets/strips |
 | `tools/analyze_video.py` | reference decomposition: cuts, shot lengths, motion energy, curve shapes, camera, palette, tempo, cut-to-onset sync |
 | `tools/assets/*.py` | licensed asset fetch + collage treatments (cutout, torn, duotone, grade, halftone, screen replace, crop) |
 

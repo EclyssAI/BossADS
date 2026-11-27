@@ -28,7 +28,7 @@
 - Beat grid @30 fps: 90 BPM = 20 f, 100 = 18 f, 120 = 15 f, 150 = 12 f.
 
 ## Motion blur
-Render with `--sub 6 --shutter 0.5` (180° shutter, 6 subframes averaged). 4 subframes ghost on fast moves; 8 for whips. One grammar per film: either crisp-step or smeared — don't mix. For CSS blur as a stylistic smear, apply only on frames 0–1 of a fast entrance along the travel vector.
+Render with `--sub 6 --shutter 0.5` (180° shutter, 6 subframes averaged, **trailing** like a real camera: subframes sample [t, t + 0.5/fps], so a hard cut stays on its frame instead of becoming a 1-frame dissolve). 4 subframes ghost on fast moves; 8 for whips. One grammar per film: either crisp-step or smeared — don't mix. For CSS blur as a stylistic smear, apply only on frames 0–1 of a fast entrance along the travel vector.
 
 ## Transitions that read as studio work
 Match-cut on shape/position; product-as-wipe (P-009); camera through a screen (zoom until the screen fills the frame, swap to the next scene at max occlusion); the outgoing scene constructs the incoming (P-012); in/out marks that become crop edges; hard cut on a moving frame with a carried object. Fades only for single objects or a calm brand ending.

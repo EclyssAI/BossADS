@@ -382,6 +382,19 @@ def loudnorm(x, out, target=-14.0):
             break
         x = true_peak_limit(x * 10 ** ((target - i) / 20))
     os.replace(tmp, out)
+    # codec-aware true peak: the delivery is AAC, whose overshoot depends on the material (dense kicks ≈ +1.5 dB).
+    ceiling = -2.0
+    for _ in range(4):
+        aac = out + ".chk.m4a"
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", out, "-c:a", "aac", "-b:a", "256k", aac], check=True)
+        i_aac, tp_aac = measure(aac); os.remove(aac)
+        if tp_aac <= -1.1:
+            break
+        ceiling -= (tp_aac + 1.25)
+        import soundfile as sf
+        x, _ = sf.read(out, always_2d=True)
+        x = true_peak_limit(x * 10 ** ((target - measure(out)[0]) / 20), ceiling)
+        write_wav(out, x)
     return measure(out)
 
 

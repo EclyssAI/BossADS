@@ -9,6 +9,7 @@
 | G4 sync | each `qa.hits`: audio onset within ±1 f; visual event within ±1 f (`cut`/`appear`) or [−2 f, +1 f] (`contact`: objects accelerate into the hit, so motion peaks on the last travel frame) |
 | G5 motion | linear ("mechanical") share ≤ 15 % of motion-event frames; no unplanned still > 1 s |
 | G6 ending | last frame not black; end still ≤ 1.4 s |
+| G7 beat grid | (music-led, `qa.beat_sync`) ≥ 90 % of detected cuts within ±1 f of the half-beat grid; a whip that accelerates into a cut can be detected 1–2 f early — report it, don't hide it |
 Plus: determinism (render twice → identical `framemd5`), `sheet.jpg`, `energy.png` (motion energy, cuts, beats) and a 12-frame strip around every hit.
 
 ## Independent review (agent `md-qa-reviewer`, never the author)
