@@ -155,7 +155,7 @@ function render(t) {
     [['stA1', 1, -10], ['stA2', 3, 4], ['stA3', 5, -6]].forEach(([id, bb, r]) => { const k = t - at(bb), e = $(id);
       e.style.opacity = k < 0 ? 0 : 1; e.style.transform = `rotate(${r}deg) scale(${k < 0 ? 0 : (k < 0.034 ? 1.12 : lerp(1.12, 1, E.snapSettle(clamp((k - 0.034) / 0.3))))})`; });
     // exit: camera rolls INTO the cut (accelerating), cut at 4.0 at peak velocity
-    const ex = E.hardExit(clamp((t - 3.5) / 0.5));
+    const ex = E.hardExit(clamp((t - 3.78) / 0.22));
     cam = { zoom: 1 + 0.6 * ex + 0.012 * pulse, x: 540, y: 960, rot: -24 * ex };
   } else if (t < 8) {
     const s = [...STEPS].reverse().find((st) => b >= st.b), lt = t - at(s.b), i = STEPS.indexOf(s);
@@ -204,7 +204,7 @@ function render(t) {
       punches: half ? [24, 26].map((x) => ({ t: at(x), amt: 0.03 })) : Array.from({length: 8}, (_, j) => ({ t: at(16 + j), amt: j % 4 === 0 ? 0.04 : 0.018 })), punchDecay: 0.1 });
     cam.rot = (bar % 2 ? 1 : -1) * 0.8;
     // exit into the tag: accelerate up, cut on beat 28
-    const ex = E.hardExit(clamp((t - 13.6) / 0.4));
+    const ex = E.hardExit(clamp((t - 13.8) / 0.2));
     cam.zoom *= 1 + 0.5 * ex; cam.y -= 300 * ex;
   } else {
     const lt = t - 14;
