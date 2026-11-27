@@ -81,7 +81,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--i
           <div id="live" class="abs"><i id="dot"></i><span>AO VIVO</span><span id="clock">02:47:13</span></div><div id="chat"></div>
           <div id="caps" class="abs"><span class="row" id="c1">O <span class="hl">melhor</span> momento</span><span class="row" id="c2">vira corte.</span></div>
           <div id="badge" class="abs"><svg width="34" height="34" viewBox="0 0 64 64"><path fill="#ff795f" d="M12 13h19L20 34l11 17H12L2 34zm24 0h19L44 34l11 17H36L26 34z" transform="translate(3)"/></svg><span>Clipei<b>AKI</b></span></div>
-          <div id="endscreen"></div>
+          <div id="endscreen"><div id="icon2" style="position:absolute;left:202px;top:332px;width:155px;height:155px;border-radius:34px"></div></div>
         </div>
       </div>
     </div>
@@ -293,21 +293,23 @@ function render(t) {
   $('frame').style.boxShadow = t >= 3.0 && t < 3.067 ? '0 0 0 6px #ff795f, 0 30px 80px rgba(0,0,0,.45)' : '';
 
   /* end card (viewport space): continues the paper screen the camera flew into; blades build the icon */
-  const endOn = t >= 8.4;  // camera has finished entering the paper screen: seamless
+  const endOn = t >= 8.4;  // cut to the viewport end card ON the hit (blades make contact on this same frame)
   $('end').style.opacity = endOn ? 1 : 0;
-  const ib = E.snapSettle(clamp((t - 8.55) / 0.4));
+  const ib = E.snapSettle(clamp((t - 8.4) / 0.4));
   const icon = $('icon');
   icon.style.transform = `scale(${lerp(1.14, 1, ib)})`;
-  const fly = E.hardExit(clamp((t - 8.4) / 0.15)), sq = t >= 8.55 && t < 8.617 ? 0.86 : 1;  // contact at 8.55
+  // blades fly in INSIDE the screen while the camera dives (8.25-8.40), contact at 8.40 = the cut to the viewport card
+  const fly = E.hardExit(clamp((t - 8.25) / 0.15)), sq = t >= 8.4 && t < 8.467 ? 0.86 : 1;
   const off = (1 - fly) * 46, rotb = (1 - fly) * 40;
-  icon.innerHTML = `<svg viewBox="0 0 64 64" width="300" height="300" style="overflow:visible"><g transform="translate(${-off} 0) rotate(${-rotb} 20 32) translate(0 ${32 * (1 - sq)}) scale(1 ${sq})"><path fill="#ff795f" d="M15 13h19L23 34l11 17H15L5 34z"/></g><g transform="translate(${off} 0) rotate(${rotb} 44 32) translate(0 ${32 * (1 - sq)}) scale(1 ${sq})"><path fill="#ff795f" d="M39 13h19L47 34l11 17H39L29 34z"/></g></svg>`;
-  icon.style.background = `rgba(16,16,19,${clamp((t - 8.53) / 0.06)})`;
-  const wk = clamp((t - 8.7) / 0.45);
-  $('word').style.cssText = `opacity:${clamp((t - 8.7) / 0.05)};transform:translateY(${(1 - E.softLand(wk)) * 60}px);filter:blur(${(1 - clamp(wk * 2)) * 5}px)`;
-  const tk = clamp((t - 9.0) / 0.45);
+  const svgI = (px) => `<svg viewBox="0 0 64 64" width="${px}" height="${px}" style="overflow:visible"><g transform="translate(${-off} 0) rotate(${-rotb} 20 32) translate(0 ${32 * (1 - sq)}) scale(1 ${sq})"><path fill="#ff795f" d="M15 13h19L23 34l11 17H15L5 34z"/></g><g transform="translate(${off} 0) rotate(${rotb} 44 32) translate(0 ${32 * (1 - sq)}) scale(1 ${sq})"><path fill="#ff795f" d="M39 13h19L47 34l11 17H39L29 34z"/></g></svg>`;
+  icon.innerHTML = svgI(300); $('icon2').innerHTML = t >= 8.2 ? svgI(155) : '';
+  icon.style.background = t >= 8.4 ? '#101013' : 'transparent'; $('icon2').style.background = 'transparent';  // the ink tile is born ON the contact frame
+  const wk = clamp((t - 8.55) / 0.45);
+  $('word').style.cssText = `opacity:${clamp((t - 8.55) / 0.05)};transform:translateY(${(1 - E.softLand(wk)) * 60}px);filter:blur(${(1 - clamp(wk * 2)) * 5}px)`;
+  const tk = clamp((t - 8.85) / 0.45);
   $('tag').style.cssText = `opacity:${clamp(tk * 3)};transform:translateY(${(1 - E.softLand(tk)) * 40}px)`;
-  $('sig').style.opacity = clamp((t - 9.25) / 0.3);
-  const ck2 = clamp((t - 9.15) / 0.35); $('cta').style.opacity = clamp(ck2 * 4); $('cta').style.transform = `translateX(-50%) scale(${t < 9.15 ? 0.9 : lerp(1.12, 1, E.snapSettle(ck2))})`;
+  $('sig').style.opacity = clamp((t - 9.1) / 0.3);
+  const ck2 = clamp((t - 9.0) / 0.35); $('cta').style.opacity = clamp(ck2 * 4); $('cta').style.transform = `translateX(-50%) scale(${t < 9.0 ? 0.9 : lerp(1.12, 1, E.snapSettle(ck2))})`;
   // a living end card: imperceptible push so the last frame is not frozen
   $('end').style.transform = `scale(${1 + 0.012 * clamp((t - 8.6) / 1.4)})`;
   $('grain').style.transform = `translate(${(Math.floor(t * 24) % 7) * -3}px,${(Math.floor(t * 24) % 5) * -3}px) scale(2.03)`;
