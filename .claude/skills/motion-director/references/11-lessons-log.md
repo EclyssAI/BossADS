@@ -1,0 +1,13 @@
+# 11 — Lessons log (from independent reviews; newest first). Read before directing a new film.
+
+## 2026-11-27 · Qualification test 1 (ClipeiAKI Product Reveal) — reviewer score 59.5 → fixes applied
+1. **The musical peak must land on the most active picture.** v2 put the "body" section (kick/clap/arp) over a static centred phone (5.6–8.0 s): the energy plot showed a flat valley under the loudest music. Fix: the product acts at feed scale on the peak (moments of the same live swap on each beat, caption words on the beat, punch-ins).
+2. **"Live" has to look live.** A still photo + a fast timecode reads as a road, not a stream. Add in-frame life tied to the product (chat flood at the peak, pulsing REC dot) — no faces, no third-party gameplay.
+3. **Decoration without motive is clutter.** Palms/skyline added "vibe" but not meaning; 6 elements fought for the frame in 0–3 s. Keep ≤ 3 elements per beat, each with a job.
+4. **A device mockup centred on a dark ground is a deck slide**, even with a nice bezel. Push the camera so the product fills the feed, or make it act.
+5. **Endings: build the mark for real.** Blades must travel and make contact on the hit (squash 2 f), not fade in; no hard switch while the old screen is visible — wipe a paper sheet over it, then cut on the hit.
+6. **Contrast**: brand coral #ff795f on light paper ≈ 2:1 → use #d6452b (≈ 3.9:1) for text on paper; keep coral for shapes.
+7. **Subframe motion blur ghosts changing text** (timecodes/counters show two values). Quantise such text per frame (`Math.floor(t*fps)/fps`).
+8. **Thrown/ejected cards must clear fast** (softLand 0.34 s) or they hide the new content and its captions.
+9. **Risers must lead INTO a hit**, not start on one; don't stack 3 SFX on one frame; ~10 SFX in 10 s is the upper bound.
+10. **Shutter convention**: trailing shutter so hard cuts stay on their frame (centred shutter made a 1-frame dissolve, detected +33 ms late).

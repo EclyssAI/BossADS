@@ -39,8 +39,8 @@
    "id": "S4_product",
    "t0": 5.4,
    "t1": 8.0,
-   "beat": "cortes.",
-   "camera": "drift lento 2.5D, parallax 2x entre camadas",
+   "beat": "cortes. -> o produto no pico: momentos da mesma live trocam no beat, cortes anteriores ejetados",
+   "camera": "push para escala de feed no hit (1.24x), punch em cada troca de momento, sem tilt",
    "hit": 5.4
   },
   {
@@ -48,7 +48,7 @@
    "t0": 8.0,
    "t1": 10.0,
    "beat": "assinatura",
-   "camera": "lâminas voam para o centro e montam o ícone",
+   "camera": "cortina de papel sobre a tela + câmera entra na tela; lâminas voam e montam o ícone no hit",
    "hit": 8.4
   }
  ],
@@ -143,10 +143,10 @@
  },
  "sfx": [
   {
-   "t": 3.0,
-   "type": "riser",
-   "dur": 1.5,
-   "gain_db": -15
+   "t": 2.55,
+   "type": "pop",
+   "gain_db": -20,
+   "pitch": 1.3
   },
   {
    "t": 3.0,
@@ -186,7 +186,30 @@
    "gain_db": -5
   },
   {
-   "t": 8.15,
+   "t": 5.4,
+   "type": "riser",
+   "dur": 1.3,
+   "gain_db": -15
+  },
+  {
+   "t": 6.0,
+   "type": "tick",
+   "gain_db": -18
+  },
+  {
+   "t": 6.6,
+   "type": "tick",
+   "gain_db": -18,
+   "pitch": 1.1
+  },
+  {
+   "t": 7.2,
+   "type": "tick",
+   "gain_db": -18,
+   "pitch": 1.2
+  },
+  {
+   "t": 8.1,
    "type": "swish",
    "gain_db": -14
   },
@@ -205,18 +228,6 @@
    "t": 8.45,
    "type": "shimmer",
    "gain_db": -16
-  },
-  {
-   "t": 5.95,
-   "type": "pop",
-   "gain_db": -19,
-   "pitch": 0.9
-  },
-  {
-   "t": 6.2,
-   "type": "pop",
-   "gain_db": -19,
-   "pitch": 1.1
   }
  ],
  "qa": {
@@ -231,7 +242,7 @@
    },
    {
     "t": 8.4,
-    "kind": "cut"
+    "kind": "contact"
    }
   ],
   "holds": [

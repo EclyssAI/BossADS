@@ -57,6 +57,7 @@ Setup (once): `npm ci --prefix vendor` (three.js), Python venv with `librosa sce
 - `references/08-qa-and-scoring.md` — gates, 0–100 rubric, independent review protocol
 - `references/09-studio-decompositions.md` — Ordinary Folk, Motionwisp, Buck, School of Motion: measured principles
 - `references/10-toolchain.md` — stack decision, benchmarks, licenses, security
+- `references/11-lessons-log.md` — what independent reviews caught and how it was fixed (read before a new film)
 
 ## Agents (`.claude/agents/`)
 `md-creative-director` (concept, art direction, final cut) · `md-retention-strategist` (script, hook, CTA) · `md-motion-designer` (2D/AE-style animation, type) · `md-3d-artist` (Three.js/Blender, light, materials, camera) · `md-editor` (assets, collage, B-roll, assembly) · `md-sound-designer` (score, SFX, mix) · `md-qa-reviewer` (independent scoring; never the author). They share one `timeline.json`.
