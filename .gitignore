@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+# render intermediates (finals, QA evidence and timelines are versioned)
+productions/**/out/picture.mp4
+productions/**/out/mix.wav
+productions/**/out/mix_music.wav
+productions/**/out/mix_sfx.wav
+productions/**/out/*.part*.mp4
+productions/**/out/*.concat.txt

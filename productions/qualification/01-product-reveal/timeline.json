@@ -1,0 +1,244 @@
+{
+ "meta": {
+  "title": "ClipeiAKI — Product Reveal (qualificação 1)",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "duration": 10.0,
+  "bpm": 100,
+  "offset": 0.0,
+  "key_root": 57,
+  "seed": 11,
+  "lufs": -14
+ },
+ "intent": "Um único objeto protagonista (o quadro da live) atravessa o filme: é cortado pela marca, vira corte vertical, vira produto, vira assinatura. Sem cortes secos; a cena que sai constrói a que entra.",
+ "scenes": [
+  {
+   "id": "S1_live",
+   "t0": 0.0,
+   "t1": 1.8,
+   "beat": "Sua live",
+   "camera": "push-out de 2.0x no selo AO VIVO até o quadro inteiro (log zoom, dolly)"
+  },
+  {
+   "id": "S2_peak",
+   "t0": 1.8,
+   "t1": 3.0,
+   "beat": "rende",
+   "camera": "leve push 1.1x no pico; punch no corte",
+   "hit": 3.0
+  },
+  {
+   "id": "S3_reframe",
+   "t0": 3.0,
+   "t1": 5.4,
+   "beat": "corte vertical",
+   "camera": "segue o objeto, roll -2.5° -> 0"
+  },
+  {
+   "id": "S4_product",
+   "t0": 5.4,
+   "t1": 8.0,
+   "beat": "cortes.",
+   "camera": "drift lento 2.5D, parallax 2x entre camadas",
+   "hit": 5.4
+  },
+  {
+   "id": "S5_lockup",
+   "t0": 8.0,
+   "t1": 10.0,
+   "beat": "assinatura",
+   "camera": "lâminas voam para o centro e montam o ícone",
+   "hit": 8.4
+  }
+ ],
+ "music": {
+  "sections": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "name": "intro",
+    "layers": [
+     "pad",
+     "hat"
+    ],
+    "energy": 0.35
+   },
+   {
+    "t0": 3.0,
+    "t1": 5.4,
+    "name": "lift",
+    "layers": [
+     "pad",
+     "hat",
+     "bass",
+     "arp"
+    ],
+    "energy": 0.55
+   },
+   {
+    "t0": 5.4,
+    "t1": 8.4,
+    "name": "body",
+    "layers": [
+     "kick",
+     "clap",
+     "hat",
+     "bass",
+     "pad",
+     "arp"
+    ],
+    "energy": 0.8
+   },
+   {
+    "t0": 8.4,
+    "t1": 10.6,
+    "name": "resolve",
+    "layers": [
+     "pad",
+     "sub"
+    ],
+    "energy": 0.5
+   }
+  ],
+  "chords": [
+   [
+    0,
+    "min7"
+   ],
+   [
+    -4,
+    "maj7"
+   ],
+   [
+    -2,
+    "add9"
+   ],
+   [
+    -5,
+    "sus2"
+   ]
+  ],
+  "gaps": [
+   [
+    2.72,
+    3.0,
+    -16
+   ],
+   [
+    5.18,
+    5.4,
+    -10
+   ]
+  ],
+  "duck": [
+   [
+    0.4,
+    1.6,
+    -4
+   ]
+  ],
+  "fade_out": 1.2,
+  "gain_db": -7
+ },
+ "sfx": [
+  {
+   "t": 3.0,
+   "type": "riser",
+   "dur": 1.5,
+   "gain_db": -15
+  },
+  {
+   "t": 3.0,
+   "type": "snip",
+   "gain_db": -3
+  },
+  {
+   "t": 3.0,
+   "type": "thud",
+   "gain_db": -9
+  },
+  {
+   "t": 3.85,
+   "type": "whoosh",
+   "dur": 0.6,
+   "gain_db": -13
+  },
+  {
+   "t": 4.5,
+   "type": "tick",
+   "gain_db": -20
+  },
+  {
+   "t": 4.63,
+   "type": "tick",
+   "gain_db": -21,
+   "pitch": 1.1
+  },
+  {
+   "t": 4.77,
+   "type": "tick",
+   "gain_db": -20
+  },
+  {
+   "t": 5.4,
+   "type": "impact",
+   "gain_db": -5
+  },
+  {
+   "t": 8.15,
+   "type": "swish",
+   "gain_db": -14
+  },
+  {
+   "t": 8.4,
+   "type": "snip",
+   "gain_db": -8,
+   "pitch": 0.8
+  },
+  {
+   "t": 8.4,
+   "type": "subdrop",
+   "gain_db": -9
+  },
+  {
+   "t": 8.45,
+   "type": "shimmer",
+   "gain_db": -16
+  },
+  {
+   "t": 5.95,
+   "type": "pop",
+   "gain_db": -19,
+   "pitch": 0.9
+  },
+  {
+   "t": 6.2,
+   "type": "pop",
+   "gain_db": -19,
+   "pitch": 1.1
+  }
+ ],
+ "qa": {
+  "hits": [
+   {
+    "t": 3.0,
+    "kind": "contact"
+   },
+   {
+    "t": 5.4,
+    "kind": "appear"
+   },
+   {
+    "t": 8.4,
+    "kind": "cut"
+   }
+  ],
+  "holds": [
+   [
+    8.95,
+    10.0
+   ]
+  ]
+ }
+}

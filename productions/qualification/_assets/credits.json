@@ -1,0 +1,102 @@
+[
+ {
+  "file": "paper-texture_40532821.jpg",
+  "used_as": "fundo (textura de papel amassado)",
+  "changes": "recorte 9:16, dessaturado, mapeado para tons de tinta da marca",
+  "title": "File:Wrinkled Paper Texture Free Creative Commons (6816216700).jpg",
+  "author": "Pink Sherbet Photography from Utah, USA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Wrinkled_Paper_Texture_Free_Creative_Commons_(6816216700).jpg"
+ },
+ {
+  "file": "highway-night-light-trails_149497397.jpg",
+  "used_as": "a 'live' (quadro 16:9 e corte vertical)",
+  "changes": "recorte abaixo do viaduto (sem textos), color grade na paleta da marca",
+  "title": "File:Light trails, Seattle, Act On Climate 2015 1.jpg",
+  "author": "John Duffy (Duffernutter)",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Light_trails,_Seattle,_Act_On_Climate_2015_1.jpg"
+ },
+ {
+  "file": "highway-night-light-trails_149199705.jpg",
+  "used_as": "segundo momento da live",
+  "changes": "recorte sem textos, grade turquesa/violeta",
+  "title": "File:Light trails - ActOnClimate - Seattle, WA.jpg",
+  "author": "John Duffy (Duffernutter)",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Light_trails_-_ActOnClimate_-_Seattle,_WA.jpg"
+ },
+ {
+  "file": "palm-tree-silhouette-sunset_173023461.jpg",
+  "used_as": "palmeiras recortadas (primeiro plano em parallax)",
+  "changes": "recorte de fundo (rembg/IS-Net), redimensionado",
+  "title": "File:Phoenix canariensis in silhouette at sunset Palm Lakes Resort Ballina NSW L1030170.jpg",
+  "author": "John Robert McPherson",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Phoenix_canariensis_in_silhouette_at_sunset_Palm_Lakes_Resort_Ballina_NSW_L1030170.jpg"
+ },
+ {
+  "file": "palm-tree-silhouette-sunset_173023459.jpg",
+  "used_as": "palmeiras recortadas (primeiro plano em parallax)",
+  "changes": "recorte de fundo (rembg/IS-Net), redimensionado",
+  "title": "File:Phoenix canariensis in silhouette at sunset Palm Lakes Resort Ballina NSW L1030167.jpg",
+  "author": "John Robert McPherson",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Phoenix_canariensis_in_silhouette_at_sunset_Palm_Lakes_Resort_Ballina_NSW_L1030167.jpg"
+ },
+ {
+  "file": "gamepad-controller_140621235.jpg",
+  "used_as": "adesivo de colagem (controle)",
+  "changes": "recorte de fundo + borda de papel",
+  "title": "File:M-tech Gamepad Joystick (52711424910).jpg",
+  "author": "Reza Almanda from Bogor, Indonesia",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:M-tech_Gamepad_Joystick_(52711424910).jpg"
+ },
+ {
+  "file": "computer-keyboard-rgb_189333268.jpg",
+  "used_as": "foto rasgada (setup de live)",
+  "changes": "recorte, grade leve, borda de papel rasgado",
+  "title": "File:RGB desktop computer setup with keyboard and monitor.jpg",
+  "author": "SankalpSasnur",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:RGB_desktop_computer_setup_with_keyboard_and_monitor.jpg"
+ },
+ {
+  "file": "paper-texture_40532730.jpg",
+  "used_as": "faixas de papel (tipografia em colagem)",
+  "changes": "recortes, clareado para papel off-white, borda rasgada",
+  "title": "File:Wrinkled Paper Grunge Texture (9508952213).jpg",
+  "author": "Pink Sherbet Photography from Utah, USA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Wrinkled_Paper_Grunge_Texture_(9508952213).jpg"
+ },
+ {
+  "file": "los-angeles-skyline-dusk_75837175.jpg",
+  "used_as": "corte extra (skyline com palmeira)",
+  "changes": "recorte vertical 9:16, color grade na paleta da marca",
+  "title": "File:SkylineFromThe101LookingWest-Winter.jpg",
+  "author": "Michael Chusid",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:SkylineFromThe101LookingWest-Winter.jpg"
+ },
+ {
+  "file": "miami-ocean-drive-neon-night_175919926.jpg",
+  "used_as": "corte extra (fachada neon)",
+  "changes": "recorte vertical 9:16, color grade",
+  "title": "File:The Carlyle (neon sign), Miami Beach, east view up, 2018-08-21.jpg",
+  "author": "Photograph:  Radomianin",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Carlyle_(neon_sign),_Miami_Beach,_east_view_up,_2018-08-21.jpg"
+ }
+]

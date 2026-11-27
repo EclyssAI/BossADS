@@ -1,0 +1,22 @@
+{
+  "_doc": "Curve presets by ROLE (never one global ease). bezier = CSS/AE/Remotion cubic-bezier; frames are @30fps. Implemented in engine/mdk.js as MDK.E.<name>.",
+  "softLand":   {"bezier": [0.16, 1, 0.3, 1],   "role": "entrance, decisive", "frames": [10, 18], "note": "60-72% of travel in the first 4-5 f"},
+  "calmLand":   {"bezier": [0.33, 1, 0.68, 1],  "role": "entrance, premium/weighty", "frames": [16, 24]},
+  "snapSettle": {"bezier": [0.05, 0.9, 0.1, 1], "role": "camera punch, state switch, hit word", "frames": [8, 15], "note": "1-frame jump to ~90%, then settle"},
+  "accelExit":  {"bezier": [0.5, 0, 0.75, 0],   "role": "exit / hand-off into a cut", "frames": [6, 13]},
+  "hardExit":   {"bezier": [0.7, 0, 0.84, 0],   "role": "whip into a cut, blades into contact", "frames": [8, 22]},
+  "cameraIO":   {"bezier": [0.65, 0, 0.35, 1],  "role": "camera move, loops", "frames": [20, 60]},
+  "dolly":      {"bezier": [0.45, 0.05, 0.25, 1], "role": "crane/dolly glide", "frames": [30, 60]},
+  "anticip":    {"bezier": [0.36, -0.35, 0.6, 1], "role": "anticipation before a hit", "frames": [10, 20]},
+  "overshoot":  {"bezier": [0.34, 1.36, 0.64, 1], "role": "single payoff per film (+~5%)", "frames": [12, 20]},
+  "cruise":     {"bezier": [0, 0, 1, 1],        "role": "background drift only (1.1-1.5 px/f)"},
+  "springs": {
+    "ui":      {"k": 320, "c": 30, "use": "UI elements, toggles"},
+    "base":    {"k": 170, "c": 26, "use": "containers, cards, camera"},
+    "heavy":   {"k": 120, "c": 24, "use": "type, logos, lifted objects"},
+    "playful": {"k": 180, "c": 12, "use": "rounded mascots only (visible overshoot)"},
+    "gentle":  {"k": 90,  "c": 19, "use": "slow floats"}
+  },
+  "stagger_frames": {"words": [3, 2, 2, 2, 3, 4], "stinger_gap": [6, 10]},
+  "holds_s": {"after_payoff": [0.5, 1.0], "end_card_max": 1.4, "pre_hit_still_frames": [4, 8]}
+}

@@ -1,0 +1,38 @@
+{
+ "source": "ClipeiAKI landing (public): tokens.css / brand.js / channel config — copied read-only",
+ "name": "ClipeiAKI",
+ "owner": "Eclyss",
+ "signature": "Uma marca Eclyss",
+ "tagline": "Sua live rende cortes.",
+ "line2": "A live acaba. O corte fica.",
+ "palette": {
+  "ink": "#101013",
+  "paper": "#f4f3ef",
+  "coral": "#ff795f",
+  "pink": "#efa9ce",
+  "violet": "#7865ac",
+  "turquoise": "#a4e5dc",
+  "muted": "#64646a",
+  "line": "#c8c7c3",
+  "caption_accent": "#FFD400"
+ },
+ "edge_gradient": "linear-gradient(145deg,#ff795f 0%,#efa9ce 30%,#7865ac 65%,#a4e5dc 100%)",
+ "fonts": {
+  "display": "Archivo Black (OFL)",
+  "body": "Inter (OFL)"
+ },
+ "verified_claims": [
+  "lives e gravações viram cortes verticais",
+  "edição e legendas",
+  "revisar e baixar MP4 vertical",
+  "Live Monitor: 3 (Creator) / 10 (Studio) lives ao mesmo tempo",
+  "efeitos sonoros e zoom no pico (Studio)"
+ ],
+ "forbidden_claims": [
+  "publicação automática nas redes",
+  "transições/templates premium",
+  "biblioteca de assets",
+  "promessas de alcance ou viralização"
+ ],
+ "policy": "Não usar rostos de streamers, gameplay de terceiros nem marcas de terceiros sem liberação por escrito."
+}

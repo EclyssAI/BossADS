@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Production</title>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#101013}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.abs{position:absolute}
+</style></head><body>
+<div id="world"><!-- layers: background paper/photo · midground protagonist · foreground cutouts · type --></div>
+<script src="/_mdk/mdk.js"></script>
+<script>
+const { E, clamp, lerp, track, spring, SPRING, springTrack, camera2D, camCSS, splitWords, stagger, riseStyle, mount } = MDK;
+const $ = (id) => document.getElementById(id);
+function render(t) {
+  // 1) camera  2) protagonist  3) supporting layers (parallax)  4) type  — all pure functions of t
+  const cam = camera2D(t, { keys: [[0, 1.1, 540, 960, 0], [2, 1.0, 540, 960, 0, E.dolly]] });
+  $('world').style.transform = camCSS(cam, 1080, 1920);
+}
+mount({ duration: 10, fps: 30, render });
+</script></body></html>

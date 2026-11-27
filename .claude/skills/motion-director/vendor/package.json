@@ -1,0 +1,9 @@
+{
+  "name": "motion-director-vendor",
+  "private": true,
+  "description": "Pinned runtime deps for the Motion Director skill. Install with: npm ci",
+  "license": "MIT",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

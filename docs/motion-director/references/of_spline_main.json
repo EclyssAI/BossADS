@@ -1,0 +1,71 @@
+{
+ "file": "of_spline_main.mp4",
+ "duration_s": 4.033,
+ "fps": 30.0,
+ "streams": [
+  {
+   "codec_type": "video",
+   "width": 720,
+   "height": 720,
+   "r_frame_rate": "30/1"
+  }
+ ],
+ "cuts_s": [
+  0.733,
+  1.033,
+  1.567
+ ],
+ "shot_lengths_s": [
+  0.733,
+  0.3,
+  0.533,
+  2.467
+ ],
+ "avg_shot_s": 1.008,
+ "median_shot_s": 0.633,
+ "motion": {
+  "energy_mean": 6.483,
+  "energy_p95": 37.974,
+  "moving_ratio": 0.405,
+  "still_ratio": 0.554,
+  "longest_still_s": 0.167,
+  "mechanical_ratio": 0.0,
+  "camera_pan_px_per_frame_p90": 3.029,
+  "camera_zoom_rate_p90": 0.01207,
+  "events": [],
+  "shape_histogram": {}
+ },
+ "look": {
+  "luma_mean": 157.7,
+  "luma_std_over_time": 16.1,
+  "saturation_mean": 122.5,
+  "palette": [
+   {
+    "hex": "#f3dac7",
+    "share": 0.439
+   },
+   {
+    "hex": "#7e3035",
+    "share": 0.139
+   },
+   {
+    "hex": "#cb658d",
+    "share": 0.123
+   },
+   {
+    "hex": "#1a4663",
+    "share": 0.115
+   },
+   {
+    "hex": "#7fdcf0",
+    "share": 0.095
+   },
+   {
+    "hex": "#32ae9c",
+    "share": 0.088
+   }
+  ]
+ },
+ "audio": null,
+ "loudness": null
+}

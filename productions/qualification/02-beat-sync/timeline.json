@@ -1,0 +1,40 @@
+{
+  "meta": {"title": "ClipeiAKI — Beat Sync (qualificação 2)", "w": 1080, "h": 1920, "fps": 30, "duration": 15.0,
+           "bpm": 120, "offset": 0.0, "key_root": 55, "seed": 21, "lufs": -14},
+  "intent": "Filme music-led: a grade é a batida (g = 15 f). Cortes e trocas só em múltiplos de meia batida; 3 hits escolhidos (drop, virada de ritmo, assinatura). O arranjo muda onde o filme muda.",
+  "grid": {"beat_frames": 15, "bar_frames": 60, "cuts_on": "beat / half-beat only"},
+  "scenes": [
+    {"id": "A_flow",  "t0": 0.0,  "t1": 4.0,  "beats": "0-7",   "content": "live -> tesoura -> vertical: a cabeça de leitura anda NA batida (chega no tempo, não entre tempos)"},
+    {"id": "B_steps", "t0": 4.0,  "t1": 8.0,  "beats": "8-15",  "content": "4 passos reais do produto, campo de cor por passo, troca a cada 2 batidas; respiração 7.75-8.0"},
+    {"id": "C_drop",  "t0": 8.0,  "t1": 12.0, "beats": "16-23", "content": "drop: o corte vertical troca de momento a cada batida; título se constrói na barra"},
+    {"id": "C_half",  "t0": 12.0, "t1": 14.0, "beats": "24-27", "content": "meio-tempo: o leque de cortes se abre; troca a cada 2 batidas (muda o ritmo antes da resolução)"},
+    {"id": "D_tag",   "t0": 14.0, "t1": 15.0, "beats": "28-29", "content": "assinatura no tempo forte"}
+  ],
+  "music": {
+    "sections": [
+      {"t0": 0.0, "t1": 4.0, "name": "intro", "layers": ["pad", "hat", "arp"], "energy": 0.45},
+      {"t0": 4.0, "t1": 7.75, "name": "build", "layers": ["kick", "hat", "clap", "bass", "pad"], "energy": 0.7},
+      {"t0": 8.0, "t1": 12.0, "name": "drop", "layers": ["kick", "clap", "hat", "ohat", "bass", "pad", "arp"], "energy": 0.95},
+      {"t0": 12.0, "t1": 14.0, "name": "half", "layers": ["halfkick", "hat", "bass", "pad"], "energy": 0.65},
+      {"t0": 14.0, "t1": 15.6, "name": "tag", "layers": ["pad", "sub"], "energy": 0.5}
+    ],
+    "chords": [[0, "min"], [-4, "maj7"], [-7, "add9"], [-2, "sus2"]],
+    "gaps": [[7.75, 8.0, -20], [13.85, 14.0, -12]],
+    "fade_out": 0.7, "gain_db": -5
+  },
+  "sfx": [
+    {"t": 0.0, "type": "pop", "gain_db": -16},
+    {"t": 1.0, "type": "snip", "gain_db": -12},
+    {"t": 2.0, "type": "pop", "gain_db": -16, "pitch": 1.2},
+    {"t": 3.98, "type": "whoosh", "dur": 0.5, "gain_db": -12},
+    {"t": 8.0, "type": "riser", "dur": 2.0, "gain_db": -14},
+    {"t": 8.0, "type": "impact", "gain_db": -4},
+    {"t": 12.0, "type": "thud", "gain_db": -8},
+    {"t": 12.0, "type": "swish", "gain_db": -15},
+    {"t": 14.0, "type": "snip", "gain_db": -7, "pitch": 0.8},
+    {"t": 14.0, "type": "subdrop", "gain_db": -8},
+    {"t": 14.05, "type": "shimmer", "gain_db": -17}
+  ],
+  "qa": {"hits": [{"t": 4.0, "kind": "cut"}, {"t": 8.0, "kind": "cut"}, {"t": 12.0, "kind": "appear"}, {"t": 14.0, "kind": "cut"}],
+         "beat_sync": true, "holds": [[14.35, 15.0]]}
+}

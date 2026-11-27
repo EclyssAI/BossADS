@@ -1,0 +1,14 @@
+{
+  "meta": {"title": "", "w": 1080, "h": 1920, "fps": 30, "duration": 10.0, "bpm": 100, "offset": 0.0, "key_root": 57, "seed": 1, "lufs": -14},
+  "intent": "one sentence: protagonist object + what happens to it + what the viewer feels",
+  "scenes": [
+    {"id": "S1", "t0": 0.0, "t1": 2.0, "beat": "hook", "camera": "", "transition_out": ""}
+  ],
+  "music": {
+    "sections": [{"t0": 0.0, "t1": 10.6, "name": "body", "layers": ["pad", "hat", "kick", "bass"], "energy": 0.6}],
+    "chords": [[0, "min7"], [-4, "maj7"], [-2, "add9"], [-5, "sus2"]],
+    "gaps": [], "duck": [], "fade_out": 1.0, "gain_db": -6
+  },
+  "sfx": [{"t": 2.0, "type": "impact", "gain_db": -6}],
+  "qa": {"hits": [{"t": 2.0, "kind": "cut"}], "holds": []}
+}

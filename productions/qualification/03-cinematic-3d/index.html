@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>ClipeiAKI — Cinematic 3D</title>
+<style>
+@font-face{font-family:'Archivo Black';src:url(/_brand/fonts/ArchivoBlack.woff) format('woff');font-display:block}
+@font-face{font-family:'Inter';src:url(/_brand/fonts/Inter.woff) format('woff');font-weight:100 900;font-display:block}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0d0b12}
+canvas#gl{position:absolute;left:0;top:0}
+.ov{position:absolute;left:0;width:1080px;text-align:center;color:#101013;font-family:'Archivo Black';letter-spacing:-.035em;z-index:5}
+.ov .p{display:inline-block;padding:20px 52px 28px;background:url(/_assets/strip_a.png) center/100% 100% no-repeat;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+#tag .p{background-image:url(/_assets/strip_b.png);padding:14px 40px 20px}
+#t1{top:200px;font-size:96px}
+#t2{top:200px;font-size:96px}
+#t2 b{color:#ff795f;font-weight:400}
+#wm{top:150px;font-size:118px}
+#wm b{color:#ff795f;font-weight:400}
+#tag{top:1760px;font:700 46px Inter;letter-spacing:-.01em}
+#vig{position:absolute;inset:0;z-index:4;background:radial-gradient(120% 80% at 50% 48%,transparent 55%,rgba(5,4,8,.65) 100%)}
+#grain{position:absolute;inset:0;z-index:6;mix-blend-mode:overlay;opacity:.13;transform-origin:0 0}
+</style>
+<script type="importmap">{"imports":{"three":"/_three/build/three.module.js","three/addons/":"/_three/examples/jsm/"}}</script>
+</head><body>
+<div id="vig"></div>
+<div class="ov" id="t1"><span class="p" style="transform:rotate(-2deg)">Horas de live.</span></div>
+<div class="ov" id="t2"><span class="p" style="transform:rotate(1.5deg)">Um <b>momento.</b></span></div>
+<div class="ov" id="wm"><span class="p" style="transform:rotate(-1.5deg)">Clipei<b>AKI</b></span></div>
+<div class="ov" id="tag"><span class="p" style="transform:rotate(1deg)">Sua live rende cortes.</span></div>
+<canvas id="grain" width="540" height="960"></canvas>
+<script src="/_mdk/mdk.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+const { E, clamp, lerp, track, spring, SPRING, springTrack, fbm, mulberry32, mount } = MDK;
+const W = 1080, H = 1920, $ = (id) => document.getElementById(id);
+
+(() => { const g = $('grain').getContext('2d'), R = mulberry32(8), im = g.createImageData(540, 960);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (R() - 0.5) * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); })();
+
+/* ---------------- textures: the live's frames, drawn from the reusable vector scene ---------------- */
+const loadImg = (url) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+// draw an image into w x h with "cover" fit around a focal point (fx, fy in 0..1)
+function cover(g, im, w, h, fx = 0.5, fy = 0.5) { const s = Math.max(w / im.width, h / im.height), dw = im.width * s, dh = im.height * s;
+  g.drawImage(im, (w - dw) * fx, (h - dh) * fy, dw, dh); }
+async function makeTextures() {
+  await document.fonts.load('900 60px Inter'); await document.fonts.load("80px 'Archivo Black'");
+  // real photos (Wikimedia Commons, CC0/PD/CC BY — see _assets/CREDITS.md), already graded in the brand palette
+  const SRC = [['la_palm_vertical.jpg', 0.5, 0.62], ['live_trails.jpg', 0.3, 0.5], ['neon_vertical.jpg', 0.5, 0.35], ['live_trails_b.jpg', 0.4, 0.5],
+               ['live_trails.jpg', 0.8, 0.5], ['la_palm_vertical.jpg', 0.5, 0.8], ['live_trails_b.jpg', 0.8, 0.5], ['neon_vertical.jpg', 0.5, 0.7]];
+  const ims = {}; for (const [f] of SRC) ims[f] = ims[f] || await loadImg('/_assets/' + f);
+  const land = SRC.map(([f, fx, fy]) => { const c = document.createElement('canvas'); c.width = 640; c.height = 360; cover(c.getContext('2d'), ims[f], 640, 360, fx, fy);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx; });
+  const heroIm = ims['live_trails.jpg'];
+  const hc = document.createElement('canvas'); hc.width = 1280; hc.height = 720; cover(hc.getContext('2d'), heroIm, 1280, 720, 0.5, 0.5);
+  const hero = new THREE.CanvasTexture(hc); hero.colorSpace = THREE.SRGBColorSpace; hero.anisotropy = 8;
+  // the vertical cut: centre 9:16 crop + the product's caption style + badge (what ClipeiAKI actually outputs)
+  const pc = document.createElement('canvas'); pc.width = 720; pc.height = 1280; const g = pc.getContext('2d');
+  cover(g, heroIm, 720, 1280, 0.5, 0.5);
+  g.font = '900 66px Inter'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#000';
+  const line = (parts, y) => { const total = parts.reduce((a, [w]) => a + g.measureText(w + ' ').width, 0); let x = 360 - total / 2;
+    parts.forEach(([w, col]) => { const ww = g.measureText(w + ' ').width; g.textAlign = 'left'; g.strokeText(w, x, y); g.fillStyle = col; g.fillText(w, x, y); x += ww; }); };
+  line([['O', '#fff'], ['MELHOR', '#FFD400']], 900); line([['MOMENTO', '#fff']], 975);
+  g.fillStyle = 'rgba(16,16,19,.8)'; g.beginPath(); g.roundRect(360 - 130, 1170, 260, 64, 32); g.fill();
+  g.fillStyle = '#ff795f'; g.save(); g.translate(250, 1184); g.scale(0.56, 0.56); g.fill(new Path2D('M12 13h19L20 34l11 17H12L2 34zm24 0h19L44 34l11 17H36L26 34z')); g.restore();
+  g.font = '800 30px Inter'; g.fillStyle = '#fff'; g.fillText('Clipei', 292, 1213); g.fillStyle = '#ff795f'; g.fillText('AKI', 292 + g.measureText('Clipei').width, 1213);
+  const port = new THREE.CanvasTexture(pc); port.colorSpace = THREE.SRGBColorSpace; port.anisotropy = 8;
+  const pim = await loadImg('/_assets/bg_paper_ink.jpg');
+  const paper = new THREE.Texture(pim); paper.colorSpace = THREE.SRGBColorSpace; paper.wrapS = paper.wrapT = THREE.MirroredRepeatWrapping; paper.repeat.set(14, 8); paper.needsUpdate = true;
+  return { land, hero, port, paper };
+}
+
+/* ---------------- scene ---------------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1); renderer.domElement.id = 'gl';
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#0d0b12'); scene.fog = new THREE.Fog('#0d0b12', 9, 34);
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 120);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshStandardMaterial({ color: '#17121d', roughness: 0.92 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.06; ground.receiveShadow = true; scene.add(ground);
+const key = new THREE.DirectionalLight('#ffd7c2', 3.2); key.position.set(5, 9, 4); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 }); key.shadow.radius = 6; key.shadow.bias = -0.0004;
+scene.add(key, key.target);
+scene.add(new THREE.HemisphereLight('#7865ac', '#0d0b12', 0.55));
+const rim = new THREE.PointLight('#a4e5dc', 40, 18, 2); rim.position.set(-3, 3, -5); scene.add(rim);
+const prac = new THREE.PointLight('#ff795f', 0, 7, 2); scene.add(prac);
+
+// ribbon path: the live as a strip of film lying on the floor
+const pathX = (u) => 1.4 * Math.sin(u * 0.07 + 0.6);
+const SPACING = 2.05, NF = 34, P = 9, FLOW = 18, U0 = FLOW - P * SPACING;
+const flow = (t) => FLOW * E.calmLand(clamp(t / 4.3));
+const base = new THREE.Group(); scene.add(base);
+{ // film base: a long dark band following the path
+  const pts = [], N = 160, Wb = 3.95; const pos = [], idx = [];
+  for (let i = 0; i <= N; i++) { const u = -12 + i * 0.6, x = pathX(u), z = -u, dx = 1.4 * 0.07 * Math.cos(u * 0.07 + 0.6);
+    const nx = 1 / Math.hypot(1, dx), nz = dx / Math.hypot(1, dx); // normal across the strip
+    pos.push(x - nx * Wb / 2, 0, z - nz * Wb / 2, x + nx * Wb / 2, 0, z + nz * Wb / 2); if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const band = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#1d1824', roughness: 0.6, metalness: 0.1, side: THREE.DoubleSide }));
+  band.receiveShadow = true; band.position.y = 0.005; base.add(band);
+}
+const frames = [], holes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.02, 0.22), new THREE.MeshStandardMaterial({ color: '#a4e5dc', emissive: '#a4e5dc', emissiveIntensity: 0.35, roughness: 0.4 }), NF * 6);
+base.add(holes);
+const cutLines = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.03, 0.05), new THREE.MeshBasicMaterial({ color: '#ff795f' })); m.visible = false; scene.add(m); return m; });
+
+// the hero (the chosen frame): a plane that becomes a 9:16 slab
+const heroG = new THREE.Group(); scene.add(heroG);
+const heroBody = new THREE.Mesh(new RoundedBoxGeometry(1, 1, 1, 6, 0.08), new THREE.MeshPhysicalMaterial({ color: '#ff795f', roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.2, metalness: 0.05 }));
+heroBody.castShadow = true; heroG.add(heroBody);
+const heroFace = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ roughness: 0.35, emissive: '#ffffff', emissiveIntensity: 0.0 }));
+heroFace.castShadow = true; heroG.add(heroFace);
+
+// brand blades (the logo's two chevrons), extruded
+const chevron = (flip) => { const s = new THREE.Shape(); const p = flip ? [[2, 13], [21, 13], [31, 32], [21, 51], [2, 51], [13, 32]] : [[43, 13], [62, 13], [51, 32], [62, 51], [43, 51], [33, 32]];
+  p.forEach(([x, y], i) => (i ? s.lineTo(x / 40, -y / 40) : s.moveTo(x / 40, -y / 40))); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 3 }); g.center(); return g; };
+const bladeMat = new THREE.MeshPhysicalMaterial({ color: '#ff795f', roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15, emissive: '#ff4a2a', emissiveIntensity: 0.04 });
+const bladeA = new THREE.Mesh(chevron(true), bladeMat), bladeB = new THREE.Mesh(chevron(false), bladeMat);
+[bladeA, bladeB].forEach((b) => { b.castShadow = true; scene.add(b); });
+
+const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, cam));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.26, 0.55, 0.9)); composer.addPass(new OutputPass());
+
+let TX;
+const ready = makeTextures().then((tx) => { TX = tx;
+  ground.material.map = tx.paper; ground.material.color.set('#b9b2c8'); ground.material.needsUpdate = true;
+  for (let i = 0; i < NF; i++) { const hero = i === P;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.8), new THREE.MeshStandardMaterial({ map: hero ? tx.hero : tx.land[i % 8], roughness: 0.42, emissive: '#ffffff', emissiveMap: hero ? tx.hero : tx.land[i % 8], emissiveIntensity: 0.22 }));
+    m.receiveShadow = true; m.castShadow = true; base.add(m); frames.push(m); }
+  heroFace.material.map = tx.hero; heroFace.material.emissiveMap = tx.hero; heroFace.material.needsUpdate = true;
+});
+
+/* ---------------- shot ---------------- */
+const tmpM = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), e3 = new THREE.Euler();
+const PEAK = new THREE.Vector3(pathX(0), 0, 0);
+function camAt(t) {
+  if (t < 6.7) {
+    const pos = track(t, [[0, [0.95, 1.2, 6.2]], [2.6, [0.9, 2.5, 4.7], E.cameraIO], [4.3, [PEAK.x, 15.5, 0.4], E.dolly], [5.4, [PEAK.x, 14.2, 0.4], E.cameraIO], [6.7, [PEAK.x, 3.2, 12.6], E.cameraIO]]);
+    const look = track(t, [[0, [0.3, 0, -6]], [2.6, [0.55, 0, -2.6], E.cameraIO], [4.3, [PEAK.x, 0, 0], E.dolly], [5.4, [PEAK.x, 0.6, 0], E.cameraIO], [6.7, [PEAK.x, 2.35, 0], E.cameraIO]]);
+    const roll = track(t, [[0, 4], [2.6, 1.5, E.cameraIO], [4.3, 0, E.cameraIO]]);
+    const fov = track(t, [[0, 40], [4.3, 34, E.cameraIO], [6.7, 32, E.cameraIO]]);
+    return { pos, look, roll, fov };
+  }
+  const a = THREE.MathUtils.degToRad(lerp(0, -26, E.cameraIO(clamp((t - 6.7) / 1.7))) + lerp(0, -4, clamp((t - 8.4) / 1.6)));
+  const R = lerp(12.6, 11.2, E.cameraIO(clamp((t - 6.7) / 1.7))) - 0.35 * clamp((t - 8.4) / 1.6);
+  const y = lerp(3.2, 1.9, E.cameraIO(clamp((t - 6.7) / 1.7)));
+  return { pos: [PEAK.x + Math.sin(a) * R, y, Math.cos(a) * R], look: [PEAK.x, 2.35, 0], roll: lerp(0, -1.2, clamp((t - 6.7) / 3)), fov: 32 };
+}
+
+function render(t) {
+  if (!TX) return;
+  const f = flow(t), fall = E.accelExit(clamp((t - 5.45) / 1.6));
+  const glow = E.calmLand(clamp((t - 3.7) / 1.1)) * (1 - E.cameraIO(clamp((t - 5.6) / 1.0)));
+  base.position.y = -fall * 6; base.visible = t < 7.4;
+  // frames slide along the path (the live flows), the chosen one is hidden once the hero takes over
+  frames.forEach((m, i) => { const u = i * SPACING - f + U0 + 0.0;
+    const x = pathX(u), dx = 1.4 * 0.07 * Math.cos(u * 0.07 + 0.6);
+    m.position.set(x, 0.03, -u); m.rotation.set(-Math.PI / 2, 0, Math.atan2(dx, 1) * -1 * -1);
+    m.visible = i !== P || t < 5.0;
+    m.material.emissiveIntensity = i === P ? 0.22 + 1.1 * glow : 0.22 * (1 - 0.6 * glow);
+    if (t >= 5.0 && i !== P) { const side = i < P ? 1 : -1; m.position.z += side * 0.55 * E.softLand(clamp((t - 5.0) / 0.6)); }
+    for (let k = 0; k < 3; k++) for (let s = 0; s < 2; s++) {
+      const dz = (k - 1) * 0.62, lx = (s ? 1 : -1) * 1.8; const ang = -Math.atan2(dx, 1);
+      v3.set(x + lx * Math.cos(ang), 0.012, -u + dz + lx * Math.sin(ang)); if (t >= 5.0) v3.z += (i < P ? 1 : i > P ? -1 : 0) * 0.55 * E.softLand(clamp((t - 5.0) / 0.6));
+      tmpM.makeRotationY(ang).setPosition(v3); holes.setMatrixAt(i * 6 + k * 2 + s, tmpM); }
+  });
+  holes.instanceMatrix.needsUpdate = true;
+  holes.material.emissiveIntensity = 0.35 * (1 - 0.5 * glow);
+  // practical light: the best moment glows (dim the world to spotlight it)
+  prac.position.set(PEAK.x, 1.4, 0); prac.intensity = 28 * glow + (t > 5 ? 10 * Math.exp(-(t - 5) / 0.25) : 0);
+  key.intensity = 3.2 * (1 - 0.35 * glow);
+  // blades slice both edges of the chosen frame at 5.00 (they accelerate into the cut and keep going)
+  const sl = (t0, dir) => (t < 5.0 ? PEAK.x - dir * 8 * (1 - E.hardExit(clamp((t - t0) / (5.0 - t0)))) : PEAK.x + dir * 16 * (t - 5.0));
+  const bladesCut = t >= 4.45 && t < 5.5;
+  if (t < 7.3) {
+    bladeA.visible = bladeB.visible = bladesCut;
+    bladeA.position.set(sl(4.45, 1), 0.45, -1.02); bladeB.position.set(sl(4.45, -1), 0.45, 1.02);
+    bladeA.rotation.set(-Math.PI / 2, 0, 0); bladeB.rotation.set(-Math.PI / 2, 0, 0);
+    bladeA.scale.setScalar(1.25); bladeB.scale.setScalar(1.25);
+  } else {
+    // the blades come back and assemble the logo under the cut (snap at 8.40)
+    const k = E.hardExit(clamp((t - 7.55) / 0.85)), st = E.snapSettle(clamp((t - 8.4) / 0.35));
+    const by = 0.5, bz = 0.55, gap = lerp(0.16, 0, st);
+    bladeA.visible = bladeB.visible = true;
+    bladeA.position.set(lerp(PEAK.x - 7, PEAK.x - 0.36 - gap, k), by, bz); bladeB.position.set(lerp(PEAK.x + 7, PEAK.x + 0.36 + gap, k), by, bz);
+    bladeA.rotation.set(0, Math.PI + lerp(-0.9, 0, k), 0); bladeB.rotation.set(0, lerp(0.9, 0, k), 0);
+    const sc = 0.62 * lerp(1.15, 1, st); bladeA.scale.setScalar(sc); bladeB.scale.setScalar(sc);
+  }
+  cutLines.forEach((c, j) => { const z = j ? 1.0 : -1.0; c.visible = t >= 4.85 && t < 6.0; c.position.set(PEAK.x, 0.05, z + (j ? 1 : -1) * 0.55 * E.softLand(clamp((t - 5.0) / 0.6)));
+    const prog = clamp((t - 4.85) / 0.2); c.scale.x = Math.max(0.001, prog); 
+    c.visible = c.visible && (1 - clamp((t - 5.5) / 0.5)) > 0.02; c.position.y = 0.05 - fall * 6; });
+  // the hero: lifts (spring), stands up, turns to 9:16 and grows a body; texture swaps at max rotation (occlusion)
+  const lift = springTrack(t, [[0, 0], [5.12, 1]], SPRING.heavy);
+  const stand = E.cameraIO(clamp((t - 5.35) / 1.35));
+  heroG.visible = t >= 5.0;
+  heroG.position.set(PEAK.x, lerp(0.035, 2.72, lift) + (t > 7 ? 0.05 * Math.sin((t - 7) * 1.6) : 0), lerp(0, 0, stand));
+  heroG.rotation.set(lerp(-Math.PI / 2, 0, stand), lerp(0, -0.22, E.cameraIO(clamp((t - 6.7) / 1.7))), lerp(0, 0, stand));
+  const portrait = t >= 6.0;
+  const wF = portrait ? lerp(2.4, 1.86, E.calmLand(clamp((t - 6.0) / 0.7))) : lerp(3.2, 2.4, E.cameraIO(clamp((t - 5.4) / 0.6)));
+  const hF = portrait ? lerp(2.4, 3.3, E.calmLand(clamp((t - 6.0) / 0.7))) : lerp(1.8, 2.4, E.cameraIO(clamp((t - 5.4) / 0.6)));
+  heroFace.scale.set(wF, hF, 1); heroFace.position.z = 0.075;
+  const tex = portrait ? TX.port : TX.hero; if (heroFace.material.map !== tex) { heroFace.material.map = tex; heroFace.material.emissiveMap = tex; heroFace.material.needsUpdate = true; }
+  heroFace.material.emissiveIntensity = 0.25 + 0.9 * glow + 0.25 * stand;
+  const body = E.softLand(clamp((t - 5.6) / 0.8));
+  heroBody.scale.set(wF + 0.16 * body, hF + 0.16 * body, 0.13 * Math.max(0.05, body));
+  heroBody.visible = t >= 5.5;
+  // camera (with a breath of handheld; never a dead frame)
+  const c = camAt(t);
+  const hh = t < 8.4 ? 1 : 0.4;
+  cam.position.set(c.pos[0] + 0.03 * hh * fbm(t * 0.7, 3), c.pos[1] + 0.025 * hh * fbm(t * 0.6, 5), c.pos[2]);
+  cam.fov = c.fov; cam.updateProjectionMatrix();
+  cam.up.set(0, 1, 0); cam.lookAt(c.look[0], c.look[1], c.look[2]); cam.rotateZ(THREE.MathUtils.degToRad(c.roll));
+  key.target.position.set(PEAK.x, 0, 0); key.position.set(PEAK.x + 5, 9, 4);
+  rim.position.set(PEAK.x - 3, 3.2 + lift * 1.5, -4);
+  composer.render();
+  // type: few words, on the moments that matter
+  const tw = (el, t0, t1) => { const k = E.softLand(clamp((t - t0) / 0.45)), o = clamp((t - t0) / 0.06) * (1 - clamp((t - t1) / 0.12));
+    el.style.opacity = o; el.style.transform = `translateY(${(1 - k) * 50}px)`; el.style.filter = `blur(${(1 - clamp((t - t0) / 0.2)) * 8}px)`; };
+  tw($('t1'), 0.45, 3.55); tw($('t2'), 3.85, 4.88); tw($('wm'), 8.55, 99); tw($('tag'), 8.8, 99);
+  $('grain').style.transform = `translate(${(Math.floor(t * 24) % 7) * -3}px,${(Math.floor(t * 24) % 5) * -3}px) scale(2.03)`;
+}
+mount({ duration: 10, fps: 30, render, ready });
+</script>
+</body></html>

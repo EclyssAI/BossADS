@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>ClipeiAKI — Beat Sync</title>
+<style>
+@font-face{font-family:'Archivo Black';src:url(/_brand/fonts/ArchivoBlack.woff) format('woff');font-display:block}
+@font-face{font-family:'Inter';src:url(/_brand/fonts/Inter.woff) format('woff');font-weight:100 900;font-display:block}
+:root{--ink:#101013;--paper:#f4f3ef;--coral:#ff795f;--pink:#efa9ce;--violet:#7865ac;--turq:#a4e5dc;--edge:linear-gradient(145deg,#ff795f 0%,#efa9ce 30%,#7865ac 65%,#a4e5dc 100%)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+*{box-sizing:border-box}
+.abs{position:absolute}
+.sec{position:absolute;inset:0;display:none;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.disp{font-family:'Archivo Black';letter-spacing:-.04em;line-height:.92}
+/* A */
+#A{background:url(/_assets/bg_paper_ink.jpg) center/cover}
+.col{position:absolute;transform-origin:50% 50%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+#stA1{width:420px;left:600px;top:1420px}#stA2{width:470px;left:40px;top:180px}#stA3{width:380px;left:690px;top:120px}
+#wordA{left:0;width:1080px;top:640px;text-align:center;color:var(--paper);font-size:170px}
+#railA{left:190px;top:1180px;width:700px;height:8px;border-radius:4px;background:rgba(244,243,239,.16);transform-origin:50% 50%}
+#railFill{left:0;top:0;height:8px;border-radius:4px;background:var(--coral)}
+.node{position:absolute;top:-106px;width:220px;height:220px;margin-left:-110px;border-radius:50px;background:#1c1a22;box-shadow:inset 0 0 0 3px rgba(244,243,239,.12);display:flex;align-items:center;justify-content:center}
+.node svg{width:130px;height:130px}
+.node.on{background:var(--coral);box-shadow:0 20px 60px rgba(255,121,95,.35)}
+#head{left:50%;top:1160px;width:40px;height:40px;margin:-16px 0 0 -20px;border-radius:50%;background:var(--paper);z-index:4}
+#ring{left:0;top:0;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;border:6px solid var(--coral);opacity:0}
+/* B */
+#B .num{left:70px;top:250px;font-size:760px;color:var(--ink);transform-origin:30% 60%}
+#B .lab{left:76px;top:1180px;width:940px;font-size:150px;color:var(--ink)}
+#B .lab span{display:inline-block}
+#B .ico{right:90px;top:330px;width:150px;height:150px;z-index:3}
+#B .print{position:absolute;right:40px;top:200px;width:520px;transform-origin:50% 50%;filter:drop-shadow(0 22px 28px rgba(0,0,0,.35));z-index:2}
+#B{background-blend-mode:multiply!important}
+/* C */
+#C{background:url(/_assets/bg_paper_ink.jpg) center/cover}
+#headC{left:0;top:150px;width:1080px;text-align:center;color:var(--paper);font-size:128px;z-index:5}
+#headC .acc{color:var(--coral)}
+#deck{left:0;top:0;width:1080px;height:1920px;perspective:2200px}
+.vc{position:absolute;left:260px;top:520px;width:560px;height:996px;border-radius:46px;padding:14px;background:var(--edge);box-shadow:0 50px 110px rgba(0,0,0,.6)}
+.vc .in{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#20182a}
+.vc .sc{position:absolute;inset:0}
+.vc .sc img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover}
+.vc .cap{position:absolute;left:0;right:0;bottom:230px;text-align:center;font:900 62px/1.05 Inter;color:#fff;text-transform:uppercase;-webkit-text-stroke:10px #000;paint-order:stroke fill}
+.vc .cap .hl{color:#FFD400}
+.vc .bd{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);height:60px;display:flex;align-items:center;gap:10px;background:rgba(16,16,19,.78);padding:0 20px 0 14px;border-radius:30px;font:800 28px Inter;color:#fff}
+.vc .bd b{color:var(--coral)}
+/* D */
+#D{background:url(/_assets/bg_paper_light.jpg) center/cover}
+#icon{left:390px;top:650px;width:300px;height:300px;border-radius:66px;background:var(--ink)}
+#word{left:0;width:1080px;top:1010px;text-align:center;font-family:'Archivo Black';font-size:132px;letter-spacing:-.04em;color:var(--ink)}
+#word b{color:var(--coral);font-weight:400}
+#tag{left:0;width:1080px;top:1190px;text-align:center;font:600 48px Inter;color:#3b3b42}
+#grain{position:absolute;inset:0;z-index:50;mix-blend-mode:overlay;opacity:.14;transform-origin:0 0}
+</style></head>
+<body>
+<div id="world">
+  <section class="sec" id="A">
+    <div id="wordA" class="abs disp"></div>
+    <div id="railA" class="abs"><div id="railFill" class="abs"></div>
+      <div class="node" id="n0" style="left:0"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="32" r="6" fill="currentColor" stroke="none"/><path d="M20 20a17 17 0 0 0 0 24M44 20a17 17 0 0 1 0 24M12 12a28 28 0 0 0 0 40M52 12a28 28 0 0 1 0 40"/></svg></div>
+      <div class="node" id="n1" style="left:350px"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="13" cy="18" r="8"/><circle cx="13" cy="46" r="8"/><path d="M19.5 23 58 46M19.5 41 58 18"/></svg></div>
+      <div class="node" id="n2" style="left:700px"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5"><rect id="phoneR" x="19" y="6" width="26" height="52" rx="7"/><path d="M28 50h8" stroke-linecap="round"/></svg></div>
+      <div id="ring" class="abs"></div>
+    </div>
+    <div id="head" class="abs"></div>
+    <img class="col" id="stA1" src="/_assets/controller_sticker.png"><img class="col" id="stA2" src="/_assets/desk_torn.png"><img class="col" id="stA3" src="/_assets/palm_b.png">
+  </section>
+  <section class="sec" id="B">
+    <div class="abs disp num" id="numB">1</div>
+    <img class="print" id="prB" src=""><div class="abs ico" id="icoB"></div>
+    <div class="abs disp lab" id="labB"></div>
+  </section>
+  <section class="sec" id="C">
+    <div id="headC" class="abs disp"><span id="h1">Sua live</span><br><span id="h2">rende</span> <span id="h3" class="acc">cortes.</span></div>
+    <div id="deck" class="abs"></div>
+  </section>
+  <section class="sec" id="D">
+    <div id="icon" class="abs"></div>
+    <div id="word" class="abs">Clipei<b>AKI</b></div>
+    <div id="tag" class="abs">Sua live rende cortes.</div>
+  </section>
+</div>
+<canvas id="grain" width="540" height="960"></canvas>
+<script src="/_mdk/mdk.js"></script>
+<script>
+const {E, clamp, lerp, track, spring, SPRING, springTrack, beatMap, camera2D, camCSS, mulberry32, mount} = MDK;
+const $ = (id) => document.getElementById(id);
+const BM = beatMap(120, 0, 30), SPB = 0.5;
+const at = (b) => b * SPB;                                      // beat -> seconds (beat 16 = 8.0 s = the drop)
+(() => { const g = $('grain').getContext('2d'), R = mulberry32(5), im = g.createImageData(540, 960);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (R() - 0.5) * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); })();
+
+/* ---------------- A: the flow, played ON the beat ---------------- */
+const WORDS_A = [[0, 'Sua live'], [2, 'vira'], [4, 'corte'], [6, 'vertical.']];     // word per 2 beats (hard cut on the beat)
+const NODE_B = [0, 2, 4];                                                            // head arrives on these beats
+/* ---------------- B: four real product steps (landing copy) ---------------- */
+const STEPS = [
+  {b: 8,  bg: '#ff795f', fg: '#101013', n: '1', lab: ['Traga', 'a live.'], ico: 'live', pr: 'desk_torn.png', r: 5},
+  {b: 10, bg: '#7865ac', fg: '#f4f3ef', n: '2', lab: ['Escolha', 'os trechos.'], ico: 'cut', pr: 'trails_torn.png', r: -4},
+  {b: 12, bg: '#a4e5dc', fg: '#101013', n: '3', lab: ['Enquadre', 'e legende.'], ico: 'phone', pr: 'palm_torn.png', r: 3},
+  {b: 14, bg: '#efa9ce', fg: '#101013', n: '4', lab: ['Revise', 'e baixe.'], ico: 'down', pr: '', r: -8},
+];
+const ICONS = {
+  live: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="32" r="6" fill="currentColor" stroke="none"/><path d="M20 20a17 17 0 0 0 0 24M44 20a17 17 0 0 1 0 24M12 12a28 28 0 0 0 0 40M52 12a28 28 0 0 1 0 40"/></svg>',
+  cut: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="13" cy="18" r="8"/><circle cx="13" cy="46" r="8"/><path d="M19.5 23 58 46M19.5 41 58 18"/></svg>',
+  phone: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5"><rect x="19" y="6" width="26" height="52" rx="7"/><path d="M26 38h12M24 44h16" stroke-linecap="round"/></svg>',
+  down: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v34M18 30l14 14 14-14M12 56h40"/></svg>',
+};
+/* ---------------- C: the drop — one vertical cut, a new moment on every beat ---------------- */
+const SHOTS = [['live_trails.jpg', '30% 50%'], ['neon_vertical.jpg', '50% 50%'], ['live_trails_b.jpg', '35% 50%'], ['la_palm_vertical.jpg', '50% 50%'], ['live_trails.jpg', '72% 50%'], ['live_trails_b.jpg', '75% 50%'], ['la_palm_vertical.jpg', '50% 30%'], ['neon_vertical.jpg', '50% 20%']];
+const shotHTML = (i) => `<img src="/_assets/${SHOTS[i][0]}" style="object-position:${SHOTS[i][1]}">`;
+const CAPS = [['Que', 'jogada'], ['Olha', 'isso'], ['Não', 'acredito'], ['Fim', 'de jogo'], ['Chat', 'enlouqueceu'], ['Melhor', 'parte'], ['De novo', '?!'], ['Clipei', 'aqui']];
+function makeCard(i, seed, pal) {
+  const d = document.createElement('div'); d.className = 'vc';
+  d.innerHTML = `<div class="in"><div class="sc">${shotHTML(seed)}</div><div class="cap"><span class="hl"></span> <span class="w2"></span></div>
+    <div class="bd"><svg width="32" height="32" viewBox="0 0 64 64"><path fill="#ff795f" d="M12 13h19L20 34l11 17H12L2 34zm24 0h19L44 34l11 17H36L26 34z" transform="translate(3)"/></svg><span>Clipei<b>AKI</b></span></div></div>`;
+  $('deck').appendChild(d); return { el: d, sc: d.querySelector('.sc'), hl: d.querySelector('.hl'), w2: d.querySelector('.w2') };
+}
+const fanL = makeCard(0, 3), fanR = makeCard(0, 1);
+const hero = makeCard(0, 0);
+const heroScenes = SHOTS.map((_, i) => shotHTML(i));
+
+function show(id, on) { $(id).style.display = on ? 'block' : 'none'; }
+
+function render(t) {
+  const b = t / SPB, bi = Math.floor(b + 1e-6), ph = b - bi;   // beat index & phase
+  show('A', t < 4); show('B', t >= 4 && t < 8); show('C', t >= 8 && t < 14); show('D', t >= 14);
+  let cam = { zoom: 1, x: 540, y: 960, rot: 0 };
+
+  if (t < 4) {
+    // word swaps on even beats: hard cut, word lands oversized and settles (no fade, no slide)
+    const w = [...WORDS_A].reverse().find(([bb]) => b >= bb);
+    const lt = t - at(w[0]);
+    $('wordA').textContent = w[1];
+    $('wordA').style.transform = `scale(${lerp(1.16, 1, E.snapSettle(clamp(lt / 0.3)))})`;
+    // rail draws on beat 0; head travels between nodes and ARRIVES on the beat (accelerate in, tiny settle)
+    const draw = E.softLand(clamp(t / 0.3));
+    $('railA').style.transform = `scaleX(${draw})`;
+    let hx;
+    if (b < 1) hx = 0;
+    else if (b < 2) hx = lerp(0, 350, E.hardExit(clamp((b - 1) / 1)));
+    else if (b < 3) hx = 350;
+    else if (b < 4) hx = lerp(350, 700, E.hardExit(clamp((b - 3) / 1)));
+    else hx = 700;
+    $('railFill').style.width = hx + 'px';
+    const pulse = BM.pulse(t, 0.09);                          // every beat: the head breathes
+    $('head').style.transform = `translate(${hx - 350}px,0) scale(${1 + 0.35 * pulse})`;
+    ['n0', 'n1', 'n2'].forEach((id, i) => { const on = b >= NODE_B[i]; const e = $(id); e.classList.toggle('on', on);
+      e.style.color = on ? '#101013' : 'rgba(244,243,239,.55)';
+      e.style.transform = `scale(${on ? lerp(1.22, 1, E.snapSettle(clamp((t - at(NODE_B[i])) / 0.35))) : 0.92})`; });
+    // phone turns from landscape to portrait on beat 5
+    $('phoneR').setAttribute('transform', `rotate(${lerp(90, 0, E.snapSettle(clamp((t - at(5)) / 0.3)))} 32 32)`);
+    // live ring radiates on beats 0..1
+    const rk = clamp((t % 0.5) / 0.45);
+    $('ring').style.cssText = `left:0;top:0;opacity:${t < 1 ? (1 - rk) * 0.8 : 0};transform:scale(${1 + rk * 0.9})`;
+    [['stA1', 1, -10], ['stA2', 3, 4], ['stA3', 5, -6]].forEach(([id, bb, r]) => { const k = t - at(bb), e = $(id);
+      e.style.opacity = k < 0 ? 0 : 1; e.style.transform = `rotate(${r}deg) scale(${k < 0 ? 0 : (k < 0.034 ? 1.12 : lerp(1.12, 1, E.snapSettle(clamp((k - 0.034) / 0.3))))})`; });
+    // exit: camera rolls INTO the cut (accelerating), cut at 4.0 at peak velocity
+    const ex = E.hardExit(clamp((t - 3.5) / 0.5));
+    cam = { zoom: 1 + 0.6 * ex + 0.012 * pulse, x: 540, y: 960, rot: -24 * ex };
+  } else if (t < 8) {
+    const s = [...STEPS].reverse().find((st) => b >= st.b), lt = t - at(s.b), i = STEPS.indexOf(s);
+    $('B').style.background = `${s.bg} url(/_assets/bg_paper_light.jpg) center/cover`;
+    const pr = $('prB'); pr.style.display = s.pr ? 'block' : 'none'; if (s.pr && !pr.src.endsWith(s.pr)) pr.src = '/_assets/' + s.pr;
+    $('icoB').style.width = $('icoB').style.height = s.pr ? '150px' : '300px'; $('icoB').style.top = s.pr ? '330px' : '300px';
+    const pk = E.snapSettle(clamp((lt - 0.12) / 0.3));
+    pr.style.transform = `rotate(${s.r + (1 - pk) * 6}deg) scale(${lt < 0.12 ? 0 : lerp(1.15, 1, pk) * (1 + 0.02 * BM.pulse(t, 0.12))})`;
+    ['numB', 'labB', 'icoB'].forEach((id) => ($(id).style.color = s.fg));
+    $('numB').textContent = s.n;
+    // numeral: enters oversized and blurred and shrinks into place (excess halving fast), breathes on each beat
+    const nk = E.snapSettle(clamp(lt / 0.4));
+    $('numB').style.transform = `scale(${lerp(1.45, 1, nk) * (1 + 0.025 * BM.pulse(t, 0.1))}) translateY(${(1 - nk) * 60}px)`;
+    $('numB').style.filter = `blur(${(1 - clamp(lt / 0.12)) * 14}px)`;
+    // label: word 1 on the beat, word 2 on the half beat after (syncopation)
+    $('labB').innerHTML = s.lab.map((w, j) => `<span style="opacity:${lt >= j * 0.25 ? 1 : 0};transform:translateY(${(1 - E.softLand(clamp((lt - j * 0.25) / 0.28))) * 70}px)">${w}</span>`).join('<br>');
+    $('icoB').innerHTML = ICONS[s.ico];
+    $('icoB').style.transform = `rotate(${lerp(-25, 0, E.snapSettle(clamp((lt - 0.25) / 0.35)))}deg) scale(${clamp((lt - 0.25) / 0.05) * (1 + 0.06 * BM.pulse(t, 0.1))})`;
+    // designed breath before the drop (7.5-8.0): the 4 winds up (anticipation), then the gap
+    const wind = E.accelExit(clamp((t - 7.5) / 0.5));
+    if (i === 3) $('numB').style.transform += ` scale(${1 - 0.22 * wind}) rotate(${-8 * wind}deg)`;
+    cam = { zoom: 1 + 0.02 * BM.pulse(t, 0.12, 2), x: 540 + 10 * Math.sin(t * 1.7), y: 960, rot: 0 };
+  } else if (t < 14) {
+    const half = t >= 12;
+    const swapB = half ? 24 + Math.floor((b - 24) / 2) * 2 : bi;      // drop: swap every beat; half-time: every 2 beats
+    const k = (swapB - 16) % heroScenes.length;
+    if (hero.cur !== k) { hero.sc.innerHTML = heroScenes[k]; hero.cur = k; }
+    const cp = CAPS[k]; hero.hl.textContent = cp[0]; hero.w2.textContent = cp[1];
+    { const l0 = t - at(swapB); hero.sc.firstChild.style.transform = `scale(${1 + 0.06 * clamp(l0)}) translateX(${(k % 2 ? 1 : -1) * 18 * l0}px)`; }  // each moment keeps moving
+    const lt = t - at(swapB);
+    // slam in on the drop (from 1.6x, 3 frames), then a micro-punch on every swap
+    const slam = E.snapSettle(clamp((t - 8) / 0.3));
+    const sc = lerp(1.6, 1, slam) * (1 + 0.035 * Math.exp(-lt / 0.09));
+    const tilt = (k % 2 ? 1 : -1) * 3 * Math.exp(-lt / 0.12);
+    hero.el.style.transform = `scale(${sc}) rotate(${tilt}deg)`;
+    hero.el.style.zIndex = 3;
+    // headline builds on the bar: Sua live (b16) / rende (b18) / cortes. (b20)
+    [['h1', 16], ['h2', 18], ['h3', 20]].forEach(([id, bb]) => { const l = t - at(bb); $(id).style.cssText = `display:inline-block;opacity:${l >= 0 ? 1 : 0};transform:scale(${l >= 0 ? lerp(1.2, 1, E.snapSettle(clamp(l / 0.3))) : 1})`; });
+    // half-time: the fan of cuts opens behind (more cuts per live), spring, then sways on the half-time pulse
+    [[fanL, -1], [fanR, 1]].forEach(([c, side]) => { const f = springTrack(t, [[0, 0], [12, 1]], SPRING.base);
+      c.hl.textContent = side < 0 ? 'Mais' : 'Outro'; c.w2.textContent = side < 0 ? 'um' : 'corte';
+      c.el.style.display = half ? 'block' : 'none';
+      c.el.style.transform = `translateX(${side * 300 * f}px) translateZ(${-280 * f}px) rotateY(${-side * 20 * f}deg) scale(${lerp(0.9, 0.84, f)})`; c.el.style.zIndex = 1; });
+    const bar = Math.floor((b - 16) / 4);
+    cam = camera2D(t, { keys: [[8, 1.0, 540, 980, 0], [12, 1.05, 540, 960, 0, E.cameraIO], [14, 0.97, 540, 970, 0, E.cameraIO]],
+      punches: half ? [24, 26].map((x) => ({ t: at(x), amt: 0.03 })) : Array.from({length: 8}, (_, j) => ({ t: at(16 + j), amt: j % 4 === 0 ? 0.04 : 0.018 })), punchDecay: 0.1 });
+    cam.rot = (bar % 2 ? 1 : -1) * 0.8;
+    // exit into the tag: accelerate up, cut on beat 28
+    const ex = E.hardExit(clamp((t - 13.6) / 0.4));
+    cam.zoom *= 1 + 0.5 * ex; cam.y -= 300 * ex;
+  } else {
+    const lt = t - 14;
+    const ib = E.snapSettle(clamp(lt / 0.35));
+    $('icon').style.transform = `scale(${lerp(1.18, 1, ib) * (1 + 0.02 * BM.pulse(t, 0.12))})`;
+    const sep = lerp(16, 0, E.snapSettle(clamp(lt / 0.12)));
+    $('icon').innerHTML = `<svg viewBox="0 0 64 64" width="300" height="300"><path fill="#ff795f" transform="translate(${-sep} 0)" d="M15 13h19L23 34l11 17H15L5 34z"/><path fill="#ff795f" transform="translate(${sep} 0)" d="M39 13h19L47 34l11 17H39L29 34z"/></svg>`;
+    const wk = clamp((lt - 0.12) / 0.4);
+    $('word').style.cssText = `opacity:${clamp((lt - 0.12) / 0.04)};transform:translateY(${(1 - E.softLand(wk)) * 60}px)`;
+    $('tag').style.cssText = `opacity:${clamp((lt - 0.3) / 0.1)};transform:translateY(${(1 - E.softLand(clamp((lt - 0.3) / 0.4))) * 40}px)`;
+    cam = { zoom: 1 + 0.015 * lt, x: 540, y: 960, rot: 0 };
+  }
+  $('world').style.transform = camCSS(cam, 1080, 1920);
+  $('grain').style.transform = `translate(${(Math.floor(t * 24) % 7) * -3}px,${(Math.floor(t * 24) % 5) * -3}px) scale(2.03)`;
+}
+mount({ duration: 15, fps: 30, render, ready: document.fonts.load("170px 'Archivo Black'").then(() => document.fonts.load('900 62px Inter')) });
+</script>
+</body></html>
