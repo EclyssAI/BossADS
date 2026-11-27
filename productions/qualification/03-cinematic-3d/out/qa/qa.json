@@ -16,20 +16,20 @@
   },
   "G3_loudness": {
    "pass": true,
-   "integrated_lufs": -14.1,
+   "integrated_lufs": -14.2,
    "true_peak_dbtp": -1.7,
    "lra": 1.7,
    "tail_rms_db": -45.2
   },
   "G5_motion": {
-   "pass": false,
-   "mechanical_ratio": 0.432,
+   "pass": true,
+   "mechanical_ratio": 0.081,
    "unplanned_stills_over_1s": [],
    "shape_histogram": {
-    "ease-in (back-loaded)": 3,
+    "ease-in (back-loaded)": 2,
     "ease-in-out": 1,
-    "ease-out (front-loaded)": 3,
-    "linear/mechanical": 3
+    "ease-out (front-loaded)": 6,
+    "linear/mechanical": 1
    }
   },
   "G4_sync": {
@@ -39,160 +39,158 @@
     {
      "t": 5.0,
      "kind": "contact",
-     "visual_t": 5.033,
-     "audio_onset_t": 5.01,
-     "visual_off_ms": 33.3,
-     "audio_off_ms": 9.7
+     "visual_t": 5.0,
+     "audio_onset_t": 5.004,
+     "visual_off_ms": 0.0,
+     "audio_off_ms": 3.9
     },
     {
      "t": 8.4,
      "kind": "contact",
      "visual_t": 8.4,
-     "audio_onset_t": 8.417,
+     "audio_onset_t": 8.388,
      "visual_off_ms": 0.0,
-     "audio_off_ms": 17.2
+     "audio_off_ms": -11.8
     }
    ]
   },
   "G6_ending": {
    "pass": true,
-   "last_frame_luma": 38.4,
+   "last_frame_luma": 38.3,
    "end_still_s": 0.0
   }
  },
  "metrics": {
   "cuts": [
-   0.233,
-   0.567,
-   0.733,
-   1.633,
-   2.733,
-   3.267,
-   5.3,
-   5.933,
+   0.667,
+   1.467,
+   2.0,
+   3.4,
+   5.0,
+   5.9,
    6.233
   ],
-  "energy_mean": 8.596,
-  "moving_ratio": 0.9,
-  "camera_pan_p90": 1.188,
+  "energy_mean": 7.272,
+  "moving_ratio": 0.91,
+  "camera_pan_p90": 0.88,
   "palette": [
    {
-    "hex": "#0e090a",
-    "share": 0.503
+    "hex": "#0d0809",
+    "share": 0.485
    },
    {
-    "hex": "#3f2627",
-    "share": 0.216
+    "hex": "#3d2525",
+    "share": 0.232
    },
    {
-    "hex": "#7e6a66",
-    "share": 0.121
+    "hex": "#796763",
+    "share": 0.126
    },
    {
-    "hex": "#992c21",
-    "share": 0.072
+    "hex": "#972a20",
+    "share": 0.067
    },
    {
-    "hex": "#d3cabe",
-    "share": 0.046
+    "hex": "#d3cbbf",
+    "share": 0.05
    },
    {
-    "hex": "#d77751",
-    "share": 0.041
+    "hex": "#d67752",
+    "share": 0.04
    }
   ]
  },
  "events": [
   {
    "t0": 0.033,
-   "t1": 0.2,
-   "frames": 5,
-   "attack_ratio": 1.0,
-   "speed_cv": 0.18,
-   "shape": "ease-in (back-loaded)",
-   "peak_energy": 14.91
+   "t1": 0.367,
+   "frames": 10,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.71,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 18.49
   },
   {
-   "t0": 0.3,
-   "t1": 0.533,
+   "t0": 0.4,
+   "t1": 0.633,
    "frames": 7,
-   "attack_ratio": 1.0,
-   "speed_cv": 0.14,
-   "shape": "ease-in (back-loaded)",
-   "peak_energy": 25.16
+   "attack_ratio": 0.5,
+   "speed_cv": 0.4,
+   "shape": "ease-in-out",
+   "peak_energy": 8.71
   },
   {
-   "t0": 0.8,
-   "t1": 1.6,
-   "frames": 24,
-   "attack_ratio": 0.09,
-   "speed_cv": 0.07,
-   "shape": "linear/mechanical",
-   "peak_energy": 17.47
+   "t0": 0.733,
+   "t1": 1.433,
+   "frames": 21,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.48,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 20.78
   },
   {
-   "t0": 1.7,
-   "t1": 2.7,
-   "frames": 30,
-   "attack_ratio": 1.0,
-   "speed_cv": 0.06,
-   "shape": "linear/mechanical",
-   "peak_energy": 14.3
-  },
-  {
-   "t0": 2.8,
-   "t1": 3.233,
+   "t0": 1.533,
+   "t1": 1.967,
    "frames": 13,
-   "attack_ratio": 1.0,
+   "attack_ratio": 0.0,
    "speed_cv": 0.1,
    "shape": "linear/mechanical",
-   "peak_energy": 24.01
+   "peak_energy": 10.17
   },
   {
-   "t0": 3.333,
-   "t1": 4.167,
-   "frames": 25,
+   "t0": 2.067,
+   "t1": 3.367,
+   "frames": 39,
+   "attack_ratio": 1.0,
+   "speed_cv": 0.56,
+   "shape": "ease-in (back-loaded)",
+   "peak_energy": 30.54
+  },
+  {
+   "t0": 3.467,
+   "t1": 4.133,
+   "frames": 20,
    "attack_ratio": 0.0,
-   "speed_cv": 0.54,
+   "speed_cv": 0.39,
    "shape": "ease-out (front-loaded)",
-   "peak_energy": 22.39
+   "peak_energy": 13.44
   },
   {
    "t0": 4.6,
-   "t1": 5.267,
-   "frames": 20,
-   "attack_ratio": 0.68,
-   "speed_cv": 0.69,
-   "shape": "ease-in-out",
-   "peak_energy": 19.13
-  },
-  {
-   "t0": 5.367,
-   "t1": 5.9,
-   "frames": 16,
+   "t1": 4.967,
+   "frames": 11,
    "attack_ratio": 1.0,
-   "speed_cv": 0.54,
+   "speed_cv": 0.38,
    "shape": "ease-in (back-loaded)",
-   "peak_energy": 19.65
+   "peak_energy": 6.9
   },
   {
-   "t0": 6.0,
-   "t1": 6.2,
-   "frames": 6,
+   "t0": 5.067,
+   "t1": 5.867,
+   "frames": 24,
    "attack_ratio": 0.0,
-   "speed_cv": 0.43,
+   "speed_cv": 0.48,
    "shape": "ease-out (front-loaded)",
-   "peak_energy": 34.63
+   "peak_energy": 18.74
+  },
+  {
+   "t0": 5.967,
+   "t1": 6.2,
+   "frames": 7,
+   "attack_ratio": 0.17,
+   "speed_cv": 0.46,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 37.7
   },
   {
    "t0": 6.3,
-   "t1": 6.6,
-   "frames": 9,
+   "t1": 6.567,
+   "frames": 8,
    "attack_ratio": 0.0,
-   "speed_cv": 0.43,
+   "speed_cv": 0.38,
    "shape": "ease-out (front-loaded)",
-   "peak_energy": 9.36
+   "peak_energy": 9.63
   }
  ],
- "verdict": "FAIL"
+ "verdict": "PASS"
 }
