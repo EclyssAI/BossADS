@@ -13,11 +13,12 @@ canvas#gl{position:absolute;left:0;top:0}
 #t2{top:200px;font-size:96px}
 #t2 b{color:#ff795f;font-weight:400}
 #wm{top:150px;font-size:118px}
-#wm b{color:#ff795f;font-weight:400}
+#wm b{color:#d6452b;font-weight:400}
 #tag{top:318px;font:700 52px Inter;letter-spacing:-.01em}
 #kc{position:absolute;left:0;right:0;top:1400px;text-align:center;z-index:8;font:900 76px/1.06 Inter;text-transform:uppercase}
-#kc span{display:inline-block;margin:0 .18em;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;transform-origin:50% 70%}
+#kc span{display:inline-block;margin:0 .1em;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;transform-origin:50% 70%}
 #kc span.on{color:#FFD400}
+#kc.band{background:rgba(16,16,19,.9);padding:24px 0 28px;box-shadow:0 20px 60px rgba(16,16,19,.6)}
 #finger{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(244,243,239,.95);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 6px rgba(16,16,19,.12);z-index:9;display:none}
 #cta{position:absolute;left:50%;top:1590px;transform:translateX(-50%);font:800 46px Inter;color:#101013;background:#f4f3ef;padding:22px 48px;border-radius:60px;white-space:nowrap;z-index:7;opacity:0}
 #sig{position:absolute;left:0;width:1080px;top:1745px;text-align:center;font:700 32px Inter;color:#cfc9d8;letter-spacing:.05em;z-index:7;opacity:0}
@@ -166,21 +167,23 @@ function camAt(t) {
     return { pos, look, roll, fov };
   }
   // push THROUGH to feed scale: the cut fills ~90 % of the frame (it becomes the Reel), then pull back to reveal the mark
-  const a = THREE.MathUtils.degToRad(lerp(0, -8, E.cameraIO(clamp((t - 6.7) / 0.9))) + lerp(0, -18, E.cameraIO(clamp((t - 8.15) / 0.75))) + lerp(0, -9, clamp((t - 8.9) / 1.5)));  // keeps orbiting to the last frame
+  const a = THREE.MathUtils.degToRad(lerp(0, -8, E.cameraIO(clamp((t - 6.7) / 0.9))) + lerp(0, -18, E.cameraIO(clamp((t - 8.15) / 0.75))) + -16 * E.softLand(clamp((t - 8.9) / 1.15)));  // keeps orbiting to the last frame
   const R = track(t, [[6.7, 12.6], [7.55, 6.15, E.softLand], [8.15, 5.95, E.cruise], [8.9, 11.4, E.cameraIO], [10, 11.0, E.cruise]]);
   const y = track(t, [[6.7, 3.2], [7.55, 2.75, E.softLand], [8.15, 2.75], [8.9, 1.95, E.cameraIO]]);
   const ly = track(t, [[6.7, 2.35], [7.55, 2.72, E.softLand], [8.15, 2.72], [8.9, 2.3, E.cameraIO]]);
   return { pos: [PEAK.x + Math.sin(a) * R, y, Math.cos(a) * R], look: [PEAK.x, ly, 0], roll: lerp(0, -1.2, clamp((t - 8.15) / 1.8)), fov: 32 };
 }
 
-const WARP = [[0, 0], [3.2, 2.6], [6.0, 4.3], [7.9, 4.9], [8.36, 5.0], [9.74, 6.0], [10.6, 6.7], [11.45, 7.55], [14.0, 8.15], [15.6, 8.9], [19.5, 10.4]];
+const WARP = [[0, 0], [3.2, 2.6], [6.0, 4.3], [7.9, 4.9], [8.36, 5.0], [9.74, 6.0], [10.6, 6.7], [11.45, 7.55], [14.0, 8.15], [15.72, 8.95], [17.6, 9.75]];
 const warp = (T) => { for (let i = 1; i < WARP.length; i++) if (T <= WARP[i][0]) { const [a0, b0] = WARP[i - 1], [a1, b1] = WARP[i]; return b0 + (b1 - b0) * (T - a0) / (a1 - a0); } return WARP[WARP.length - 1][1]; };
 let TL = null, BLOCKS = [];
 function karaoke(T) {
-  const el = $('kc'); if (!TL || T > 15.5 || T < 0.25) { el.innerHTML = ''; return; }
-  const b = BLOCKS.find((bk, i) => T >= bk[0].s - 0.06 && T < (BLOCKS[i + 1] ? BLOCKS[i + 1][0].s - 0.06 : bk[bk.length - 1].e + 0.4)); if (!b) { el.innerHTML = ''; return; }
+  const el = $('kc'); T = Math.floor(T * 30 + 1e-4) / 30; if (!TL || T > 15.85 || T < 0.25) { el.innerHTML = ''; el.className = ''; return; }
+  const b = BLOCKS.find((bk, i) => T >= bk[0].s - 0.06 && T < Math.min(BLOCKS[i + 1] ? BLOCKS[i + 1][0].s - 0.06 : 99, bk[bk.length - 1].e + 0.15)); if (!b) { el.innerHTML = ''; return; }
   el.innerHTML = b.map((w) => { const on = T >= w.s - 0.03, act = on && T < w.e + 0.05, kk = T - (w.s - 0.03);
-    return `<span class="${act ? 'on' : ''}" style="opacity:${on ? 1 : 0};transform:scale(${act ? lerp(1.18, 1.08, E.snapSettle(clamp(kk / 0.18))) : 1})">${w.w.replace(/,/g, '')}</span>`; }).join(' ');
+    return `<span class="${act ? 'on' : ''}" style="opacity:${on ? 1 : 0.55};transform:scale(${act ? lerp(1.08, 1.04, E.snapSettle(clamp(kk / 0.18))) : 1})">${w.w.replace(/,/g, '')}</span>`; }).join(' ');
+  // placement switches only at block starts: top band from the cut's own caption through the real UI and the end card
+  const s0 = b[0].s; el.className = s0 >= 10.4 ? 'band' : ''; el.style.top = (s0 >= 10.4 ? 230 : 1400) + 'px';
 }
 const pv = new THREE.Vector3();
 function render(T) {
@@ -216,10 +219,10 @@ function render(T) {
     bladeA.scale.setScalar(1.25); bladeB.scale.setScalar(1.25);
   } else {
     // the blades come back and assemble the logo under the cut (snap at 8.40)
-    const k = E.hardExit(clamp((T - 15.0) / 0.6)), st = E.snapSettle(clamp((T - 15.6) / 0.35));
+    const k = E.hardExit(clamp((T - 15.0) / 0.72)), st = E.snapSettle(clamp((T - 15.72) / 0.35));
     const by = 0.5, bz = 0.55, gap = lerp(0.16, 0, st);
     bladeA.visible = bladeB.visible = T >= 14.9;
-    bladeA.position.set(lerp(PEAK.x - 7, PEAK.x - 0.36 - gap, k), by, bz); bladeB.position.set(lerp(PEAK.x + 7, PEAK.x + 0.36 + gap, k), by, bz);
+    bladeA.position.set(lerp(PEAK.x - 3.2, PEAK.x - 0.36 - gap, k), by, bz); bladeB.position.set(lerp(PEAK.x + 3.2, PEAK.x + 0.36 + gap, k), by, bz);
     bladeA.rotation.set(0, Math.PI + lerp(-0.9, 0, k), 0); bladeB.rotation.set(0, lerp(0.9, 0, k), 0);
     const sc = 0.62 * lerp(1.15, 1, st); bladeA.scale.setScalar(sc); bladeB.scale.setScalar(sc);
   }
@@ -249,7 +252,10 @@ function render(T) {
   const c = camAt(t);
   const hh = t < 8.4 ? 1 : 0.4;
   cam.position.set(c.pos[0] + 0.03 * hh * fbm(t * 0.7, 3), c.pos[1] + 0.025 * hh * fbm(t * 0.6, 5), c.pos[2]);
-  cam.fov = c.fov; cam.updateProjectionMatrix();
+  const push = lerp(1, 0.8, E.cameraIO(clamp((T - 5.6) / 2.76))) * lerp(1, 1.25, E.cameraIO(clamp((T - 8.36) / 0.7)))   // in, then released into the cut
+    * lerp(1, 0.9, E.cameraIO(clamp((T - 11.5) / 2.5))) * lerp(1, 1 / 0.9, E.cameraIO(clamp((T - 14.0) / 0.6)))
+    * lerp(1, 0.86, E.softLand(clamp((T - 15.72) / 2.3)));   // the lockup keeps pushing in to the last frame
+  cam.fov = c.fov * push; cam.updateProjectionMatrix();
   cam.up.set(0, 1, 0); cam.lookAt(c.look[0], c.look[1], c.look[2]); cam.rotateZ(THREE.MathUtils.degToRad(c.roll));
   key.target.position.set(PEAK.x, 0, 0); key.position.set(PEAK.x + 5, 9, 4);
   rim.position.set(PEAK.x - 3, 3.2 + lift * 1.5, -4);
@@ -263,15 +269,15 @@ function render(T) {
     fg.style.display = 'block'; fg.style.left = fx + 'px'; fg.style.top = fy + 'px';
     fg.style.transform = `scale(${(T >= 12.48 && T < 12.58) || (T >= 13.32 && T < 13.42) ? 0.8 : 1})`; fg.style.opacity = 1 - clamp((T - 13.5) / 0.2);
   } else fg.style.display = 'none';
-  karaoke(T); $('kc').style.top = (T >= 10.45 && T < 11.55) ? '250px' : '1400px';  // never on top of the cut's own caption
+  karaoke(T);
   // type: few words, on the moments that matter
   const tw = (el, t0, t1) => { const k = E.softLand(clamp((T - t0) / 0.45)), o = clamp((T - t0) / 0.06) * (1 - clamp((T - t1) / 0.12));
     el.style.opacity = o; el.style.transform = `translateY(${(1 - k) * 50}px)`; el.style.filter = `blur(${(1 - clamp((T - t0) / 0.2)) * 8}px)`; };
-  tw($('wm'), 15.75, 99); tw($('tag'), 16.0, 99);
-  ['cta', 'sig'].forEach((id, i) => { const t0 = 16.25 + i * 0.25, k = clamp((T - t0) / 0.45); $(id).style.opacity = clamp((T - t0) / 0.06); $(id).style.transform = `${id === 'cta' ? 'translateX(-50%) ' : ''}translateY(${(1 - E.softLand(k)) * 30}px)`; });
+  tw($('wm'), 15.84, 99); tw($('tag'), 16.0, 99);
+  ['cta', 'sig'].forEach((id, i) => { const t0 = 16.15 + i * 0.15, k = clamp((T - t0) / 0.45); $(id).style.opacity = clamp((T - t0) / 0.06); $(id).style.transform = `${id === 'cta' ? 'translateX(-50%) ' : ''}translateY(${(1 - E.softLand(k)) * 30}px)`; });
   $('grain').style.transform = `translate(${(Math.floor(t * 24) % 7) * -3}px,${(Math.floor(t * 24) % 5) * -3}px) scale(2.03)`;
 }
-mount({ duration: 19.5, fps: 30, render, ready: ready.then(() => fetch('timeline.json')).then((r) => r.json()).then((j) => { TL = j; let cur = [];
+mount({ duration: 17.6, fps: 30, render, ready: ready.then(() => fetch('timeline.json')).then((r) => r.json()).then((j) => { TL = j; let cur = [];
   TL.captions.forEach((w, i) => { cur.push(w); if (/[.,!?]$/.test(w.w) || cur.length === 3 || i === TL.captions.length - 1) { BLOCKS.push(cur); cur = []; } }); }) });
 </script>
 </body></html>

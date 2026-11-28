@@ -4,7 +4,7 @@
   "w": 1080,
   "h": 1920,
   "fps": 30,
-  "duration": 19.5,
+  "duration": 17.6,
   "bpm": 90,
   "offset": 0.0,
   "key_root": 50,
@@ -222,7 +222,7 @@
    },
    {
     "t0": 14.0,
-    "t1": 15.6,
+    "t1": 15.72,
     "layers": [
      "kick",
      "snare",
@@ -234,8 +234,8 @@
     "energy": 0.82
    },
    {
-    "t0": 15.6,
-    "t1": 16.2,
+    "t0": 15.72,
+    "t1": 16.0,
     "layers": [
      "pad",
      "sub"
@@ -268,8 +268,8 @@
     -16
    ],
    [
-    15.4,
-    15.6,
+    15.5,
+    15.72,
     -12
    ]
   ],
@@ -278,20 +278,31 @@
     0,
     4.0,
     -3
+   ],
+   [
+    1.35,
+    1.95,
+    -5
+   ],
+   [
+    5.15,
+    5.85,
+    -6
    ]
   ],
   "ending": "resolve",
-  "resolve_at": 16.2,
-  "fade_out": 1.8,
+  "resolve_at": 16.0,
+  "fade_out": 1.4,
   "gain_db": -9,
   "swing": 0.5,
-  "tail": 1.0
+  "tail": 1.0,
+  "resolve_db": -5
  },
  "sfx": [
   {
    "t": 0.0,
    "type": "tick",
-   "gain_db": -26,
+   "gain_db": -16,
    "pitch": 0.8
   },
   {
@@ -308,17 +319,17 @@
   {
    "t": 8.3,
    "type": "swish",
-   "gain_db": -13
+   "gain_db": -17
   },
   {
    "t": 8.36,
    "type": "snip",
-   "gain_db": -4
+   "gain_db": -10
   },
   {
    "t": 8.36,
    "type": "impact",
-   "gain_db": -9
+   "gain_db": -14
   },
   {
    "t": 10.6,
@@ -330,27 +341,22 @@
   {
    "t": 12.48,
    "type": "click",
-   "gain_db": -9
+   "gain_db": -7
   },
   {
    "t": 13.32,
    "type": "click",
-   "gain_db": -9,
+   "gain_db": -7,
    "pitch": 0.9
   },
   {
-   "t": 15.1,
-   "type": "thud",
-   "gain_db": -12
-  },
-  {
-   "t": 15.6,
+   "t": 15.72,
    "type": "snip",
    "gain_db": -8,
    "pitch": 0.8
   },
   {
-   "t": 15.6,
+   "t": 15.72,
    "type": "subdrop",
    "gain_db": -10
   }
@@ -366,7 +372,7 @@
     "kind": "contact"
    },
    {
-    "t": 15.6,
+    "t": 15.72,
     "kind": "contact"
    }
   ],
