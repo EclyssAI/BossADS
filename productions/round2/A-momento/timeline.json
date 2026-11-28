@@ -253,9 +253,10 @@
     "t1": 2.4,
     "layers": [
      "pad",
-     "pluck"
+     "pluck",
+     "bass"
     ],
-    "energy": 0.72
+    "energy": 0.9
    },
    {
     "t0": 2.4,
@@ -345,6 +346,16 @@
  },
  "sfx": [
   {
+   "t": 0.0,
+   "type": "impact",
+   "gain_db": -13
+  },
+  {
+   "t": 0.83,
+   "type": "thud",
+   "gain_db": -15
+  },
+  {
    "t": 4.51,
    "type": "snip",
    "gain_db": -6
@@ -357,13 +368,23 @@
   {
    "t": 11.65,
    "type": "click",
-   "gain_db": -7
+   "gain_db": -3
   },
   {
    "t": 12.53,
    "type": "click",
-   "gain_db": -9,
+   "gain_db": -5,
    "pitch": 0.9
+  },
+  {
+   "t": 13.8,
+   "type": "pop",
+   "gain_db": -15
+  },
+  {
+   "t": 14.4,
+   "type": "pop",
+   "gain_db": -15
   },
   {
    "t": 15.8,

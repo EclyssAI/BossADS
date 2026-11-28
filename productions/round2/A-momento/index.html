@@ -63,7 +63,7 @@ img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #word b{color:#d6452b;font-weight:400}
 #tag{position:absolute;left:0;width:1080px;top:1145px;text-align:center;font:700 60px Inter;color:#26262b;letter-spacing:-.015em}
 #cta{position:absolute;left:50%;top:1290px;font:800 46px Inter;color:#f4f3ef;background:#101013;padding:24px 50px;border-radius:60px;white-space:nowrap}
-#sig{position:absolute;left:0;width:1080px;top:1520px;text-align:center;font:700 34px Inter;color:#55555c;letter-spacing:.05em}
+#sig{position:absolute;left:0;width:1080px;top:1460px;text-align:center;font:700 34px Inter;color:#55555c;letter-spacing:.05em}
 #grain{position:absolute;inset:0;z-index:50;mix-blend-mode:overlay;opacity:.13;transform-origin:0 0}
 </style></head>
 <body>
@@ -129,6 +129,8 @@ const SLOTS = Array.from({ length: 9 }, (_, i) => ({ x: 8 + (i % 3) * 356, y: 30
 $('grid').innerHTML = SLOTS.map((s, i) => `<div class="gc" id="g${i}"><div class="in"><img class="fill" src="${GPH[i][0]}" style="object-position:${GPH[i][1]}">` +
   (i === 4 ? '' : `<div class="gcap"><b>${GCAPS[i][0]}</b> ${GCAPS[i][1]}</div>`) + `</div></div>`).join('');
 const gEls = SLOTS.map((_, i) => $('g' + i));
+const GPOP = [[13.8, 0], [14.4, 8], [15.0, 2]];   // beats of the 100 bpm grid; one tile owns each beat
+const popK = (t, b) => (t >= b ? (1 - Math.exp(-(t - b) / 0.025)) * Math.exp(-(t - b) / 0.42) : 0);
 const GT = [13.0, 13.03, 13.06, 13.09, 13.0, 13.12, 13.15, 13.18, 13.21];   // the grid forms under the landing cut (no card on the void)
 const ICON = { x: 540, y: 750 };
 
@@ -142,12 +144,12 @@ function karaoke(t) {
   const el = $('kc'); t = Math.floor(t * 30 + 1e-4) / 30;
   if (t > 15.85 || t < 0.2) { el.innerHTML = ''; el.className = ''; return; }
   const b = BLOCKS.find((bk, i) => t >= bk[0].s - 0.06 && t < Math.min(BLOCKS[i + 1] ? BLOCKS[i + 1][0].s - 0.06 : 99, bk[bk.length - 1].e + 0.15));
-  if (!b) { el.innerHTML = ''; el.className = ''; return; }
+  if (!b || b[0].s >= 15.0) { el.innerHTML = ''; el.className = ''; return; }   // the brand is the mark, never a caption
   const k0 = t - (b[0].s - 0.06), s0 = b[0].s;
   // placement per scene, switched only at block boundaries: never over the UI's own text/toast or over the grid tiles
   const onUI = (s0 >= 5.4 && s0 < 13.2);   // UI and the captioned clip: on a band, never a second yellow caption floating over the clip's own
   el.className = s0 >= 13.2 ? 'paper' : onUI ? 'band' : '';
-  el.style.top = (s0 >= 13.2 ? 1330 : 1440) + 'px';   // above the platform UI zone
+  el.style.top = (s0 >= 13.2 ? 1330 : s0 >= 11.5 ? 1290 : 1440) + 'px';   // 11.5-13.2: above the app's 'Corte aprovado' toast   // above the platform UI zone
   el.innerHTML = b.map((w) => { const on = t >= w.s - 0.03, act = on && t < w.e + 0.05, kk = t - (w.s - 0.03);
     const sc = act ? lerp(1.1, 1.04, E.snapSettle(clamp(kk / 0.18))) : 1;
     return `<span class="${act ? 'on' : ''}" style="opacity:${on || k0 > 0 ? 1 : 0};transform:scale(${on ? sc : 0.92})">${w.w.replace(/[,]/g, '')}</span>`; }).join(' ');
@@ -188,18 +190,18 @@ function render(t) {
     const sc = lerp(1.0, 0.3, rec), y = lerp(880, 960, rec);
     $('liveF').style.transform = `translate(0px,${(y - 880) * rec}px) scale(${sc})`;
     $('liveF').style.opacity = 1 - clamp((ts - 2.25) / 0.2);
-    chatEls.forEach((e, i) => { e.style.top = (900 + i * 62 - (40 * tqs + 560 * E.softLand(clamp(tqs / 1.25)))) + 'px'; e.style.fontSize = '30px'; });
+    chatEls.forEach((e, i) => { e.style.top = (900 + i * 62 - (40 * tqs + 260 * E.softLand(clamp(tqs / 0.8)) + 420 * E.softLand(clamp((tqs - 0.83) / 0.45)))) + 'px'; /* the chat surges on "quase" */ e.style.fontSize = '30px'; });
     $('clock').textContent = fmt(10033 + Math.floor(tqs * 41));
     $('dot').style.transform = `scale(${1 + 0.35 * Math.abs(Math.sin(tqs * Math.PI / 0.6))})`;
     const fl = ts >= 0.83 ? Math.exp(-(ts - 0.83) / 0.16) : 0;                 // the burst flares on "quase"
-    $('liveImg').style.transform = `scale(${1.06 + 0.04 * ts + 0.03 * fl}) translateX(${-ts * 14}px)`;
-    $('liveImg').style.filter = `brightness(${1 + 0.55 * fl}) saturate(${1 + 0.3 * fl})`;
-    cam = { zoom: lerp(1.06, 1.0, E.cameraIO(clamp(ts / 1.3))) + 0.025 * fl, x: 540, y: 960, rot: lerp(-1.2, 0, clamp(ts / 1.3)) };
+    $('liveImg').style.transform = `scale(${1.06 + 0.04 * ts + 0.07 * fl + 0.05 * (ts >= 0.83 ? E.softLand(clamp((ts - 0.83) / 0.6)) : 0)}) translateX(${-ts * 14}px)`;
+    $('liveImg').style.filter = `brightness(${1 + 1.1 * fl}) saturate(${1 + 0.45 * fl}) contrast(${1 + 0.15 * fl})`;
+    cam = { zoom: lerp(1.06, 1.0, E.cameraIO(clamp(ts / 1.3))) + 0.055 * fl, x: 540, y: 960, rot: lerp(-1.2, 0, clamp(ts / 1.3)) };
   }
   if (s2on) {
     const X = scrollX(ts), fade = clamp((ts - 1.85) / 0.25);
     ROWS.forEach((r, ri) => { const el = $('row' + ri); el.style.transform = `translateX(${-(X * r.k + (ri % 2 ? 0 : 140 * ri))}px)`; el.style.opacity = r.op * fade; });
-    $('tcBig').textContent = fmt(10033 + (X + 540 - MAIN.w / 2 - PIDX * MAIN.sp) / MAIN.sp * 271);
+    const Xq = scrollX(Math.floor(ts * 30 + 1e-4) / 30); $('tcBig').textContent = fmt(10033 + (Xq + 540 - MAIN.w / 2 - PIDX * MAIN.sp) / MAIN.sp * 271);   // per-frame digits
     ['tcBig', 'tcLab', 'head'].forEach((id) => ($(id).style.opacity = fade * (1 - clamp((ts - 4.6) / 0.3))));
     const pk = E.snapSettle(clamp((ts - 4.51) / 0.3));
     const fr = $('row1').children[PIDX * 2]; ROWS.forEach((r, ri) => { if (ri !== 1) $('row' + ri).style.filter = 'brightness(.8)'; }); fr.style.transform = `scale(${ts >= 4.51 ? lerp(1.2, 1.12, pk) : 1})`; fr.style.zIndex = 3;
@@ -283,12 +285,15 @@ function render(t) {
     $('grid').style.display = 'block';
     const conv = E.accelExit(clamp((t - (HIT - 0.45)) / 0.38));
     gEls.forEach((g, i) => { const s = SLOTS[i], k = i === 4 ? 1 : springTrack(t, [[0, 0], [GT[i], 1]], SPRING.base), born = t >= GT[i];
-      const punch = 1 + 0.05 * Math.exp(-Math.max(0, t - 14.21) / 0.12) * (t >= 14.21 ? 1 : 0);
+      const pp = GPOP.reduce((a, [b, j]) => a + (j === i ? popK(t, b) : 0), 0);
+      const punch = (1 + 0.05 * Math.exp(-Math.max(0, t - 14.21) / 0.12) * (t >= 14.21 ? 1 : 0)) * (1 + 0.16 * pp);
+      const im = g.querySelector('img'); im.style.transform = `scale(${1.04 + 0.1 * clamp((t - 13) / 2.6)}) translate(${(i % 3 - 1) * -14 * clamp((t - 13) / 2.6)}px,${(Math.floor(i / 3) - 1) * -10 * clamp((t - 13) / 2.6)}px)`; im.style.filter = `brightness(${1 + 0.45 * pp})`;
       const c = i === 4 ? E.cameraIO(clamp((t - 13.0) / 0.3)) : 1;     // the downloaded cut settles into its slot
       const x = i === 4 ? lerp(540 - 170, s.x, c) : lerp(540 - 170, s.x, k), y = i === 4 ? lerp(960 - 302, s.y, c) : lerp(960 - 302, s.y, k);
       g.style.cssText = `left:${lerp(x, ICON.x - 170, conv)}px;top:${lerp(y, ICON.y - 302, conv)}px;opacity:${born ? 1 - clamp((t - (HIT - 0.12)) / 0.1) : 0};` +
-        `transform:scale(${(i === 4 ? 1 : lerp(0.5, 1, k)) * punch * lerp(1, 0.25, conv)}) rotate(${i === 4 ? -6 * (1 - c) : (i % 2 ? 1 : -1) * 3 * (1 - k)}deg)`; });
-    cam = { zoom: 1.0 + 0.06 * E.cameraIO(clamp((t - 13) / 2.4)), x: 540, y: 960, rot: 0 };   // the grid keeps pushing in to the payoff
+        `z-index:${pp > 0.05 ? 5 : 1};transform:scale(${(i === 4 ? 1 : lerp(0.5, 1, k)) * punch * lerp(1, 0.25, conv)}) rotate(${i === 4 ? -6 * (1 - c) : (i % 2 ? 1 : -1) * 3 * (1 - k)}deg)`; });
+    const lean = GPOP.reduce((a, [b, j]) => { const k = popK(t, b); return [a[0] + k * (SLOTS[j].x + 170 - 540) * 0.05, a[1] + k * (SLOTS[j].y + 302 - 960) * 0.05, a[2] + k]; }, [0, 0, 0]);
+    cam = { zoom: 1.0 + 0.06 * E.cameraIO(clamp((t - 13) / 2.4)) + 0.02 * lean[2], x: 540 + lean[0], y: 960 + lean[1], rot: 0 };   // the grid keeps pushing in to the payoff
   }
   /* S7 the mark builds (contact on "aqui"), lockup with a continuous push, then the loop seam */
   const endOn = t >= HIT - 0.3;
@@ -301,7 +306,7 @@ function render(t) {
     $('icon').innerHTML = `<svg viewBox="0 0 64 64" width="300" height="300" style="overflow:visible"><g transform="translate(${-off} 0) rotate(${-rotb} 20 32) translate(0 ${32 * (1 - sq)}) scale(1 ${sq})"><path fill="#ff795f" d="M15 13h19L23 34l11 17H15L5 34z"/></g><g transform="translate(${off} 0) rotate(${rotb} 44 32) translate(0 ${32 * (1 - sq)}) scale(1 ${sq})"><path fill="#ff795f" d="M39 13h19L47 34l11 17H39L29 34z"/></g></svg>`;
     $('icon').style.transform = `scale(${lerp(0.7, 1, E.snapSettle(clamp((t - (HIT - 0.07)) / 0.12))) * lerp(1.1, 1, E.snapSettle(clamp((t - HIT) / 0.4))) * (1 + 0.015 * Math.sin(t * 2.2))})`;
     const sub = (id, t0, d = 50) => { const k = clamp((t - t0) / 0.45); $(id).style.opacity = clamp((t - t0) / 0.06); $(id).style.transform = `${id === 'cta' ? 'translateX(-50%) ' : ''}translateY(${(1 - E.softLand(k)) * d}px)`; };
-    sub('word', HIT + 0.12); sub('tag', HIT + 0.24, 40); sub('cta', HIT + 0.36, 30); sub('sig', HIT + 0.48, 20);
+    sub('word', HIT + 0.04); sub('tag', HIT + 0.18, 40); sub('cta', HIT + 0.32, 30); sub('sig', HIT + 0.46, 20);
     const lift = seam ? E.hardExit(clamp((t - SEAM) / (DUR - 1 / 30 - SEAM))) : 0;
     $('end').style.transform = `translateY(${-lift * 2150}px) scale(${1 + 0.05 * clamp((t - (HIT - 0.3)) / (SEAM - HIT + 0.3))})`;   // 2150 > scaled sheet height: no sliver left on the last frame
   }
