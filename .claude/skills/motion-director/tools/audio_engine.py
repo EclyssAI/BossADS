@@ -500,6 +500,11 @@ def build(tl_path, out):
         v = tl["vo"]; base = os.path.dirname(os.path.abspath(tl_path))
         y, _ = librosa.load(os.path.join(base, v["file"]), sr=SR, mono=True)
         y = hp(y, 90) * 10 ** (v.get("gain_db", 0) / 20)
+        # vo.shifts: [[f0, f1, dt]] in FILE time — move a phrase later by dt (it must land in a pause >= dt that follows it),
+        # e.g. to put the brand name AFTER a hit instead of under it. Captions must be shifted by the same dt.
+        for f0, f1, dt in v.get("shifts", []):
+            a, b, d = int(f0 * SR), int(f1 * SR), int(dt * SR)
+            seg = y[a:b].copy(); y[a:b + d] = 0; y[a + d:b + d] += seg[: len(y[a + d:b + d])]
         i0 = int(v.get("t", 0) * SR); j = min(n, i0 + len(y)); vo[i0:j] += np.stack([y[:j - i0]] * 2, axis=1)
         # sidechain duck: music -dB under speech (attack 80 ms, release 300 ms)
         env = np.abs(vo[:, 0]); win = int(0.05 * SR)
@@ -510,6 +515,10 @@ def build(tl_path, out):
             c = a_ if g[k] < cur else r_
             cur = g[k] + (cur - g[k]) * c; sm[k] = cur
         m = m * sm[:, None]
+        # vo.sfx_duck_db: the same sidechain on the SFX bus, so a hit never sits on top of a word
+        if v.get("sfx_duck_db"):
+            gs = 1 - (1 - sm) * (v["sfx_duck_db"] / max(1e-6, v.get("duck_db", 9)))
+            fx = fx * np.clip(gs, 10 ** (-v["sfx_duck_db"] / 20), 1)[:, None]
         # hit carve: a short VO dip around each sync hit so the hit transient, not a consonant, owns the onset
         # (vo.carve_db, default 0 = off; window [t-90 ms, t+40 ms], 15 ms ramps)
         cd = v.get("carve_db", 0)

@@ -32,7 +32,13 @@ function args() {
 }
 const A = args();
 if (!A.page || !A.out) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0]); process.exit(1); }
-const W = +(A.w || 1080), H = +(A.h || 1920), FPS = +(A.fps || 30), SUB = +(A.sub || 1), SHUTTER = +(A.shutter || 0.5);
+const W = +(A.w || 1080), H = +(A.h || 1920), FPS = +(A.fps || 30), SHUTTER = +(A.shutter || 0.5);
+// --boost "t0-t1,t0-t1" [--boost-sub 32]: fast moves get BSUB distinct subframes; elsewhere the base --sub samples are repeated
+// so the averaging window (tmix) keeps a constant length. Removes the discrete "comb" copies on >150 px/frame moves.
+const BOOST = String(A.boost || '').split(',').filter(Boolean).map((r) => r.split('-').map(Number));
+const BASE_SUB = +(A.sub || 1), BSUB = BOOST.length ? Math.max(BASE_SUB, +(A['boost-sub'] || 32)) : BASE_SUB;
+const SUB = BSUB;                                           // samples per output frame fed to tmix
+const inBoost = (t) => BOOST.some(([a, b]) => t >= a - 1e-6 && t <= b + 1e-6);
 const SCALE = +(A.scale || 1), JOBS = +(A.jobs || 1), IMG = A.img || 'jpeg';
 const pageFile = path.resolve(A.page), pageDir = path.dirname(pageFile);
 const ROOT = path.resolve(A.root || pageDir); // serve a parent folder (shared brand assets) with --root
@@ -118,10 +124,12 @@ async function main() {
       const page = await openPage(browser, url);
       const enc = encoder(parts[j]);
       for (let f = a; f < b; f++) {
-        for (let s = 0; s < SUB; s++) {
+        const k = inBoost(f / FPS) ? SUB : BASE_SUB, rep = SUB / k;   // distinct samples this frame, each written rep times
+        for (let s = 0; s < k; s++) {
           // trailing shutter (like a real camera: opens AT the frame time) so hard cuts stay on their frame
-          const t = SUB > 1 ? f / FPS + (s / SUB) * SHUTTER / FPS : f / FPS;
-          await enc.write(await grab(page, Math.max(0, t)));
+          const t = SUB > 1 ? f / FPS + (s / k) * SHUTTER / FPS : f / FPS;
+          const img = await grab(page, Math.max(0, t));
+          for (let r = 0; r < rep; r++) await enc.write(img);
         }
         if (++doneFrames % 30 === 0) process.stdout.write(`\r${doneFrames}/${N} frames  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
       }
