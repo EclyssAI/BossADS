@@ -500,11 +500,12 @@ def build(tl_path, out):
         v = tl["vo"]; base = os.path.dirname(os.path.abspath(tl_path))
         y, _ = librosa.load(os.path.join(base, v["file"]), sr=SR, mono=True)
         y = hp(y, 90) * 10 ** (v.get("gain_db", 0) / 20)
-        # vo.shifts: [[f0, f1, dt]] in FILE time — move a phrase later by dt (it must land in a pause >= dt that follows it),
-        # e.g. to put the brand name AFTER a hit instead of under it. Captions must be shifted by the same dt.
+        # vo.shifts: [[f0, f1, dt]] in FILE time — move a phrase by dt (> 0 later, < 0 earlier; it must land in a pause
+        # >= |dt| on that side), e.g. to put the brand name AFTER a hit, or a word's attack ON a tap. Captions shift too.
         for f0, f1, dt in v.get("shifts", []):
             a, b, d = int(f0 * SR), int(f1 * SR), int(dt * SR)
-            seg = y[a:b].copy(); y[a:b + d] = 0; y[a + d:b + d] += seg[: len(y[a + d:b + d])]
+            seg = y[a:b].copy(); y[max(0, min(a, a + d)):max(b, b + d)] = 0
+            a2 = max(0, a + d); y[a2:b + d] += seg[a2 - (a + d):][: len(y[a2:b + d])]
         i0 = int(v.get("t", 0) * SR); j = min(n, i0 + len(y)); vo[i0:j] += np.stack([y[:j - i0]] * 2, axis=1)
         # sidechain duck: music -dB under speech (attack 80 ms, release 300 ms)
         env = np.abs(vo[:, 0]); win = int(0.05 * SR)
@@ -518,12 +519,23 @@ def build(tl_path, out):
         # vo.sfx_duck_db: the same sidechain on the SFX bus, so a hit never sits on top of a word
         if v.get("sfx_duck_db"):
             gs = 1 - (1 - sm) * (v["sfx_duck_db"] / max(1e-6, v.get("duck_db", 9)))
-            fx = fx * np.clip(gs, 10 ** (-v["sfx_duck_db"] / 20), 1)[:, None]
+            gs = np.clip(gs, 10 ** (-v["sfx_duck_db"] / 20), 1)
+            # sync hits are exempt: the hit transient must stay on top (window [t-30 ms, t+150 ms], 20 ms ramps)
+            n = len(gs); r = int(0.02 * SR)
+            for h in tl.get("qa", {}).get("hits", []):
+                t = h if isinstance(h, (int, float)) else h["t"]
+                a, b = int((t - 0.03) * SR), int((t + 0.15) * SR)
+                ex = np.zeros(n); ex[max(0, a):min(n, b)] = 1
+                ex = np.convolve(ex, np.ones(r) / r, "same")
+                gs = gs + (1 - gs) * np.clip(ex, 0, 1)
+            fx = fx * gs[:, None]
         # hit carve: a short VO dip around each sync hit so the hit transient, not a consonant, owns the onset
         # (vo.carve_db, default 0 = off; window [t-90 ms, t+40 ms], 15 ms ramps)
         cd = v.get("carve_db", 0)
         if cd:
-            hits = [h if isinstance(h, (int, float)) else h["t"] for h in tl.get("qa", {}).get("hits", [])]
+            # a hit marked "carve": false is one where the word itself is the transient (word placed on the tap)
+            hits = [h if isinstance(h, (int, float)) else h["t"] for h in tl.get("qa", {}).get("hits", [])
+                    if isinstance(h, (int, float)) or h.get("carve", True)]
             vo = apply_gain_ranges(vo, [[t - 0.09, t + 0.04, -abs(cd)] for t in hits], ramp=0.015, release=0.015)
     mg = 10 ** (mus.get("gain_db", -6) / 20); vg = 10 ** (tl.get("vo", {}).get("mix_db", -1) / 20)
     mix = m * mg + fx + vo * vg
