@@ -6,8 +6,8 @@
    "w": 1080,
    "h": 1920,
    "fps": 30.0,
-   "duration": 19.5,
-   "expected": 19.5
+   "duration": 17.6,
+   "expected": 17.6
   },
   "G2_integrity": {
    "pass": true,
@@ -16,23 +16,24 @@
   },
   "G3_loudness": {
    "pass": true,
-   "integrated_lufs": -14.2,
-   "true_peak_dbtp": -1.4,
-   "lra": 4.1,
-   "tail_rms_db": -49.3
+   "integrated_lufs": -14.3,
+   "true_peak_dbtp": -2.2,
+   "lra": 3.4,
+   "tail_rms_db": -45.6
   },
   "G5_motion": {
-   "pass": true,
-   "mechanical_ratio": 0.13,
+   "pass": false,
+   "mechanical_ratio": 0.156,
    "unplanned_stills_over_1s": [],
    "shape_histogram": {
-    "ease-in (back-loaded)": 7,
+    "ease-in (back-loaded)": 4,
+    "ease-in-out": 4,
     "ease-out (front-loaded)": 9,
     "linear/mechanical": 3
    }
   },
   "G4_sync": {
-   "pass": true,
+   "pass": false,
    "tolerance_ms": 34.3,
    "hits": [
     {
@@ -47,105 +48,98 @@
      "t": 12.48,
      "kind": "contact",
      "visual_t": 12.5,
-     "audio_onset_t": 12.492,
+     "audio_onset_t": 12.487,
      "visual_off_ms": 20.0,
-     "audio_off_ms": 12.3
+     "audio_off_ms": 6.5
     },
     {
-     "t": 15.6,
+     "t": 15.72,
      "kind": "contact",
-     "visual_t": 15.6,
-     "audio_onset_t": 15.61,
-     "visual_off_ms": 0.0,
-     "audio_off_ms": 9.6
+     "visual_t": 15.867,
+     "audio_onset_t": 15.726,
+     "visual_off_ms": 146.7,
+     "audio_off_ms": 5.7
     }
    ]
   },
   "G6_ending": {
    "pass": true,
-   "last_frame_luma": 50.1,
+   "last_frame_luma": 50.9,
    "end_still_s": 0.0
   },
   "G8_soft_ending": {
    "pass": true,
-   "tail_motion": 0.59,
-   "last_100ms_db": -71.9,
+   "tail_motion": 0.58,
+   "last_100ms_db": -65.1,
    "audio_decays": true
   }
  },
  "metrics": {
   "cuts": [
-   0.7,
+   0.667,
    1.4,
    2.0,
    2.767,
    3.333,
    4.067,
    4.667,
-   9.733,
-   9.933,
-   10.9,
+   8.733,
+   9.633,
+   9.967,
+   10.667,
+   10.867,
    11.5,
-   14.567,
+   14.633,
    14.933
   ],
-  "energy_mean": 5.558,
-  "moving_ratio": 0.821,
-  "camera_pan_p90": 0.418,
+  "energy_mean": 6.707,
+  "moving_ratio": 0.962,
+  "camera_pan_p90": 0.541,
   "palette": [
    {
-    "hex": "#0e0708",
-    "share": 0.418
+    "hex": "#0e0809",
+    "share": 0.419
    },
    {
-    "hex": "#352123",
-    "share": 0.263
+    "hex": "#372424",
+    "share": 0.257
    },
    {
-    "hex": "#73605c",
-    "share": 0.126
+    "hex": "#76625d",
+    "share": 0.13
    },
    {
-    "hex": "#89281e",
-    "share": 0.083
+    "hex": "#892b21",
+    "share": 0.077
    },
    {
-    "hex": "#cac4ba",
-    "share": 0.067
+    "hex": "#cac1b6",
+    "share": 0.07
    },
    {
-    "hex": "#d6794d",
-    "share": 0.043
+    "hex": "#d7794e",
+    "share": 0.047
    }
   ]
  },
  "events": [
   {
    "t0": 0.033,
-   "t1": 0.4,
-   "frames": 11,
+   "t1": 0.233,
+   "frames": 6,
    "attack_ratio": 0.0,
-   "speed_cv": 0.81,
+   "speed_cv": 0.5,
    "shape": "ease-out (front-loaded)",
-   "peak_energy": 15.19
+   "peak_energy": 15.2
   },
   {
-   "t0": 0.433,
-   "t1": 0.667,
-   "frames": 7,
-   "attack_ratio": 1.0,
-   "speed_cv": 0.23,
-   "shape": "ease-in (back-loaded)",
-   "peak_energy": 2.81
-  },
-  {
-   "t0": 0.767,
+   "t0": 0.733,
    "t1": 1.367,
-   "frames": 18,
+   "frames": 19,
    "attack_ratio": 1.0,
-   "speed_cv": 0.41,
+   "speed_cv": 0.51,
    "shape": "ease-in (back-loaded)",
-   "peak_energy": 17.64
+   "peak_energy": 18.24
   },
   {
    "t0": 1.467,
@@ -154,143 +148,161 @@
    "attack_ratio": 0.0,
    "speed_cv": 0.05,
    "shape": "linear/mechanical",
-   "peak_energy": 11.16
+   "peak_energy": 11.02
   },
   {
    "t0": 2.067,
    "t1": 2.733,
    "frames": 20,
    "attack_ratio": 1.0,
-   "speed_cv": 0.58,
+   "speed_cv": 0.59,
    "shape": "ease-in (back-loaded)",
-   "peak_energy": 26.24
+   "peak_energy": 25.57
   },
   {
    "t0": 2.833,
-   "t1": 3.3,
-   "frames": 14,
+   "t1": 3.067,
+   "frames": 7,
    "attack_ratio": 0.0,
-   "speed_cv": 0.47,
+   "speed_cv": 0.4,
    "shape": "ease-out (front-loaded)",
-   "peak_energy": 9.31
+   "peak_energy": 9.11
   },
   {
    "t0": 3.4,
    "t1": 4.033,
    "frames": 19,
    "attack_ratio": 1.0,
-   "speed_cv": 0.27,
+   "speed_cv": 0.28,
    "shape": "ease-in (back-loaded)",
-   "peak_energy": 30.21
+   "peak_energy": 31.4
   },
   {
    "t0": 4.133,
    "t1": 4.633,
    "frames": 15,
    "attack_ratio": 0.5,
-   "speed_cv": 0.17,
+   "speed_cv": 0.18,
    "shape": "linear/mechanical",
-   "peak_energy": 17.72
+   "peak_energy": 17.71
   },
   {
    "t0": 4.733,
-   "t1": 5.7,
-   "frames": 29,
+   "t1": 5.4,
+   "frames": 20,
    "attack_ratio": 0.0,
-   "speed_cv": 0.93,
+   "speed_cv": 0.78,
    "shape": "ease-out (front-loaded)",
-   "peak_energy": 29.55
+   "peak_energy": 29.07
   },
   {
-   "t0": 7.533,
-   "t1": 7.933,
-   "frames": 12,
-   "attack_ratio": 0.09,
-   "speed_cv": 0.28,
-   "shape": "ease-out (front-loaded)",
-   "peak_energy": 3.47
+   "t0": 6.633,
+   "t1": 7.667,
+   "frames": 31,
+   "attack_ratio": 0.67,
+   "speed_cv": 0.19,
+   "shape": "ease-in-out",
+   "peak_energy": 5.79
   },
   {
-   "t0": 8.167,
-   "t1": 9.7,
-   "frames": 46,
+   "t0": 8.267,
+   "t1": 8.7,
+   "frames": 13,
+   "attack_ratio": 0.25,
+   "speed_cv": 0.4,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 20.65
+  },
+  {
+   "t0": 8.8,
+   "t1": 8.933,
+   "frames": 4,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.31,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 7.38
+  },
+  {
+   "t0": 9.067,
+   "t1": 9.6,
+   "frames": 16,
    "attack_ratio": 1.0,
-   "speed_cv": 0.63,
+   "speed_cv": 0.4,
    "shape": "ease-in (back-loaded)",
-   "peak_energy": 24.37
+   "peak_energy": 16.57
   },
   {
-   "t0": 10.0,
-   "t1": 10.5,
-   "frames": 15,
-   "attack_ratio": 0.0,
-   "speed_cv": 0.49,
-   "shape": "ease-out (front-loaded)",
-   "peak_energy": 10.69
-  },
-  {
-   "t0": 10.6,
-   "t1": 10.867,
-   "frames": 8,
-   "attack_ratio": 0.86,
-   "speed_cv": 0.32,
-   "shape": "ease-in (back-loaded)",
-   "peak_energy": 16.98
-  },
-  {
-   "t0": 10.967,
-   "t1": 11.467,
-   "frames": 15,
-   "attack_ratio": 0.0,
-   "speed_cv": 0.66,
-   "shape": "ease-out (front-loaded)",
-   "peak_energy": 12.33
-  },
-  {
-   "t0": 11.733,
-   "t1": 11.967,
+   "t0": 9.7,
+   "t1": 9.933,
    "frames": 7,
-   "attack_ratio": 0.17,
-   "speed_cv": 0.16,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.38,
    "shape": "ease-out (front-loaded)",
-   "peak_energy": 2.34
+   "peak_energy": 26.6
   },
   {
-   "t0": 14.033,
-   "t1": 14.533,
-   "frames": 15,
-   "attack_ratio": 1.0,
-   "speed_cv": 0.56,
-   "shape": "ease-in (back-loaded)",
-   "peak_energy": 11.68
+   "t0": 10.033,
+   "t1": 10.333,
+   "frames": 9,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.33,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 9.53
   },
   {
-   "t0": 14.633,
-   "t1": 14.9,
+   "t0": 10.933,
+   "t1": 11.2,
    "frames": 8,
-   "attack_ratio": 0.57,
-   "speed_cv": 0.1,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.42,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 12.64
+  },
+  {
+   "t0": 12.6,
+   "t1": 13.0,
+   "frames": 12,
+   "attack_ratio": 0.64,
+   "speed_cv": 0.07,
    "shape": "linear/mechanical",
-   "peak_energy": 17.45
+   "peak_energy": 3.73
+  },
+  {
+   "t0": 14.1,
+   "t1": 14.6,
+   "frames": 15,
+   "attack_ratio": 0.5,
+   "speed_cv": 0.31,
+   "shape": "ease-in-out",
+   "peak_energy": 13.53
+  },
+  {
+   "t0": 14.7,
+   "t1": 14.9,
+   "frames": 6,
+   "attack_ratio": 0.4,
+   "speed_cv": 0.11,
+   "shape": "ease-in-out",
+   "peak_energy": 16.47
   },
   {
    "t0": 15.0,
-   "t1": 15.433,
-   "frames": 13,
-   "attack_ratio": 0.25,
-   "speed_cv": 0.56,
+   "t1": 15.267,
+   "frames": 8,
+   "attack_ratio": 0.29,
+   "speed_cv": 0.33,
    "shape": "ease-out (front-loaded)",
-   "peak_energy": 8.22
+   "peak_energy": 7.68
   },
   {
-   "t0": 15.767,
-   "t1": 15.933,
-   "frames": 5,
-   "attack_ratio": 0.25,
-   "speed_cv": 0.51,
-   "shape": "ease-out (front-loaded)",
-   "peak_energy": 6.22
+   "t0": 15.633,
+   "t1": 16.267,
+   "frames": 19,
+   "attack_ratio": 0.39,
+   "speed_cv": 0.31,
+   "shape": "ease-in-out",
+   "peak_energy": 9.69
   }
  ],
- "verdict": "PASS"
+ "verdict": "FAIL"
 }
