@@ -1,0 +1,651 @@
+{
+ "meta": {
+  "title": "ClipeiAKI — Funil 01: Seu corte morre nos primeiros 2 segundos",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "duration": 25.5,
+  "bpm": 100,
+  "offset": 0.2667,
+  "key_root": 57,
+  "seed": 61,
+  "lufs": -14
+ },
+ "intent": "Voice-led. Um protagonista (o corte, um cartão vertical de papel) numa câmera contínua: o pavio do gancho queima até o fim, o dedo tenta passar o vídeo, o fogo estoura atravessando a moldura e ocupa a tela; a fita de tempo põe o pico antes do contexto; 7 peças de gancho caem no cartão; a legenda vira protagonista e prova o produto; a marca se monta na barra; o cartão vira para a capa do Kit do Corte; volta, e um novo pavio acende (loop).",
+ "vo": {
+  "file": "_vo/take2.mp3",
+  "t": 0.0,
+  "duck_db": 14,
+  "mix_db": -1,
+  "carve_db": 8
+ },
+ "captions": [
+  {
+   "w": "Seu",
+   "s": 0.0,
+   "e": 0.26
+  },
+  {
+   "w": "corte",
+   "s": 0.26,
+   "e": 0.64
+  },
+  {
+   "w": "morre",
+   "s": 0.64,
+   "e": 0.98
+  },
+  {
+   "w": "nos",
+   "s": 0.98,
+   "e": 1.08
+  },
+  {
+   "w": "primeiros",
+   "s": 1.08,
+   "e": 1.54
+  },
+  {
+   "w": "2",
+   "s": 1.54,
+   "e": 1.86
+  },
+  {
+   "w": "segundos.",
+   "s": 1.86,
+   "e": 2.42
+  },
+  {
+   "w": "Abre",
+   "s": 2.68,
+   "e": 3.04
+  },
+  {
+   "w": "no",
+   "s": 3.04,
+   "e": 3.2
+  },
+  {
+   "w": "pico:",
+   "s": 3.2,
+   "e": 3.62
+  },
+  {
+   "w": "o",
+   "s": 3.92,
+   "e": 3.96
+  },
+  {
+   "w": "grito,",
+   "s": 3.96,
+   "e": 4.36
+  },
+  {
+   "w": "o",
+   "s": 4.52,
+   "e": 4.56
+  },
+  {
+   "w": "susto,",
+   "s": 4.56,
+   "e": 5.06
+  },
+  {
+   "w": "a",
+   "s": 5.12,
+   "e": 5.18
+  },
+  {
+   "w": "jogada.",
+   "s": 5.18,
+   "e": 5.7
+  },
+  {
+   "w": "Nada",
+   "s": 6.1,
+   "e": 6.3
+  },
+  {
+   "w": "de",
+   "s": 6.3,
+   "e": 6.84
+  },
+  {
+   "w": "\"e",
+   "s": 6.84,
+   "e": 6.94
+  },
+  {
+   "w": "aí,",
+   "s": 6.94,
+   "e": 7.08
+  },
+  {
+   "w": "galera\";",
+   "s": 7.18,
+   "e": 7.36
+  },
+  {
+   "w": "o",
+   "s": 7.94,
+   "e": 8.02
+  },
+  {
+   "w": "contexto",
+   "s": 8.02,
+   "e": 8.36
+  },
+  {
+   "w": "vem",
+   "s": 8.36,
+   "e": 8.64
+  },
+  {
+   "w": "depois.",
+   "s": 8.64,
+   "e": 9.06
+  },
+  {
+   "w": "Gancho",
+   "s": 9.52,
+   "e": 9.92
+  },
+  {
+   "w": "na",
+   "s": 9.92,
+   "e": 10.04
+  },
+  {
+   "w": "tela,",
+   "s": 10.04,
+   "e": 10.4
+  },
+  {
+   "w": "até",
+   "s": 10.58,
+   "e": 10.78
+  },
+  {
+   "w": "7",
+   "s": 10.78,
+   "e": 11.3
+  },
+  {
+   "w": "palavras.",
+   "s": 11.3,
+   "e": 11.7
+  },
+  {
+   "w": "E",
+   "s": 12.12,
+   "e": 12.28
+  },
+  {
+   "w": "legenda",
+   "s": 12.28,
+   "e": 12.64
+  },
+  {
+   "w": "palavra",
+   "s": 12.64,
+   "e": 13.16
+  },
+  {
+   "w": "por",
+   "s": 13.16,
+   "e": 13.46
+  },
+  {
+   "w": "palavra:",
+   "s": 13.46,
+   "e": 13.92
+  },
+  {
+   "w": "tem",
+   "s": 14.16,
+   "e": 14.36
+  },
+  {
+   "w": "gente",
+   "s": 14.36,
+   "e": 14.58
+  },
+  {
+   "w": "vendo",
+   "s": 14.58,
+   "e": 14.84
+  },
+  {
+   "w": "sem",
+   "s": 14.84,
+   "e": 15.08
+  },
+  {
+   "w": "som.",
+   "s": 15.08,
+   "e": 15.36
+  },
+  {
+   "w": "O",
+   "s": 15.74,
+   "e": 15.88
+  },
+  {
+   "w": "ClipeiAKI",
+   "s": 15.88,
+   "e": 16.48
+  },
+  {
+   "w": "já",
+   "s": 16.48,
+   "e": 16.72
+  },
+  {
+   "w": "legenda",
+   "s": 16.72,
+   "e": 17.12
+  },
+  {
+   "w": "seus",
+   "s": 17.12,
+   "e": 17.26
+  },
+  {
+   "w": "cortes",
+   "s": 17.26,
+   "e": 17.76
+  },
+  {
+   "w": "assim.",
+   "s": 17.76,
+   "e": 18.0
+  },
+  {
+   "w": "30",
+   "s": 18.4,
+   "e": 18.7
+  },
+  {
+   "w": "ganchos",
+   "s": 18.7,
+   "e": 19.18
+  },
+  {
+   "w": "no",
+   "s": 19.18,
+   "e": 19.3
+  },
+  {
+   "w": "Kit",
+   "s": 19.3,
+   "e": 19.52
+  },
+  {
+   "w": "do",
+   "s": 19.52,
+   "e": 19.7
+  },
+  {
+   "w": "Corte,",
+   "s": 19.7,
+   "e": 20.26
+  },
+  {
+   "w": "link",
+   "s": 20.32,
+   "e": 20.52
+  },
+  {
+   "w": "na",
+   "s": 20.52,
+   "e": 20.7
+  },
+  {
+   "w": "bio.",
+   "s": 20.7,
+   "e": 20.92
+  },
+  {
+   "w": "Senão…",
+   "s": 21.26,
+   "e": 21.78
+  },
+  {
+   "w": "já",
+   "s": 21.78,
+   "e": 22.26
+  },
+  {
+   "w": "sabe.",
+   "s": 22.26,
+   "e": 22.66
+  }
+ ],
+ "scenes": [
+  {
+   "id": "S1_pavio_gancho",
+   "t0": 0.0,
+   "t1": 2.433,
+   "camera": "push-out do pavio (1.6 -> 1.0), dedo sobe",
+   "transition_out": "peteleco: o cartão é empurrado e volta com mola"
+  },
+  {
+   "id": "S2_estouro",
+   "t0": 2.433,
+   "t1": 3.2,
+   "hit": 2.667,
+   "camera": "lean-in acelerando para o estouro; a foto atravessa a moldura e cobre 100 %"
+  },
+  {
+   "id": "S3_punch_ins",
+   "t0": 3.2,
+   "t1": 5.55,
+   "camera": "zoom alternado 1.00 / 1.12 / 1.18 / 1.00 nas palavras pico, grito, susto, jogada (troca 2 quadros antes)"
+  },
+  {
+   "id": "S4_fita_de_tempo",
+   "t0": 5.55,
+   "t1": 9.0,
+   "camera": "a foto volta ao cartão; recua e inclina para baixo até a fita; dolly lateral seguindo o trecho que muda de lugar"
+  },
+  {
+   "id": "S5_sete_pecas",
+   "t0": 9.0,
+   "t1": 11.8,
+   "camera": "inclina para cima até o topo do cartão; empurra de leve na 7ª peça"
+  },
+  {
+   "id": "S6_legenda",
+   "t0": 11.8,
+   "t1": 15.37,
+   "camera": "desce até a legenda no cartão e empurra (a legenda cresce ~1.3x)"
+  },
+  {
+   "id": "S7_marca",
+   "t0": 15.37,
+   "t1": 18.0,
+   "camera": "wordmark se monta na barra (15.37-15.57); recuo contínuo com inclinação 3D"
+  },
+  {
+   "id": "S8_kit",
+   "t0": 18.0,
+   "t1": 21.16,
+   "hit": 18.4,
+   "camera": "virada 3D acelerando até a capa (contato 18.40); orbit leve; seta de tinta em 'link na bio'"
+  },
+  {
+   "id": "S9_loop",
+   "t0": 21.16,
+   "t1": 25.5,
+   "camera": "vira de volta; novo pavio acende em 'sabe'; push contínuo até o enquadramento do quadro 0"
+  }
+ ],
+ "music": {
+  "sections": [
+   {
+    "t0": 0.0,
+    "t1": 2.6667,
+    "name": "fuse_tension",
+    "layers": [
+     "pad",
+     "pluck",
+     "sub"
+    ],
+    "energy": 0.55
+   },
+   {
+    "t0": 2.6667,
+    "t1": 6.2667,
+    "name": "drop_burst",
+    "layers": [
+     "kick",
+     "snare",
+     "hat",
+     "bass",
+     "pad",
+     "lead"
+    ],
+    "energy": 0.9
+   },
+   {
+    "t0": 6.2667,
+    "t1": 12.2667,
+    "name": "body",
+    "layers": [
+     "kick",
+     "hat",
+     "bass",
+     "pad",
+     "pluck"
+    ],
+    "energy": 0.72
+   },
+   {
+    "t0": 12.2667,
+    "t1": 15.2667,
+    "name": "dip_sem_som",
+    "layers": [
+     "hat",
+     "bass",
+     "pad",
+     "pluck"
+    ],
+    "energy": 0.6
+   },
+   {
+    "t0": 15.2667,
+    "t1": 18.2667,
+    "name": "brand",
+    "layers": [
+     "kick",
+     "snare",
+     "hat",
+     "bass",
+     "pad",
+     "lead"
+    ],
+    "energy": 0.8
+   },
+   {
+    "t0": 18.2667,
+    "t1": 21.2667,
+    "name": "cta",
+    "layers": [
+     "kick",
+     "snare",
+     "hat",
+     "hat16",
+     "bass",
+     "pad",
+     "lead"
+    ],
+    "energy": 0.9
+   },
+   {
+    "t0": 21.2667,
+    "t1": 22.4667,
+    "name": "release",
+    "layers": [
+     "pad",
+     "sub"
+    ],
+    "energy": 0.5
+   }
+  ],
+  "chords": [
+   [
+    0,
+    "min7"
+   ],
+   [
+    -4,
+    "maj7"
+   ],
+   [
+    -2,
+    "add9"
+   ],
+   [
+    -5,
+    "sus2"
+   ]
+  ],
+  "gaps": [
+   [
+    2.25,
+    2.4333,
+    -10
+   ],
+   [
+    2.49,
+    2.6667,
+    -14
+   ],
+   [
+    18.22,
+    18.4,
+    -10
+   ]
+  ],
+  "duck": [
+   [
+    12.1,
+    15.4,
+    -8
+   ]
+  ],
+  "ending": "resolve",
+  "resolve_at": 22.4667,
+  "resolve_db": -3,
+  "fade_out": 2.6,
+  "tail": 1.0,
+  "gain_db": -9,
+  "swing": 0.54
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "type": "glitch",
+   "dur": 2.2,
+   "gain_db": -30,
+   "note": "crackle under the burning fuse"
+  },
+  {
+   "t": 2.4333,
+   "type": "swish",
+   "gain_db": -12,
+   "note": "the flick"
+  },
+  {
+   "t": 2.4333,
+   "type": "tick",
+   "gain_db": -12,
+   "pitch": 0.8,
+   "note": "fingertip contact"
+  },
+  {
+   "t": 2.6667,
+   "type": "impact",
+   "gain_db": -5,
+   "note": "the burst (main hit, carved into 'Abre')"
+  },
+  {
+   "t": 2.75,
+   "type": "shimmer",
+   "gain_db": -19,
+   "note": "sparks"
+  },
+  {
+   "t": 6.1,
+   "type": "snip",
+   "gain_db": -12,
+   "note": "ink scissors cut the flat context"
+  },
+  {
+   "t": 9.5,
+   "type": "tick",
+   "gain_db": -21
+  },
+  {
+   "t": 9.68,
+   "type": "tick",
+   "gain_db": -21,
+   "pitch": 1.05
+  },
+  {
+   "t": 9.86,
+   "type": "tick",
+   "gain_db": -21,
+   "pitch": 1.1
+  },
+  {
+   "t": 10.04,
+   "type": "tick",
+   "gain_db": -21,
+   "pitch": 1.15
+  },
+  {
+   "t": 10.24,
+   "type": "tick",
+   "gain_db": -21,
+   "pitch": 1.2
+  },
+  {
+   "t": 10.46,
+   "type": "tick",
+   "gain_db": -21,
+   "pitch": 1.25
+  },
+  {
+   "t": 10.74,
+   "type": "tick",
+   "gain_db": -19,
+   "pitch": 1.3
+  },
+  {
+   "t": 11.36,
+   "type": "thud",
+   "gain_db": -20,
+   "note": "8th blank piece bounces off the edge"
+  },
+  {
+   "t": 18.3,
+   "type": "swish",
+   "gain_db": -14,
+   "pitch": 0.8,
+   "note": "flip swoosh (ends on the landing)"
+  },
+  {
+   "t": 18.4,
+   "type": "thud",
+   "gain_db": -11,
+   "note": "cover lands + '30 ganchos' stamp"
+  },
+  {
+   "t": 22.26,
+   "type": "glitch",
+   "dur": 1.1,
+   "gain_db": -32,
+   "note": "new fuse ignites (loop)"
+  }
+ ],
+ "qa": {
+  "hits": [
+   {
+    "t": 2.4333,
+    "kind": "contact"
+   },
+   {
+    "t": 2.6667,
+    "kind": "appear"
+   },
+   {
+    "t": 18.4,
+    "kind": "contact",
+    "carve": false
+   }
+  ],
+  "holds": [],
+  "soft_ending": true
+ }
+}
