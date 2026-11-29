@@ -383,7 +383,7 @@ def music(tl):
 def apply_gain_ranges(x, ranges, ramp=0.06, release=0.3):
     g = np.ones(len(x))
     for t0, t1, db in ranges:
-        a, b = int(t0 * SR), int(t1 * SR)
+        a, b = min(len(x), int(t0 * SR)), min(len(x), int(t1 * SR))  # ranges past the buffer end are clamped
         lin = 10 ** (db / 20)
         ra, rr = int(ramp * SR), int(release * SR)
         seg = np.ones(len(x)) * 1.0
