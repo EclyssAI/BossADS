@@ -11,7 +11,7 @@ Status: **aguardando sua aprovação**. Nenhum anúncio definitivo foi produzido
 | Trilha composta/autoral | trilha própria por filme, escrita na grade de tempo (seções, kick, baixo, pad, pluck), sem samples de terceiros |
 | Mais de 10 s de direção | 3 filmes novos: A 17,6 s · B 16,0 s · C 17,6 s |
 | Narração ElevenLabs | voz única de marca (Marcio — Viral Hook Narrator, `eleven_v4`, PT-BR); "ClipeiAKI" escrito foneticamente no texto falado. Gasto desta frente: ~1.710 caracteres; a conta mostra 32.644 de 40.000 no ciclo atual |
-| Nunca terminar com corte seco | novo gate **G8** (imagem ainda em movimento nos últimos 0,5 s + áudio decaindo até o fim); os 3 filmes passam e o último quadro emenda no primeiro (loop) |
+| Nunca terminar com corte seco | novo gate **G8** (imagem ainda em movimento nos últimos 0,5 s + áudio decaindo até o fim); os 3 filmes passam. A e B terminam emendando no primeiro quadro (loop); **C ainda não** — termina no cartão da marca |
 | Regras `/viralizei` | cold open no clímax, gancho ≤ 7 palavras em 0–3 s, legenda karaokê no estilo do próprio ClipeiAKI, nada parado > 1 s, −14 LUFS, final que emenda no início (tabela em `productions/round2/SCRIPTS.md`) |
 
 Assets: telas **reais** do ClipeiAKI (`productions/round2/_ui/`) e fotos reais licenciadas (fogos de artifício, CC BY 2.0, Colin and Sarah Northway — créditos e alterações em `productions/round2/_assets/CREDITS.md`). Nenhum streamer, gameplay ou marca de terceiros.
@@ -23,7 +23,7 @@ Cada versão foi revisada por um subagente revisor **novo e independente** (não
 |---|---|---|
 | A — "Esse momento quase se perdeu" (voz + colagem + UI real) | v1 62,5 → v2 68,3 → v3 69,5 → v4 69,3 → **v5 68,8** | todos os gates passam |
 | B — "Live inteira?" (120 BPM, música + voz) | v1 63 → v2 58,5 → v3 62,3 → **v4 62,0** (≈ 63,3 com a correção de grade) | C_B_STATUS |
-| C — "Toda live guarda um momento" (3D cinematográfico) | C_HISTORY | C_STATUS |
+| C — "Toda live guarda um momento" (3D cinematográfico, Three.js) | v2 ≈55 → **v3 60,0** (≈ 62 com a correção da legenda sobre o logo) | C_STATUS |
 
 Rodada 1 (para comparação): 59,3 / 58,5 / 58,8.
 
@@ -55,7 +55,10 @@ Evidências por filme em `productions/round2/<filme>/out/qa/` (`qa.json`, `sheet
 4. Grade 11,3–12,8 s pesada no topo; drop só +2 dB sobre o corpo na mistura; CTA "Escolha seu plano" pequeno, não narrado, legível por ~1,1 s; "AKI" branco sobre coral com contraste 3,1:1.
 
 **C**
-C_GAPS
+1. **9,6–11,5 s, o meio desmonta**: corte pequeno sozinho no preto sob "NA VERTICAL", quase congelado em 11,2–11,47 s e **corte seco** para a tela do app em 11,5 s (a câmera deveria atravessar para dentro da tela); duas camadas de texto competindo em 11,0 s.
+2. **4,7–8,2 s, ~3,5 s de energia baixa**: "o ClipeiAKI acha esse momento" é só um quadro clareando — o "achar" não vira um acontecimento visível.
+3. **15,6–15,8 s, a legenda cobria o logo** (era a falha de sincronia do G4) — corrigido na fonte: a legenda sai no quadro em que o logo pousa, conferido em quadros parados.
+4. A tela do app (11,5–14 s) fica plana, sem câmera; o cartão final dura 1,9 s quase parado; o gancho não diz "live" (sem AO VIVO, chat ou REC); o 3D roda em software (sem GPU), o que limita materiais e profundidade — *limite de ferramenta*.
 
 **Limites comuns**: a trilha autoral é sintetizada e simples (pouca riqueza de timbre); a mistura é plana (LRA 1,6–3,4 LU); **ninguém (eu ou o revisor) consegue ouvir** — o som é avaliado por medições; zonas seguras das plataformas não foram testadas em aparelho; o CTA não tem destino verificado (não há URL confirmada).
 
