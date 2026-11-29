@@ -1,7 +1,7 @@
 # Relatório de qualificação — ECLYSS Motion Director
 
 Data: 2026-11-27 · Produto piloto: **ClipeiAKI** (lives e gravações → cortes verticais com legenda) · Formato: 9:16, 1080×1920, 30 fps.
-Status: **aguardando sua aprovação**. Nenhum anúncio definitivo foi produzido, nada foi publicado, o SaaS não foi alterado.
+Status: **aguardando sua aprovação**. → Rodada 2 (narração, UI real, trilha autoral, 16–17,6 s): ver [`ROUND2_REPORT.md`](ROUND2_REPORT.md). Nenhum anúncio definitivo foi produzido, nada foi publicado, o SaaS não foi alterado.
 
 ## 1. Como o agente foi qualificado
 Loop executado: pesquisa → decomposição de referência → implementação → render → auditoria → correção.

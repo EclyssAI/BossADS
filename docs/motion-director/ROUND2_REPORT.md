@@ -23,22 +23,24 @@ Cada versão foi revisada por um subagente revisor **novo e independente** (não
 |---|---|---|
 | A — "Esse momento quase se perdeu" (voz + colagem + UI real) | v1 62,5 → v2 68,3 → v3 69,5 → v4 69,3 → **v5 68,8** | todos os gates passam |
 | B — "Live inteira?" (120 BPM, música + voz) | v1 63 → v2 58,5 → v3 62,3 → **v4 62,0** (≈ 63,3 com a correção de grade) | v4b: **todos os gates passam** (9/9 cortes na grade; saída do loop sem "pentes") |
-| C — "Toda live guarda um momento" (3D cinematográfico, Three.js) | v2 ≈55 → **v3 60,0** (≈ 62 com a correção da legenda sobre o logo) | C_STATUS |
+| C — "Toda live guarda um momento" (3D cinematográfico, Three.js) | v2 ≈55 → **v3 60,0** (≈ 62 com a correção da legenda sobre o logo) | v3b: **todos os gates passam** (legenda sai no quadro em que o logo pousa) |
 
 Rodada 1 (para comparação): 59,3 / 58,5 / 58,8.
+
+Arquivos: `productions/round2/A-momento/out/final.mp4` · `productions/round2/B-live-inteira/out/final.mp4` · `productions/round2/C-cinematic/out/final.mp4`. Roteiros e aplicação do `/viralizei`: `productions/round2/SCRIPTS.md`. Lições aprendidas (24 itens): `.claude/skills/motion-director/references/11-lessons-log.md`.
 
 ### Veredito: **ainda não qualificado** para produção publicitária profissional (meta: 75)
 Houve ganho real sobre a rodada 1 (+4 a +10 pontos), mas as notas **estabilizaram**: as últimas três versões de A ficaram em 69 ± 0,5 e B em 62–63. Correções pontuais (sincronia, níveis, transições) já não sobem a nota — o que falta é **reconstruir trechos inteiros**. Não arredondei nada para cima.
 
 ## 3. Medições (gates objetivos)
-| | A v5 | B v4b | C |
+| | A v5 | B v4b | C v3b |
 |---|---|---|---|
-| Loudness / true peak | −14,1 LUFS / −1,8 dBTP | −14,2 LUFS / −1,9 dBTP | C_LOUD |
-| Voz sobre a música (RMS nas falas) | +12,6 dB | +13,3 dB | C_VOM |
-| Sync dos hits (visual / áudio) | 4,51 s: +23 / +6 ms · 11,65 s: +17 / +12 ms · 15,8 s: −33 / +7 ms | 3,0: 0 / +13 · 5,5: +33 / +21 · 8,0: 0 / +11 · 10,5: 0 / +7 ms | C_SYNC |
-| Movimento mecânico (G5, limite 15 %) | 0 % | 3,7 % | C_MECH |
+| Loudness / true peak | −14,1 LUFS / −1,8 dBTP | −14,2 LUFS / −1,9 dBTP | −14,3 LUFS / −2,2 dBTP |
+| Voz sobre a música (RMS nas falas) | +12,6 dB | +13,3 dB | +12,4 dB |
+| Sync dos hits (visual / áudio) | 4,51 s: +23 / +6 ms · 11,65 s: +17 / +12 ms · 15,8 s: −33 / +7 ms | 3,0: 0 / +13 · 5,5: +33 / +21 · 8,0: 0 / +11 · 10,5: 0 / +7 ms | 8,36 s: +7 / +11 ms · 12,48 s: +20 / +7 ms · 15,72 s: −20 / +6 ms |
+| Movimento mecânico (G5, limite 15 %) | 0 % | 3,7 % | 5,4 % |
 | Grade de batida (G7) | — (filme guiado pela voz) | 9/9 cortes (100 %) na v4b (era 8/9 na v4) | — |
-| Final suave (G8) | passa (−52 dB nos últimos 100 ms) | passa (−65 dB) | C_G8 |
+| Final suave (G8) | passa (−52 dB nos últimos 100 ms) | passa (−65 dB) | passa (−65 dB) |
 
 Evidências por filme em `productions/round2/<filme>/out/qa/` (`qa.json`, `sheet.jpg`, `energy.png`, `hit_*.jpg`).
 
@@ -57,7 +59,7 @@ Evidências por filme em `productions/round2/<filme>/out/qa/` (`qa.json`, `sheet
 **C**
 1. **9,6–11,5 s, o meio desmonta**: corte pequeno sozinho no preto sob "NA VERTICAL", quase congelado em 11,2–11,47 s e **corte seco** para a tela do app em 11,5 s (a câmera deveria atravessar para dentro da tela); duas camadas de texto competindo em 11,0 s.
 2. **4,7–8,2 s, ~3,5 s de energia baixa**: "o ClipeiAKI acha esse momento" é só um quadro clareando — o "achar" não vira um acontecimento visível.
-3. **15,6–15,8 s, a legenda cobria o logo** (era a falha de sincronia do G4) — corrigido na fonte: a legenda sai no quadro em que o logo pousa, conferido em quadros parados.
+3. **15,6–15,8 s, a legenda cobria o logo** (era a falha de sincronia do G4) — corrigido na v3b: a legenda sai no quadro em que o logo pousa (G4 passa, −20 ms).
 4. A tela do app (11,5–14 s) fica plana, sem câmera; o cartão final dura 1,9 s quase parado; o gancho não diz "live" (sem AO VIVO, chat ou REC); o 3D roda em software (sem GPU), o que limita materiais e profundidade — *limite de ferramenta*.
 
 **Limites comuns**: a trilha autoral é sintetizada e simples (pouca riqueza de timbre); a mistura é plana (LRA 1,6–3,4 LU); **ninguém (eu ou o revisor) consegue ouvir** — o som é avaliado por medições; zonas seguras das plataformas não foram testadas em aparelho; o CTA não tem destino verificado (não há URL confirmada).
