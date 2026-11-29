@@ -69,7 +69,7 @@
   },
   "G8_soft_ending": {
    "pass": true,
-   "tail_motion": 0.582,
+   "tail_motion": 0.575,
    "last_100ms_db": -65.1,
    "audio_decays": true
   }
@@ -92,33 +92,33 @@
    14.667,
    14.933
   ],
-  "energy_mean": 6.572,
-  "moving_ratio": 0.962,
-  "camera_pan_p90": 0.701,
+  "energy_mean": 6.569,
+  "moving_ratio": 0.964,
+  "camera_pan_p90": 0.706,
   "palette": [
    {
     "hex": "#0e0809",
-    "share": 0.419
+    "share": 0.415
    },
    {
-    "hex": "#372324",
-    "share": 0.257
+    "hex": "#362324",
+    "share": 0.258
    },
    {
-    "hex": "#76625d",
-    "share": 0.127
+    "hex": "#75615c",
+    "share": 0.128
    },
    {
-    "hex": "#8a2b21",
-    "share": 0.076
+    "hex": "#882b21",
+    "share": 0.077
    },
    {
-    "hex": "#cac1b6",
+    "hex": "#cac1b5",
     "share": 0.072
    },
    {
-    "hex": "#d6794f",
-    "share": 0.049
+    "hex": "#d4784e",
+    "share": 0.05
    }
   ]
  },
@@ -274,7 +274,7 @@
    "attack_ratio": 0.43,
    "speed_cv": 0.26,
    "shape": "ease-in-out",
-   "peak_energy": 11.92
+   "peak_energy": 11.93
   },
   {
    "t0": 14.733,
@@ -299,9 +299,9 @@
    "t1": 16.267,
    "frames": 19,
    "attack_ratio": 0.28,
-   "speed_cv": 0.35,
+   "speed_cv": 0.33,
    "shape": "ease-out (front-loaded)",
-   "peak_energy": 11.27
+   "peak_energy": 10.23
   }
  ],
  "verdict": "FAIL"
