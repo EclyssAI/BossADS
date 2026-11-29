@@ -22,7 +22,7 @@ Cada versão foi revisada por um subagente revisor **novo e independente** (não
 | Filme | Histórico de notas | Versão atual |
 |---|---|---|
 | A — "Esse momento quase se perdeu" (voz + colagem + UI real) | v1 62,5 → v2 68,3 → v3 69,5 → v4 69,3 → **v5 68,8** | todos os gates passam |
-| B — "Live inteira?" (120 BPM, música + voz) | v1 63 → v2 58,5 → v3 62,3 → **v4 62,0** (≈ 63,3 com a correção de grade) | C_B_STATUS |
+| B — "Live inteira?" (120 BPM, música + voz) | v1 63 → v2 58,5 → v3 62,3 → **v4 62,0** (≈ 63,3 com a correção de grade) | v4b: **todos os gates passam** (9/9 cortes na grade; saída do loop sem "pentes") |
 | C — "Toda live guarda um momento" (3D cinematográfico, Three.js) | v2 ≈55 → **v3 60,0** (≈ 62 com a correção da legenda sobre o logo) | C_STATUS |
 
 Rodada 1 (para comparação): 59,3 / 58,5 / 58,8.
@@ -31,13 +31,13 @@ Rodada 1 (para comparação): 59,3 / 58,5 / 58,8.
 Houve ganho real sobre a rodada 1 (+4 a +10 pontos), mas as notas **estabilizaram**: as últimas três versões de A ficaram em 69 ± 0,5 e B em 62–63. Correções pontuais (sincronia, níveis, transições) já não sobem a nota — o que falta é **reconstruir trechos inteiros**. Não arredondei nada para cima.
 
 ## 3. Medições (gates objetivos)
-| | A v5 | B v4 | C |
+| | A v5 | B v4b | C |
 |---|---|---|---|
 | Loudness / true peak | −14,1 LUFS / −1,8 dBTP | −14,2 LUFS / −1,9 dBTP | C_LOUD |
 | Voz sobre a música (RMS nas falas) | +12,6 dB | +13,3 dB | C_VOM |
 | Sync dos hits (visual / áudio) | 4,51 s: +23 / +6 ms · 11,65 s: +17 / +12 ms · 15,8 s: −33 / +7 ms | 3,0: 0 / +13 · 5,5: +33 / +21 · 8,0: 0 / +11 · 10,5: 0 / +7 ms | C_SYNC |
-| Movimento mecânico (G5, limite 15 %) | 0 % | 0 % | C_MECH |
-| Grade de batida (G7) | — (filme guiado pela voz) | 8/9 cortes (89 %) na v4 → corrigido na fonte, re-render B_G7 | — |
+| Movimento mecânico (G5, limite 15 %) | 0 % | 3,7 % | C_MECH |
+| Grade de batida (G7) | — (filme guiado pela voz) | 9/9 cortes (100 %) na v4b (era 8/9 na v4) | — |
 | Final suave (G8) | passa (−52 dB nos últimos 100 ms) | passa (−65 dB) | C_G8 |
 
 Evidências por filme em `productions/round2/<filme>/out/qa/` (`qa.json`, `sheet.jpg`, `energy.png`, `hit_*.jpg`).
@@ -51,7 +51,7 @@ Evidências por filme em `productions/round2/<filme>/out/qa/` (`qa.json`, `sheet
 **B (62,0)**
 1. **5,6–7,75 s**: uma foto suave e ruidosa segura 2,2 s, com 55 % de céu preto; "legenda sozinho" é ilustrado pela legenda do próprio filme, não pelo produto legendando.
 2. **Aprovação (7,8–10,2 s)**: UI cortada nas laterais, cursor sobre "Baixar MP4", toast nos 4 % inferiores, miniaturas que não são da mesma noite.
-3. **Saída em loop (15,0–15,45 s)** com "pentes" (cópias do logo) — corrigido no re-render (32 subamostras de motion blur em todo o trecho).
+3. **Saída em loop (15,0–15,45 s)** tinha "pentes" (cópias do logo) — corrigido na v4b (32 subamostras de motion blur em todo o trecho; conferido nos quadros 15,13 e 15,23 s).
 4. Grade 11,3–12,8 s pesada no topo; drop só +2 dB sobre o corpo na mistura; CTA "Escolha seu plano" pequeno, não narrado, legível por ~1,1 s; "AKI" branco sobre coral com contraste 3,1:1.
 
 **C**
