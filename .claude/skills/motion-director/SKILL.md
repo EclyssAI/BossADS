@@ -20,6 +20,7 @@ Read only what the task needs (token economy): this file → the one reference y
 9. **Never end on a hard cut**: the last 0.5 s keeps moving and the score resolves with a tail (gate G8); loop seam back to frame 0 when possible.
 10. Narrated films: VO drives the picture; karaoke captions of the VO in the product's caption style (`references/12-narration-ui-viral.md`).
 11. Do not alter client SaaS code, publish, or hire paid services. Ask before any spend (ElevenLabs credits included: check usage first).
+12. **Always deliver the videos in the chat** (owner rule): every finished render — and every new version reviewed — is sent to the user with the chat file tool (SendUserFile, display render), with a one-line caption (film, version, score). A path in the text is not a delivery.
 
 ## Flow (always in this order)
 1. **Intake** the brief (Marketing Intelligence format → `templates/BRIEF.md`). Missing inputs: pick sensible defaults and say so.
