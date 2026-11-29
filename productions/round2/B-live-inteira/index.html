@@ -100,7 +100,7 @@ function karaoke(t, big, ch, chT0) {
   // frame-quantized; a block belongs to the chapter its first word is spoken in: it never shows before that chapter starts,
   // and it is cleared at the next chapter change unless a word is still being spoken; layout follows the CURRENT chapter
   const el = $('kc'); t = Math.floor(t * 30 + 1e-4) / 30; el.innerHTML = ''; el.className = '';
-  if (t > 12.82 || t < 0.2 || ch === 'c8') return;   // gone before the iris opens the paper (no orphan strip)                       // c8: the brand is set as a real wordmark instead
+  if (t > 12.74 || t < 0.2 || ch === 'c8') return;   // gone before the iris opens the paper (no orphan strip)                       // c8: the brand is set as a real wordmark instead
   const chOf = (x) => [...CH].reverse().find(([t0]) => x >= t0);
   const b = BLOCKS.find((bk, i) => t >= bk[0].s - 0.06 && t < Math.min(BLOCKS[i + 1] ? BLOCKS[i + 1][0].s - 0.06 : 99, bk[bk.length - 1].e + 0.15)); if (!b) return;
   const home = chOf(b[0].s + 0.05), lastE = b[b.length - 1].e;
@@ -167,16 +167,16 @@ function render(t) {
       e.style.cssText += `;left:${lerp(lerp(370, s.x, k), 370, conv)}px;top:${lerp(lerp(658, s.y, k), 658, conv)}px;opacity:${on ? 1 : 0};transform:scale(${lerp(0.5, 1, k) * lerp(1, 0.3, conv) * (1 + 0.04 * (tt >= 12.5 ? Math.exp(-(tt - 12.5) / 0.12) : 0))})`; });
   }
   // end card (13.0 -> 16.0), then the loop seam back to the giant LIVE (never a hard cut)
-  const endOn = t >= 12.8; $('end').style.display = endOn ? 'block' : 'none';
+  const endOn = t >= 12.72; $('end').style.display = endOn ? 'block' : 'none';
   if (endOn) {
     const k0 = E.snapSettle(clamp((t - 13.0) / 0.4));
     $('icon').innerHTML = `<svg viewBox="0 0 64 64" width="300" height="300"><path fill="#ff795f" d="M15 13h19L23 34l11 17H15L5 34z"/><path fill="#ff795f" d="M39 13h19L47 34l11 17H39L29 34z"/></svg>`;
     $('icon').style.transform = `scale(${lerp(1.6, 1, k0) * (1 + 0.012 * Math.sin(t * 2.4))})`;
     const sub = (id, t0, d) => { const k = clamp((t - t0) / 0.45); $(id).style.opacity = clamp((t - t0) / 0.06); $(id).style.transform = `${id === 'cta' ? 'translateX(-50%) ' : ''}translateY(${(1 - E.softLand(k)) * d}px)`; };
     sub('word', 13.15, 50); sub('tag', 13.4, 40); sub('cta', 13.65, 30); sub('sig', 13.9, 20);
-    const open = E.softLand(clamp((t - 12.8) / 0.45)); $('end').style.clipPath = open < 1 ? `circle(${lerp(40, 1500, open)}px at 540px 960px)` : 'none';
+    const open = E.softLand(clamp((t - 12.72) / 0.45)); $('end').style.clipPath = open < 1 ? `circle(${lerp(40, 1500, open)}px at 540px 960px)` : 'none';
     const lift = t >= 14.75 ? E.cameraIO(clamp((t - 14.75) / (16 - 1 / 30 - 14.75))) : 0;  // sheet fully gone on the last frame = frame 0; peak ~80 px/frame
-    $('end').style.transformOrigin = '540px 960px'; $('end').style.transform = `translateY(${-lift * 2000}px) scale(${1 + 0.06 * E.cameraIO(clamp((t - 12.8) / 2.0))})`;
+    $('end').style.transformOrigin = '540px 960px'; $('end').style.transform = `translateY(${-lift * 2000}px) scale(${1 + 0.06 * E.cameraIO(clamp((t - 12.72) / 2.03))})`;
   }
   karaoke(t, cur[1] === 'c5', cur[1], cur[0]);
   { const k = E.softLand(clamp((t - 10.67) / 0.35)), bw = $('bigWord'); bw.style.opacity = clamp((t - 10.67) / 0.08); bw.style.transform = `translateY(${(1 - k) * 60}px) scale(${lerp(1.08, 1, k)})`; }
