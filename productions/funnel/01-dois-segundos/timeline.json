@@ -517,7 +517,7 @@
   "ending": "resolve",
   "resolve_at": 22.4667,
   "resolve_db": -3,
-  "fade_out": 2.6,
+  "fade_out": 0.6,
   "tail": 1.0,
   "gain_db": -9,
   "swing": 0.54

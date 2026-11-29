@@ -1,0 +1,349 @@
+{
+ "file": "final.mp4",
+ "gates": {
+  "G1_format": {
+   "pass": true,
+   "w": 1080,
+   "h": 1920,
+   "fps": 30.0,
+   "duration": 25.5,
+   "expected": 25.5
+  },
+  "G2_integrity": {
+   "pass": true,
+   "unplanned_black": [],
+   "unplanned_freeze": []
+  },
+  "G3_loudness": {
+   "pass": true,
+   "integrated_lufs": -14.2,
+   "true_peak_dbtp": -1.8,
+   "lra": 4.9,
+   "tail_rms_db": -38.7
+  },
+  "G5_motion": {
+   "pass": true,
+   "mechanical_ratio": 0.0,
+   "unplanned_stills_over_1s": [],
+   "shape_histogram": {
+    "ease-in (back-loaded)": 4,
+    "ease-in-out": 11,
+    "ease-out (front-loaded)": 10
+   }
+  },
+  "G4_sync": {
+   "pass": true,
+   "tolerance_ms": 34.3,
+   "hits": [
+    {
+     "t": 2.4333,
+     "kind": "contact",
+     "visual_t": 2.433,
+     "audio_onset_t": 2.45,
+     "visual_off_ms": 0.0,
+     "audio_off_ms": 16.4
+    },
+    {
+     "t": 2.6667,
+     "kind": "appear",
+     "visual_t": 2.667,
+     "audio_onset_t": 2.676,
+     "visual_off_ms": -0.0,
+     "audio_off_ms": 9.4
+    },
+    {
+     "t": 18.4,
+     "kind": "contact",
+     "visual_t": 18.4,
+     "audio_onset_t": 18.413,
+     "visual_off_ms": 0.0,
+     "audio_off_ms": 13.4
+    }
+   ]
+  },
+  "G6_ending": {
+   "pass": true,
+   "last_frame_luma": 57.5,
+   "end_still_s": 0.0
+  },
+  "G8_soft_ending": {
+   "pass": true,
+   "tail_motion": 0.682,
+   "last_100ms_db": -60.5,
+   "audio_decays": true
+  }
+ },
+ "metrics": {
+  "cuts": [
+   2.667,
+   3.133,
+   3.9,
+   4.5,
+   5.133,
+   5.767,
+   5.967,
+   9.133,
+   9.367,
+   12.033,
+   12.2,
+   18.4
+  ],
+  "energy_mean": 6.191,
+  "moving_ratio": 0.956,
+  "camera_pan_p90": 0.847,
+  "palette": [
+   {
+    "hex": "#2e292b",
+    "share": 0.306
+   },
+   {
+    "hex": "#121112",
+    "share": 0.285
+   },
+   {
+    "hex": "#d7d3cd",
+    "share": 0.127
+   },
+   {
+    "hex": "#f3f2ee",
+    "share": 0.108
+   },
+   {
+    "hex": "#6c5e42",
+    "share": 0.102
+   },
+   {
+    "hex": "#b09c75",
+    "share": 0.072
+   }
+  ]
+ },
+ "events": [
+  {
+   "t0": 0.033,
+   "t1": 1.7,
+   "frames": 50,
+   "attack_ratio": 0.63,
+   "speed_cv": 0.54,
+   "shape": "ease-in-out",
+   "peak_energy": 14.03
+  },
+  {
+   "t0": 2.2,
+   "t1": 2.333,
+   "frames": 4,
+   "attack_ratio": 0.67,
+   "speed_cv": 0.22,
+   "shape": "ease-in-out",
+   "peak_energy": 3.4
+  },
+  {
+   "t0": 2.4,
+   "t1": 2.633,
+   "frames": 7,
+   "attack_ratio": 0.17,
+   "speed_cv": 0.47,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 30.09
+  },
+  {
+   "t0": 2.733,
+   "t1": 3.1,
+   "frames": 11,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.51,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 19.68
+  },
+  {
+   "t0": 3.2,
+   "t1": 3.467,
+   "frames": 8,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.5,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 7.26
+  },
+  {
+   "t0": 3.967,
+   "t1": 4.133,
+   "frames": 5,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.38,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 5.21
+  },
+  {
+   "t0": 4.567,
+   "t1": 4.7,
+   "frames": 4,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.33,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 4.99
+  },
+  {
+   "t0": 5.2,
+   "t1": 5.367,
+   "frames": 5,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.36,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 5.09
+  },
+  {
+   "t0": 5.567,
+   "t1": 5.733,
+   "frames": 5,
+   "attack_ratio": 1.0,
+   "speed_cv": 0.54,
+   "shape": "ease-in (back-loaded)",
+   "peak_energy": 18.94
+  },
+  {
+   "t0": 8.3,
+   "t1": 8.867,
+   "frames": 17,
+   "attack_ratio": 0.62,
+   "speed_cv": 0.38,
+   "shape": "ease-in-out",
+   "peak_energy": 7.98
+  },
+  {
+   "t0": 8.967,
+   "t1": 9.1,
+   "frames": 4,
+   "attack_ratio": 1.0,
+   "speed_cv": 0.63,
+   "shape": "ease-in (back-loaded)",
+   "peak_energy": 22.25
+  },
+  {
+   "t0": 9.2,
+   "t1": 9.333,
+   "frames": 4,
+   "attack_ratio": 0.67,
+   "speed_cv": 0.04,
+   "shape": "ease-in-out",
+   "peak_energy": 52.81
+  },
+  {
+   "t0": 9.433,
+   "t1": 9.6,
+   "frames": 5,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.61,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 24.9
+  },
+  {
+   "t0": 9.7,
+   "t1": 9.833,
+   "frames": 4,
+   "attack_ratio": 0.67,
+   "speed_cv": 0.07,
+   "shape": "ease-in-out",
+   "peak_energy": 2.37
+  },
+  {
+   "t0": 9.867,
+   "t1": 10.667,
+   "frames": 24,
+   "attack_ratio": 0.57,
+   "speed_cv": 0.28,
+   "shape": "ease-in-out",
+   "peak_energy": 5.21
+  },
+  {
+   "t0": 10.733,
+   "t1": 10.933,
+   "frames": 6,
+   "attack_ratio": 0.2,
+   "speed_cv": 0.36,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 6.46
+  },
+  {
+   "t0": 11.267,
+   "t1": 12.0,
+   "frames": 22,
+   "attack_ratio": 1.0,
+   "speed_cv": 1.18,
+   "shape": "ease-in (back-loaded)",
+   "peak_energy": 26.11
+  },
+  {
+   "t0": 12.267,
+   "t1": 12.467,
+   "frames": 6,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.57,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 25.03
+  },
+  {
+   "t0": 12.933,
+   "t1": 13.5,
+   "frames": 17,
+   "attack_ratio": 0.38,
+   "speed_cv": 0.37,
+   "shape": "ease-in-out",
+   "peak_energy": 5.76
+  },
+  {
+   "t0": 15.4,
+   "t1": 15.633,
+   "frames": 7,
+   "attack_ratio": 0.0,
+   "speed_cv": 0.37,
+   "shape": "ease-out (front-loaded)",
+   "peak_energy": 5.0
+  },
+  {
+   "t0": 15.733,
+   "t1": 17.533,
+   "frames": 54,
+   "attack_ratio": 0.53,
+   "speed_cv": 0.65,
+   "shape": "ease-in-out",
+   "peak_energy": 20.23
+  },
+  {
+   "t0": 17.833,
+   "t1": 18.367,
+   "frames": 16,
+   "attack_ratio": 1.0,
+   "speed_cv": 0.6,
+   "shape": "ease-in (back-loaded)",
+   "peak_energy": 18.22
+  },
+  {
+   "t0": 18.467,
+   "t1": 19.0,
+   "frames": 16,
+   "attack_ratio": 0.6,
+   "speed_cv": 0.29,
+   "shape": "ease-in-out",
+   "peak_energy": 5.37
+  },
+  {
+   "t0": 21.1,
+   "t1": 21.5,
+   "frames": 12,
+   "attack_ratio": 0.55,
+   "speed_cv": 0.68,
+   "shape": "ease-in-out",
+   "peak_energy": 26.75
+  },
+  {
+   "t0": 21.933,
+   "t1": 24.667,
+   "frames": 82,
+   "attack_ratio": 0.48,
+   "speed_cv": 0.6,
+   "shape": "ease-in-out",
+   "peak_energy": 13.12
+  }
+ ],
+ "verdict": "PASS"
+}
