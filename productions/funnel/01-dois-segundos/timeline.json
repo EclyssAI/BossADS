@@ -15,7 +15,7 @@
  "vo": {
   "file": "_vo/take2.mp3",
   "t": 0.0,
-  "duck_db": 14,
+  "duck_db": 16,
   "mix_db": -1,
   "carve_db": 8
  },
@@ -346,7 +346,7 @@
    "id": "S4_fita_de_tempo",
    "t0": 5.55,
    "t1": 9.0,
-   "camera": "a foto volta ao cartão; recua e inclina para baixo até a fita; dolly lateral seguindo o trecho que muda de lugar"
+   "camera": "a foto volta ao cartão; recua e inclina para baixo até a fita (fita ~96 % da largura, 1.10 -> 1.17); playhead atravessa o contexto chapado; miniaturas do pico acendem em 'contexto' e 'depois'"
   },
   {
    "id": "S5_sete_pecas",
@@ -371,13 +371,13 @@
    "t0": 18.0,
    "t1": 21.16,
    "hit": 18.4,
-   "camera": "virada 3D acelerando até a capa (contato 18.40); orbit leve; seta de tinta em 'link na bio'"
+   "camera": "virada 3D acelerando até a capa (contato 18.40); push até ~85 % da largura (18.4-19.9); recua em 19.9-20.25 para abrir o terço inferior; seta grossa até a borda de cima em 'link na bio'"
   },
   {
    "id": "S9_loop",
    "t0": 21.16,
    "t1": 25.5,
-   "camera": "vira de volta; novo pavio acende em 'sabe'; push contínuo até o enquadramento do quadro 0"
+   "camera": "vira de volta; o feed volta; novo pavio acende em 'sabe' (faíscas maiores); push 0.81 -> 1.6 e o dedo se aproxima até a posição/velocidade do quadro 0"
   }
  ],
  "music": {
@@ -399,13 +399,11 @@
     "name": "drop_burst",
     "layers": [
      "kick",
-     "snare",
      "hat",
      "bass",
-     "pad",
-     "lead"
+     "pad"
     ],
-    "energy": 0.9
+    "energy": 0.88
    },
    {
     "t0": 6.2667,
@@ -452,14 +450,11 @@
     "name": "cta",
     "layers": [
      "kick",
-     "snare",
      "hat",
-     "hat16",
      "bass",
-     "pad",
-     "lead"
+     "pad"
     ],
-    "energy": 0.9
+    "energy": 0.85
    },
    {
     "t0": 21.2667,
@@ -502,6 +497,11 @@
     -14
    ],
    [
+    15.8,
+    16.05,
+    -12
+   ],
+   [
     18.22,
     18.4,
     -10
@@ -509,9 +509,24 @@
   ],
   "duck": [
    [
+    2.72,
+    6.2667,
+    -4
+   ],
+   [
     12.1,
     15.4,
     -8
+   ],
+   [
+    18.45,
+    21.2667,
+    -5
+   ],
+   [
+    21.2667,
+    22.75,
+    -6
    ]
   ],
   "ending": "resolve",
