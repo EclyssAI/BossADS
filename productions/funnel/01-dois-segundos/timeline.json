@@ -334,7 +334,7 @@
    "t0": 2.433,
    "t1": 3.2,
    "hit": 2.667,
-   "camera": "lean-in acelerando para o estouro; a foto atravessa a moldura e cobre 100 %"
+   "camera": "lean-in acelerando; no quadro 2.667 o fogo toma o quadro inteiro de uma vez (oclusão máxima), clarão quente <= 0.3; o gancho é cortado no mesmo quadro; o dedo já saiu em 2.63"
   },
   {
    "id": "S3_punch_ins",
@@ -346,7 +346,7 @@
    "id": "S4_fita_de_tempo",
    "t0": 5.55,
    "t1": 9.0,
-   "camera": "a foto volta ao cartão; recua e inclina para baixo até a fita (fita ~96 % da largura, 1.10 -> 1.17); playhead atravessa o contexto chapado; miniaturas do pico acendem em 'contexto' e 'depois'"
+   "camera": "a foto volta ao cartão; recua e inclina para baixo: cartão (metade de baixo) + fita enchem o quadro (1.15 -> 1.18); legenda na faixa de papel da fita; a fita avança um passo por batida (100 bpm); miniaturas do pico acendem em 'contexto' e 'depois'"
   },
   {
    "id": "S5_sete_pecas",
@@ -391,7 +391,7 @@
      "pluck",
      "sub"
     ],
-    "energy": 0.55
+    "energy": 0.75
    },
    {
     "t0": 2.6667,
@@ -531,7 +531,7 @@
   ],
   "ending": "resolve",
   "resolve_at": 22.4667,
-  "resolve_db": -3,
+  "resolve_db": -8,
   "fade_out": 0.6,
   "tail": 1.0,
   "gain_db": -9,

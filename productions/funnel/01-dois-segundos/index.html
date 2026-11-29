@@ -60,14 +60,17 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#141219
 .fp{position:absolute;width:300px;height:533px;padding:12px;background:#f4f1e8;box-shadow:0 24px 50px rgba(0,0,0,.5);opacity:0}
 .fp img{width:100%;height:100%;object-fit:cover;display:block}
 /* the timeline tape */
-#tape{left:70px;top:1740px;width:940px;height:440px}
+#tape{left:70px;top:1740px;width:940px;height:600px}
+#ktape{position:absolute;left:0;right:0;top:432px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font:900 76px/1.05 Inter;text-transform:uppercase;letter-spacing:-.01em;z-index:7}
+#ktape span{display:inline-block;margin:0 .17em;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;transform-origin:50% 75%}
+#ktape span.on{color:#FFD400}
 #tbg{position:absolute;inset:-14px -20px;background:url(/qualification/_assets/strip_b.png) center/100% 100% no-repeat;transform:rotate(-.8deg)}
 .seg{position:absolute;top:40px;height:360px;border-radius:12px;background:#17161c;box-shadow:0 12px 26px rgba(0,0,0,.45);border-top:6px dotted #3c3a45;border-bottom:6px dotted #3c3a45}
 .seg .th{position:absolute;top:10px;height:250px;border-radius:8px;overflow:hidden;background:#000}
-.seg .th img{position:absolute;left:0;top:0;width:150%;height:100%;object-fit:cover;display:block}
+.seg .th img{position:absolute;left:0;top:0;width:300%;height:100%;object-fit:cover;display:block}
 .seg svg{position:absolute;left:0;top:268px}
 #ph{position:absolute;top:22px;width:10px;height:400px;margin-left:-5px;border-radius:5px;background:#ff795f;box-shadow:0 0 26px rgba(255,121,95,.85);z-index:5}
-#cutL{position:absolute;left:598px;top:-40px;width:10px;height:500px;overflow:hidden;z-index:6}
+#cutL{position:absolute;left:598px;top:-40px;width:10px;height:470px;overflow:hidden;z-index:6}
 #cutL i{position:absolute;left:0;top:0;width:10px;height:500px;background:repeating-linear-gradient(to bottom,#ff795f 0 22px,transparent 22px 36px)}
 #sci{position:absolute;left:561px;top:-96px;width:84px;height:84px;z-index:6}
 /* breakout layer: the fire breaks through the card frame */
@@ -77,7 +80,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#141219
 #arrow{left:560px;top:-160px;width:400px;height:460px;overflow:visible}
 /* viewport layers */
 #fx{position:absolute;left:0;top:0;z-index:30;pointer-events:none}
-#flash{position:absolute;inset:0;background:#fffbea;z-index:32;opacity:0}
+#flash{position:absolute;inset:0;background:#ffb25e;mix-blend-mode:screen;z-index:32;opacity:0}
 #finger{position:absolute;left:0;top:0;width:300px;height:620px;z-index:35;transform-origin:150px 600px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
 #hook{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:40}
 .hl{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-family:Inter;font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.02em}
@@ -97,7 +100,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#141219
   <div class="fp" id="fp3"><img src="/round2/_assets/fw_flash_v.jpg"></div>
   <div class="abs" id="tape"><div id="tbg"></div>
     <div class="seg" id="segA"></div><div class="seg" id="segB"></div>
-    <div id="ph"></div><div id="cutL"><i></i></div>
+    <div id="ph"></div><div id="cutL"><i></i></div><div id="ktape"></div>
     <svg id="sci" viewBox="0 0 84 84"><g fill="none" stroke="#ff795f" stroke-width="7" stroke-linecap="round"><circle cx="22" cy="18" r="11"/><circle cx="62" cy="18" r="11"/><path d="M29 27 L56 78"/><path d="M55 27 L28 78"/></g></svg>
   </div>
   <div class="abs" id="cardWrap"><div id="card">
@@ -160,9 +163,9 @@ const CAMK = [
   [2.43, 1.0, 540, 950, 0, E.cameraIO],
   [BURST, 1.06, 540, 890, 0, E.accelExit],
   [5.55, 1.08, 540, 880, 0, E.cruise],
-  [6.12, 1.1, 540, 1985, 0, E.cameraIO],
-  [8.36, 1.17, 548, 1975, 0, E.cruise],
-  [8.95, 1.17, 575, 1975, 0, E.cameraIO],
+  [6.12, 1.15, 540, 1801, 0, E.cameraIO],
+  [8.36, 1.18, 542, 1806, 0, E.cruise],
+  [8.95, 1.18, 556, 1806, 0, E.cameraIO],
   [9.55, 1.05, 540, 640, 0, E.cameraIO],
   [10.95, 1.12, 560, 615, 0, E.cameraIO],
   [11.8, 1.13, 560, 630, 0, E.cruise],
@@ -180,7 +183,7 @@ const CAMK = [
 const SHOTS = [
   [BURST, 'burst', 1.00, 1500, 190, 1.08, 760, 330],
   [3.2 - 2 / 30, 'burst', 1.00, 1500, 190, 1.32, 640, 470],
-  [3.96 - 2 / 30, 'flash', 1.12, 840, 440, 1.0, 330, 1000],
+  [3.96 - 2 / 30, 'burst', 1.12, 1500, 260, 1.9, 520, 760],
   [4.56 - 2 / 30, 'burst', 1.18, 1010, 590, 1.2, 600, 860],
   [5.18 - 2 / 30, 'burst', 1.00, 1560, 150, 1.5, 580, 520],
 ];
@@ -250,18 +253,14 @@ function hook(t) {
     const w = TL.captions[o.i], nx = TL.captions[o.i + 1], on = tq >= Math.max(1 / FPS, w.s - 1 / FPS), act = on && tq < Math.min(w.e + 0.05, nx.s - 1 / FPS);
     const kk = tq - Math.max(1 / FPS, w.s - 1 / FPS);
     let tr = `scale(${act ? lerp(1.22, 1.12, E.snapSettle(clamp(kk / 0.2))) : on ? lerp(1.12, 1, E.softLand(clamp((tq - w.e - 0.05) / 0.15))) : 1})`, op = on ? 1 : 0;
-    if (t >= BURST) { /* the wave clears the hook in 3 frames: small outward push, opacity first (no high-velocity letters to comb) */
-      const k = t - BURST, sx = o.cx - 515, sy = o.cy - 700, L = Math.hypot(sx, sy) || 1, d = 70 * E.softLand(clamp(k / 0.2));
-      tr = `translate(${sx / L * d}px,${sy / L * d}px) scale(${1 + 0.14 * E.softLand(clamp(k / 0.2))})`;
-      op = 1 - clamp(k / 0.08);
-    }
+    if (t >= BURST) op = 0; /* cut on the burst frame (maximum occlusion): never a doubled image under the blur */
     o.el.className = act && t < BURST ? 'on' : '';
     o.el.style.transform = tr; o.el.style.opacity = op;
   });
 }
 
 /* ---------- karaoke body (viewport 'v') and in-card ('c'); the brand word and the Kit cover lines are not captions ---------- */
-const BLOCKS = [[[7, 8, 9], 'v'], [[10, 11], 'v'], [[12, 13], 'v'], [[14, 15], 'v'], [[16, 17], 'v'], [[18, 19, 20], 'v'], [[21, 22], 'v'], [[23, 24], 'v'],
+const BLOCKS = [[[7, 8, 9], 'v'], [[10, 11], 'v'], [[12, 13], 'v'], [[14, 15], 'v'], [[16, 17], 't'], [[18, 19, 20], 't'], [[21, 22], 't'], [[23, 24], 't'],
   [[25, 26, 27], 'v'], [[28, 29, 30], 'v'], [[31, 32], 'c'], [[33, 34, 35], 'c'], [[36, 37], 'c'], [[38, 39, 40], 'c'], [[43, 44], 'c'], [[45, 46, 47], 'c'],
   [[54, 55, 56], 'v'], [[57, 58, 59], 'v']];
 /* hand-offs: the block before the wordmark leaves on the frame the mark starts building; the first body block waits for the burst */
@@ -278,14 +277,17 @@ function blockAt(t) {
 const wordHTML = (ws, t) => ws.map((w, j) => { const nx = ws[j + 1], on = t >= w.s - 1 / FPS, act = on && t < (nx ? Math.min(w.e + 0.05, nx.s - 1 / FPS) : w.e + 0.05), kk = t - (w.s - 1 / FPS);
   return `<span class="${act ? 'on' : ''}" style="transform:scale(${act ? lerp(1.18, 1.12, E.snapSettle(clamp(kk / 0.18))) : 1})">${w.w.replace(/[,:;.]+$/, '')}</span>`; }).join(' ');
 function karaoke(t) {
-  const tq = Math.floor(t * FPS + 1e-4) / FPS, b = blockAt(tq), kv = $('kc'), kcd = $('kcard');
-  kv.innerHTML = ''; kcd.innerHTML = '';
+  const tq = Math.floor(t * FPS + 1e-4) / FPS, b = blockAt(tq), kv = $('kc'), kcd = $('kcard'), ktp = $('ktape');
+  kv.innerHTML = ''; kcd.innerHTML = ''; ktp.innerHTML = '';
   if (!b) return;
   const k0 = tq - b.s0;
   if (b.mode === 'v') {
     kv.innerHTML = wordHTML(b.ws, tq);
     kv.style.top = (b.s0 > 20 ? 1468 : 1380) + 'px';
     kv.style.transform = `translateY(${(1 - E.softLand(clamp(k0 / 0.2))) * 22}px)`;
+  } else if (b.mode === 't') { /* on the strip's own paper band, under the thumbnails */
+    ktp.innerHTML = wordHTML(b.ws, tq);
+    ktp.style.transform = `translateY(${(1 - E.softLand(clamp(k0 / 0.2))) * 16}px)`;
   } else {
     kcd.innerHTML = wordHTML(b.ws, tq);
     kcd.style.transform = `translateY(${(1 - E.softLand(clamp(k0 / 0.2))) * 18}px)`;
@@ -366,18 +368,22 @@ function tape(t) {
   a.style.boxShadow = `0 ${12 + 26 * clamp(-ay / 30)}px ${26 + 30 * clamp(-ay / 30)}px rgba(0,0,0,.5)`;
   /* the flat context: its thumbs crawl (nothing happens) and dim from "e aí, galera" */
   const dim = E.cameraIO(clamp((t - 6.84) / 1.0));
-  [...a.querySelectorAll('img')].forEach((im, i) => { im.style.transform = `translateX(${(-(t - 5.6) * 14 - i * 9).toFixed(1)}px)`;
+  /* the strip advances one notch per beat (100 bpm, offset 0.2667) like a projector */
+  const bb = (t - 6.2667) / 0.6, bn = Math.floor(bb), bstep = bb < 0 ? 0 : bn + E.softLand(clamp((bb - bn) * 0.6 / 0.2)), bp = bb < 0 ? 0 : Math.exp(-(bb - bn) * 0.6 / 0.12);
+  $('tape').style.transform = `scale(${(1 + 0.008 * bp).toFixed(4)})`;
+  [...a.querySelectorAll('img')].forEach((im, i) => { im.style.transform = `translateX(${(-bstep * 34 - i * 18).toFixed(1)}px)`;
     im.style.filter = `brightness(${(0.55 - 0.3 * dim).toFixed(3)}) saturate(${(0.35 - 0.3 * dim).toFixed(3)})`; });
   /* the peak: its thumbs flare on "contexto" (8.02) and "depois" (8.64) */
   const fl = [8.02, 8.64].reduce((acc, tp) => acc + (t >= tp - 1 / FPS ? Math.exp(-(t - tp) / 0.22) * (1 - Math.exp(-(t - tp + 1 / FPS) / 0.03)) : 0), 0);
   [...b.querySelectorAll('.th')].forEach((th, i) => { const im = th.firstChild, f = fl * (i ? 0.8 : 1);
     im.style.filter = `brightness(${(1.05 + 0.9 * f).toFixed(3)}) saturate(${(1.1 + 0.4 * f).toFixed(3)})`;
-    im.style.transform = `scale(${(1.04 + 0.08 * f + 0.02 * Math.sin(t * 2 + i)).toFixed(4)})`;
+    im.style.transform = `scale(${(1.04 + 0.08 * f + 0.03 * bp).toFixed(4)})`;
     th.style.boxShadow = f > 0.02 ? `0 0 ${(40 * f).toFixed(1)}px rgba(255,190,90,${(0.9 * f).toFixed(3)})` : 'none'; });
   b.style.transform = `scale(${(1 + 0.05 * fl).toFixed(4)})`;
   wave('waveA', 30, 560, t, false); wave('waveB', 14, 292, t, true, fl);
-  /* playhead: crawls through the flat context (6.3-8.3), then snaps to the start when the peak goes first */
-  const ph = $('ph'), phx = t < 8.36 ? lerp(40, 560, E.cruise(clamp((t - 6.3) / 2.06))) : lerp(560, 40, E.snapSettle(clamp((t - 8.36) / 0.3)));
+  /* playhead: steps one thumbnail per beat through the flat context, then snaps to the start when the peak goes first */
+  const pstep = bb < 0 ? 0 : Math.min(4, bn + E.softLand(clamp((bb - bn) * 0.6 / 0.18))), ph = $('ph');
+  const phx = t < 8.36 ? 40 + 130 * pstep : lerp(40 + 130 * Math.min(4, pstep), 40, E.snapSettle(clamp((t - 8.36) / 0.3)));
   ph.style.left = phx + 'px'; ph.style.opacity = clamp((t - 6.2) / 0.15);
   /* ink scissors line cuts the flat context on "Nada" */
   const ck = E.softLand(clamp((t - 6.0) / 0.13)), cg = 1 - clamp((t - 6.5) / 0.3);
@@ -409,13 +415,12 @@ function breakout(t) {
   other.style.display = 'none';
   const drift = 1 + 0.03 * clamp(k / 2.5);
   comp(img, s[3], s[4], s[5] * drift, s[6], s[7]);
-  const bright = (s[1] === 'flash' ? 0.8 : 1) + (t - BURST < 1 ? 0.9 * Math.exp(-(t - BURST) / 0.22) : 0) + (s[1] === 'flash' ? 0.12 : 0.35) * Math.exp(-k / 0.12);
-  img.style.filter = `brightness(${bright.toFixed(3)}) saturate(1.15) contrast(1.05)`;
+  /* the fire keeps its own colours: a small warm lift on the burst and on each punch, never a white wash */
+  const bright = 1 + (t - BURST < 1 ? 0.22 * Math.exp(-(t - BURST) / 0.2) : 0) + 0.15 * Math.exp(-k / 0.12);
+  img.style.filter = `brightness(${bright.toFixed(3)}) saturate(1.25) contrast(1.06)`;
   /* clip: a starburst from the fuse's end that tears past the frame, then (5.55) it closes back into the card window */
-  if (t < BURST + 0.6) {
-    const r = lerp(560, 3400, E.softLand(clamp((t - BURST) / 0.46)));
-    bk.style.clipPath = starPoly(CXW + FX1 - BKX, CYW + 32 + cardDY(t) - BKY, r, t - BURST);
-  } else if (t < 5.55) bk.style.clipPath = 'none';
+  /* the fire takes the whole frame on the burst frame itself (one hard frame at maximum occlusion) */
+  if (t < 5.55) bk.style.clipPath = 'none';
   else {
     const q = E.accelExit(clamp((t - 5.55) / 0.31));
     const L = WINX - BKX, T = WINY - BKY, R = BKW - (WINX + 784 - BKX), B = BKH - (WINY + 1274 - BKY);
@@ -449,17 +454,12 @@ function particles(t) {
     g.addColorStop(0, 'rgba(255,255,236,1)'); g.addColorStop(0.3, 'rgba(255,196,90,.85)'); g.addColorStop(1, 'rgba(255,90,30,0)');
     fx.fillStyle = g; fx.beginPath(); fx.arc(px, py, R, 0, 7); fx.fill();
   }
-  /* the fuse dies in a puff of smoke (2.2) */
-  if (t >= 2.2 && t < BURST) { /* gone on the burst frame: never a grey disc over the full-bleed fire */
-    for (let i = 0; i < 9; i++) { const k = (t - 2.2 - i * 0.03) / 0.9; if (k < 0 || k > 1) continue;
-      const [px, py] = proj(CXW + FX1 - 10 + (hsh(i, 7) - 0.5) * 60 * k, CYW + 30 - 140 * E.softLand(k) - 30 * hsh(i, 8));
-      fx.fillStyle = `rgba(190,186,196,${(0.42 * (1 - k)).toFixed(3)})`; fx.beginPath(); fx.arc(px, py, (14 + 60 * E.softLand(k) * (0.7 + 0.6 * hsh(i, 6))) * z, 0, 7); fx.fill(); }
-  }
+  /* (v3) no smoke puff: the ember simply dies at 2.2; the burst answers from the same point */
   /* the burst: shock ring + 240 sparks from the fuse's end */
   if (t >= BURST && t < BURST + 1.9) {
     const age0 = t - BURST, [bx, by] = proj(CXW + FX1, CYW + 32 + cardDY(BURST));
     const rk = E.softLand(clamp(age0 / 0.55));
-    fx.strokeStyle = `rgba(255,250,225,${(0.75 * (1 - rk)).toFixed(3)})`; fx.lineWidth = 46 * (1 - rk) + 2; fx.beginPath(); fx.arc(bx, by, 80 + 1700 * rk, 0, 7); fx.stroke();
+    fx.strokeStyle = `rgba(255,200,120,${(0.5 * (1 - rk)).toFixed(3)})`; fx.lineWidth = 46 * (1 - rk) + 2; fx.beginPath(); fx.arc(bx, by, 80 + 1700 * rk, 0, 7); fx.stroke();
     for (let i = 0; i < 240; i++) {
       const age = age0 - 0.05 * hsh(i, 1), life = 0.7 + 1.0 * hsh(i, 2); if (age < 0 || age > life) continue;
       const a = Math.PI * 2 * hsh(i, 4), sp = 600 + 2600 * Math.pow(hsh(i, 5), 2), D = (g) => 0.33 * (1 - Math.exp(-g / 0.33));
@@ -517,7 +517,7 @@ function cover(t) {
 
 /* ---------- card photo 3.2-21.3: fire peaks centred on the fire, a new framing every <= 4 s (swaps at max occlusion / fast moves) ---------- */
 /* [t, element, focus x, focus y (source px), scale, target x, target y (window px), brightness] */
-const CSH = [[3.2, 'imB', 1006, 591, 1.5, 392, 1040, 1.0], [9.3, 'imB2', 1500, 190, 1.15, 430, 330, 1.0], [12.15, 'imB2', 1500, 190, 2.4, 392, 640, 1.0], [15.37, 'imB', 1006, 591, 1.25, 400, 700, 1.0]];
+const CSH = [[3.2, 'imB', 1006, 591, 1.5, 392, 1040, 1.0], [9.3, 'imB2', 1500, 190, 1.15, 430, 330, 1.0], [12.15, 'imB2', 1500, 190, 2.4, 392, 640, 1.0], [15.37, 'imB', 1006, 591, 2.2, 392, 760, 1.0]];
 function compW(el, fx0, fy0, s, lx, ly) {
   const c = Math.max(784 / 1920, 1274 / 1080) * s, w = 1920 * c, h = 1080 * c;
   const x = clamp(lx - fx0 * c, 784 - w, 0), y = clamp(ly - fy0 * c, 1274 - h, 0);
@@ -573,19 +573,19 @@ function render(t) {
   /* the finger (viewport): rises, winds up, flicks (contact 2.40), follows, recoils from the burst; re-enters in the tail */
   let fyv, fxv, frot = -12;
   if (t < 3.2) {
-    fyv = track(t, [[0, 1700], [2.25, 1480, E.linear], [2.34, 1530, E.calmLand], [CI, 1330, E.hardExit], [2.5, 1300, E.softLand], [2.72, 2500, E.accelExit]]);
-    fxv = track(t, [[0, 720], [2.25, 690, E.linear], [CI, 668, E.hardExit], [2.5, 664, E.softLand], [2.72, 820, E.accelExit]]);
-    frot = track(t, [[0, -12], [2.25, -10, E.linear], [2.34, -14, E.calmLand], [CI, -4, E.hardExit], [2.5, -6], [2.72, -24, E.accelExit]]);
+    fyv = track(t, [[0, 1700], [2.25, 1480, E.linear], [2.34, 1530, E.calmLand], [CI, 1330, E.hardExit], [2.47, 1305, E.softLand], [2.63, 2650, E.accelExit]]);
+    fxv = track(t, [[0, 720], [2.25, 690, E.linear], [CI, 668, E.hardExit], [2.47, 665, E.softLand], [2.63, 840, E.accelExit]]);
+    frot = track(t, [[0, -12], [2.25, -10, E.linear], [2.34, -14, E.calmLand], [CI, -4, E.hardExit], [2.47, -6], [2.63, -26, E.accelExit]]);
   } else if (t >= TAILF) { /* the thumb approaches and arrives at frame 0's position with frame 0's velocity (seamless loop) */
     const u = E.calmLand(clamp((t - TAILF) / (DUR - TAILF))), r = DUR - t;
     fyv = 1700 + (220 / 2.25) * r + 426 * (1 - u); fxv = 720 + (30 / 2.25) * r + 23 * (1 - u); frot = -12 - (2 / 2.25) * r - 6 * (1 - u); }
   else fyv = 2500;
   const fg = $('finger');
-  fg.style.display = (t < 2.75 || t >= TAILF) ? 'block' : 'none';
+  fg.style.display = (t < 2.64 || t >= TAILF) ? 'block' : 'none';
   const sq = t >= CI && t < CI + 2 / FPS ? 0.9 : 1;
   fg.style.transform = `translate(${(fxv - 150).toFixed(1)}px,${(fyv - 20).toFixed(1)}px) rotate(${frot.toFixed(2)}deg) scale(1,${sq})`;
   /* flash */
-  $('flash').style.opacity = t >= BURST ? (0.72 * Math.exp(-(t - BURST) / 0.11)).toFixed(3) : 0;
+  $('flash').style.opacity = t >= BURST ? (0.3 * Math.exp(-(t - BURST) / 0.1)).toFixed(3) : 0;
   particles(t); hook(t); karaoke(t);
   $('grain').style.transform = `translate(${(Math.floor(t * 24) % 7) * -3}px,${(Math.floor(t * 24) % 5) * -3}px) scale(2.03)`;
 }
