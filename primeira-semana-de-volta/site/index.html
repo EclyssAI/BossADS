@@ -7,7 +7,8 @@
 <meta name="robots" content="{{ROBOTS}}">
 <title>Primeira Semana de Volta — kit digital para organizar a volta ao trabalho</title>
 <meta name="description" content="Kit digital com quatro fichas para combinar quem cuida, quem busca e o que fazer se o plano mudar na primeira semana de volta ao trabalho. R$ 29,90, pagamento único.">
-<meta name="theme-color" content="#1c3329">
+<meta name="theme-color" content="#f7f7f3">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="img/ficha1-capa-celular.webp">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -24,11 +25,11 @@
 <!-- 1. O que é e para quem serve -->
 <section class="hero" id="A_ABERTURA" aria-labelledby="titulo">
   <div class="hero-text">
-    <p class="eyebrow"><i></i> Kit digital · pagamento único</p>
+    <p class="kicker">Para quem volta ao trabalho nas próximas semanas</p>
     <h1 id="titulo">Organize a primeira semana de volta ao trabalho.</h1>
     <p class="lead">Um kit digital com quatro fichas para combinar quem cuida, quem busca e o que fazer se o plano mudar.</p>
     <div class="ctas">
-      <a class="btn btn-sun" id="start" href="#B_Q1">Montar meu mini plano grátis <b aria-hidden="true">→</b></a>
+      <a class="btn btn-sun" id="start" href="#B_Q1">Montar meu mini plano grátis</a>
       <a class="btn btn-line" href="#E_OFERTA" data-direct>Ver o kit e o preço</a>
     </div>
     <p class="note">Sem cadastro. Duas perguntas opcionais.</p>
@@ -36,7 +37,7 @@
   <figure class="kit-stack" aria-label="O kit real: capa, uma ficha ampliada e a ficha aberta no celular">
     <img class="stack-cover" src="img/capa.webp" width="720" height="1280" alt="Capa do kit Primeira Semana de Volta, com uma grade de segunda a sexta e duas lacunas marcadas.">
     <div class="stack-sheet">
-      <span class="sheet-label">Ficha 1 · recorte · exemplo fictício</span>
+      <span class="sheet-label">Ficha 1, recorte do exemplo fictício</span>
       <img src="img/trecho-1.webp" width="1095" height="505" alt="Grade da semana preenchida com dados fictícios: busca sem responsável na segunda e na quarta, faltando 10 minutos.">
     </div>
     <div class="phone" aria-hidden="true">
@@ -55,28 +56,28 @@
 <section class="chapter scene" id="cena" aria-labelledby="cena-t">
   <div class="shell split">
     <div class="reading">
-      <p class="eyebrow"><i></i> Capítulo 2 · uma cena fictícia</p>
-      <h2 id="cena-t">Quem busca na segunda?</h2>
+            <h2 id="cena-t">Quem busca na segunda?</h2>
       <p>O expediente termina às 17h. A creche fecha às 17h30. O ônibus, no horário de pico, leva quarenta minutos.</p>
       <p>A conta dá 17h40. São dez minutos que não aparecem em lugar nenhum enquanto o plano está só na cabeça, e que aparecem de uma vez na segunda-feira.</p>
       <p>Não é falta de cuidado de ninguém. São dois horários que ainda não foram colocados lado a lado.</p>
     </div>
     <figure class="photo">
-      <img src="img/volta.webp" width="1122" height="1402" loading="lazy" alt="Cadeira de madeira com uma bolsa de lona pendurada e um par de tênis pequenos no chão, à luz da manhã.">
+      <img src="img/volta.webp" width="900" height="1125" loading="lazy" alt="Cadeira de madeira com uma bolsa de lona pendurada e um par de tênis pequenos no chão, à luz da manhã.">
       <figcaption>Segunda-feira, antes de sair de casa.</figcaption>
     </figure>
   </div>
   <div class="shell">
     <figure class="timeline" aria-labelledby="tl-cap">
-      <figcaption id="tl-cap" class="eyebrow">Segunda-feira, das 16h30 às 18h · exemplo fictício</figcaption>
+      <figcaption id="tl-cap" class="tl-cap">Segunda-feira, das 16h30 às 18h. Exemplo fictício.</figcaption>
       <div class="tl-track" role="img" aria-label="Linha do tempo: saída do trabalho às 17h00, a creche fecha às 17h30, chegada prevista às 17h40. Lacuna de 10 minutos.">
-        <div class="tl-ride"></div>
-        <div class="tl-gap"><span>10 min</span></div>
-        <span class="tl-mark m1"><b>17h00</b>saída</span>
-        <span class="tl-mark m2"><b>17h30</b>creche fecha</span>
-        <span class="tl-mark m3"><b>17h40</b>chegada</span>
+        <span class="tick t0">16h30</span><span class="tick t1">18h</span>
+        <div class="tl-ride"><span>40 min</span></div>
+        <div class="tl-gap"><span>10 min sem ninguém confirmado</span></div>
+        <span class="tl-mark m1"><b>17h00</b> saída do trabalho</span>
+        <span class="tl-mark m2"><b>17h30</b> a creche fecha</span>
+        <span class="tl-mark m3"><b>17h40</b> chegada</span>
       </div>
-      <p class="tl-legend"><span class="key ride"></span> trajeto de ônibus <span class="key gap"></span> lacuna: ninguém confirmado para a busca</p>
+      <p class="tl-legend">Faixa azul: trajeto de ônibus. Marca-texto: o intervalo em que ninguém está confirmado para buscar.</p>
     </figure>
   </div>
 </section>
@@ -84,8 +85,7 @@
 <!-- 3. Perguntas opcionais -->
 <section class="chapter quiz" id="perguntas" aria-labelledby="perguntas-t">
   <div class="shell narrow">
-    <p class="eyebrow"><i></i> Capítulo 3 · duas perguntas, se quiser</p>
-    <h2 id="perguntas-t">O que ainda falta combinar?</h2>
+        <h2 id="perguntas-t">O que ainda falta combinar?</h2>
     <p class="lead-sm">Responda, pule ou volte quando quiser. Cada resposta muda a cena, o primeiro passo e a ficha que aparece primeiro. As respostas ficam só nesta página e somem quando você fecha.</p>
   </div>
   <div class="shell narrow flow">
@@ -109,7 +109,7 @@
       <blockquote id="story"></blockquote>
       <div id="actions" class="actions"></div>
       <div class="paper">
-        <p class="eyebrow">Amostra da ficha · use agora</p>
+        <p class="paper-kicker">Amostra da ficha para usar agora</p>
         <h4 id="sampleTitle"></h4>
         <p class="tag">Exemplo fictício</p>
         <p id="sampleExample"></p>
@@ -118,7 +118,7 @@
         <span role="status" id="status"></span>
       </div>
       <div class="row">
-        <a href="#antes-depois" class="btn" id="full">Continuar <b aria-hidden="true">↓</b></a>
+        <a href="#antes-depois" class="btn" id="full">Continuar</a>
         <button class="edit" type="button">Editar respostas</button>
         <button class="back" type="button">← Voltar</button>
       </div>
@@ -129,17 +129,16 @@
 <!-- 4. Antes e depois -->
 <section class="chapter change" id="antes-depois" aria-labelledby="ad-t">
   <div class="shell">
-    <p class="eyebrow"><i></i> Capítulo 4</p>
-    <h2 id="ad-t">O que muda quando você escreve o plano?</h2>
+        <h2 id="ad-t">O que muda quando você escreve o plano?</h2>
     <p class="lead-sm">A mesma segunda-feira do exemplo, antes e depois de passar pelas fichas.</p>
     <div class="ba">
       <article class="ba-card before" aria-labelledby="ba1">
-        <p class="ba-tag" id="ba1">Antes · na cabeça</p>
+        <p class="ba-tag" id="ba1">Antes, só na cabeça</p>
         <p class="ba-q">Segunda, 17h30:<br><em>alguém busca?</em></p>
       </article>
       <span class="ba-arrow" aria-hidden="true">→</span>
       <article class="ba-card after" aria-labelledby="ba2">
-        <p class="ba-tag" id="ba2">Depois · no papel</p>
+        <p class="ba-tag" id="ba2">Depois, escrito na ficha</p>
         <dl>
           <dt>Quem pode buscar</dt><dd>Cuidadora B, se confirmar busca avulsa</dd>
           <dt>Até quando confirmar</dt><dd>Quinta antes do Dia 1</dd>
@@ -159,42 +158,41 @@
 <!-- 5. O kit por dentro -->
 <section class="chapter inside" id="kit" aria-labelledby="kit-t">
   <div class="shell">
-    <p class="eyebrow"><i></i> Capítulo 5</p>
-    <h2 id="kit-t">Abra o kit por dentro.</h2>
+        <h2 id="kit-t">Abra o kit por dentro.</h2>
     <p class="lead-sm">Quatro fichas, cada uma com instruções, campos e o que você consegue fazer ao terminar. As imagens são do kit real, com o exemplo fictício preenchido.</p>
     <div id="items" class="sheets">
       <details data-n="1" open>
-        <summary><span>01</span> A semana na grade</summary>
+        <summary><span>Ficha 1</span> A semana na grade</summary>
         <div class="sheet-body">
           <div class="mini-phone"><img src="img/ficha1-celular.webp" width="720" height="1280" loading="lazy" alt="Ficha 1 no celular: segunda-feira preenchida, com busca marcada como LACUNA e diferença de menos 10 minutos."></div>
           <div>
             <p>Os cinco dias com horário de trabalho, quem leva, quem cuida, quem busca, tempo de trajeto e a conta de horário. Onde falta alguém, você escreve LACUNA.</p>
-            <figure class="crop"><figcaption>Recorte da Ficha 1 · exemplo fictício</figcaption><img src="img/trecho-1.webp" width="1095" height="505" loading="lazy" alt="Grade fictícia com lacunas na segunda e na quarta, vizinha a confirmar na terça e quinta e tia confirmada na sexta."></figure>
+            <figure class="crop"><figcaption>Recorte da Ficha 1, exemplo fictício</figcaption><img src="img/trecho-1.webp" width="1095" height="505" loading="lazy" alt="Grade fictícia com lacunas na segunda e na quarta, vizinha a confirmar na terça e quinta e tia confirmada na sexta."></figure>
           </div>
         </div>
       </details>
       <details data-n="2">
-        <summary><span>02</span> Comparar opções de cuidado</summary>
+        <summary><span>Ficha 2</span> Comparar opções de cuidado</summary>
         <div class="sheet-body">
           <div class="mini-phone"><img src="img/ficha2-celular.webp" width="720" height="1280" loading="lazy" alt="Ficha 2 no celular: opção A, creche, custo informado pela secretaria e disponibilidade confirmada."></div>
           <div>
             <p>Até três opções lado a lado: custo que alguém informou, horários, trajeto e o que está confirmado de verdade. A ficha não escolhe por você; ela separa fato de suposição.</p>
-            <figure class="crop"><figcaption>Recorte da Ficha 2 · exemplo fictício</figcaption><img src="img/trecho-2.webp" width="1095" height="73" loading="lazy" alt="Disponibilidade da creche: sim. Cuidadora: não confirmada. Vizinha: parcial."></figure>
+            <figure class="crop"><figcaption>Recorte da Ficha 2, exemplo fictício</figcaption><img src="img/trecho-2.webp" width="1095" height="73" loading="lazy" alt="Disponibilidade da creche: sim. Cuidadora: não confirmada. Vizinha: parcial."></figure>
           </div>
         </div>
       </details>
       <details data-n="3">
-        <summary><span>03</span> Plano B</summary>
+        <summary><span>Ficha 3</span> Plano B</summary>
         <div class="sheet-body">
           <div class="mini-phone"><img src="img/ficha3-celular.webp" width="720" height="1280" loading="lazy" alt="Ficha 3 no celular: seção quando não há alternativa confirmada, com prazo para perguntar e decisão escrita."></div>
           <div>
             <p>Para cada falha provável: quem avisar primeiro, até que horas e com qual mensagem. Tem uma parte só para quando ainda não existe alternativa confirmada.</p>
-            <figure class="crop"><figcaption>Recorte da Ficha 3 · exemplo fictício</figcaption><img src="img/trecho-3.webp" width="1095" height="280" loading="lazy" alt="Sem alternativa para segunda e quarta às 17h30, perguntar até quinta e avisar a gestora na sexta."></figure>
+            <figure class="crop"><figcaption>Recorte da Ficha 3, exemplo fictício</figcaption><img src="img/trecho-3.webp" width="1095" height="280" loading="lazy" alt="Sem alternativa para segunda e quarta às 17h30, perguntar até quinta e avisar a gestora na sexta."></figure>
           </div>
         </div>
       </details>
       <details data-n="4">
-        <summary><span>04</span> Mensagens prontas</summary>
+        <summary><span>Ficha 4</span> Mensagens prontas</summary>
         <div class="sheet-body">
           <div class="mini-phone"><img src="img/ficha4-celular.webp" width="720" height="1280" loading="lazy" alt="Ficha 4 no celular: mensagem para a rede de apoio com dia, horário e prazo de resposta."></div>
           <div>
@@ -229,16 +227,14 @@
 <!-- 6. Compra e FAQ -->
 <section class="chapter offer" id="E_OFERTA" aria-labelledby="oferta-t" tabindex="-1">
   <div class="shell">
-    <p class="eyebrow"><i></i> Capítulo 6 · o kit completo</p>
-    <h2 id="oferta-t">Primeira Semana de Volta</h2>
+        <h2 id="oferta-t">Primeira Semana de Volta</h2>
     <button class="edit" type="button" hidden>Editar respostas</button>
     <div class="buy">
       <div class="buy-main">
         <div class="buy-head">
           <img src="img/capa.webp" width="720" height="1280" loading="lazy" alt="Capa do kit.">
           <div>
-            <p class="eyebrow">Kit digital</p>
-            <h3>Seu kit da primeira semana</h3>
+                        <h3>Seu kit da primeira semana</h3>
             <p>Quatro fichas para combinar quem cuida, quem busca e o que fazer se o plano mudar.</p>
           </div>
         </div>
@@ -265,7 +261,7 @@
         <p class="limits">O kit organiza a logística. Ele não encontra vaga, não indica cuidadora, não reduz custos e não substitui orientação médica, jurídica ou trabalhista.</p>
       </div>
       <aside class="buy-card" aria-labelledby="preco-t">
-        <p class="eyebrow" id="preco-t">Preço de lançamento</p>
+        <p class="price-label" id="preco-t">Preço de lançamento</p>
         <p class="price">R$ 29,90</p>
         <p class="price-sub">À vista, pagamento único, sem assinatura.</p>
         <button id="buy" class="btn btn-buy" type="button" disabled>Quero o kit por R$ 29,90</button>

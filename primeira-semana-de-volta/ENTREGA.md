@@ -1,4 +1,4 @@
-# Primeira Semana de Volta — entrega e status (7/12/2026)
+# Primeira Semana de Volta — entrega e status (7/12/2026, segunda revisão)
 
 Este arquivo é público, porque o repositório é público. Kit pago, handoff completo, dados do vendedor e configuração da Cakto ficam em `_privado/`, que o `.gitignore` exclui do git.
 
@@ -16,14 +16,23 @@ Este arquivo é público, porque o repositório é público. Kit pago, handoff c
 | Handoff da oferta | `_privado/OFFER_HANDOFF.md` | **não** (tem o conteúdo pago completo) |
 
 ## Link para aprovação
-- **https://primeira-semana-de-volta-hazel.vercel.app** (projeto `primeira-semana-de-volta`, time Awua, Pro Trial)
-- Todos os deploys do projeto exigem login na Vercel com uma conta do time (`ssoProtection: all`). Sem login, a resposta é 302 para a Vercel.
+- **https://primeira-semana-de-volta-j09ghd8wj-awua-d51709b5.vercel.app**: versão atual, deploy de pré-visualização no projeto `primeira-semana-de-volta`, time Awua (Pro Trial).
+- `primeira-semana-de-volta-hazel.vercel.app` ainda serve a primeira versão desta sessão. Ela não foi promovida para a nova.
+- Todos os deploys do projeto exigem login na Vercel com uma conta do time (`ssoProtection: all`). Sem login, a resposta é 302.
 - `noindex`, `robots.txt` bloqueando tudo e compra desligada. CPF e endereço aparecem como “[pendente]”.
 - O site antigo, `primeira-semana-de-volta.vercel.app`, fica em outro escopo da Vercel (`eclyssai-glitchs-projects`), que este acesso não alcança. Ele não foi alterado.
 
+## Direção visual (skill `frontend-design`, escolhida com `find-skills`)
+- Ideia: uma agenda de papel preenchida com caneta azul, com marca-texto onde falta alguém.
+- Cores: papel `#F7F7F3`, caneta `#1D2F6F`, texto secundário `#4A5375`, pauta `#CBD5E8`, marca-texto `#FFE14D`. O verde do kit (`#1C3329`) aparece só no card de compra e nos objetos do kit.
+- Tipografia: Bricolage Grotesque (OFL, 75 KB, hospedada no próprio site, licença em `site/fonts/`) nos títulos e horários. Fonte do sistema no texto corrido.
+- Movimento: o momento principal é a linha do tempo da segunda, em que o trajeto se desenha e o marca-texto passa sobre os 10 minutos. Também há uma entrada curta das imagens, os recortes que se assentam na abertura e a transição ao trocar de resposta. Nada disso roda com movimento reduzido.
+- Saíram creme com terracota, rótulos em caixa alta, “→” nos botões e metas com “·”.
+- Peso da primeira carga no celular: cerca de 293 KB.
+
 ## Testes (`tests/e2e.js`, Chromium, build local idêntico ao deploy): 56 de 56 passaram
 - As 20 combinações (4 prazos × 5 prioridades): cena, duas ações, ficha grátis, ordem do kit e URL sem respostas.
-- Rotas contrastantes com captura: T7+QUEM (ficha de 2 dias), TND+pular (lista de pendências), T30+CUSTO (Ficha 2 primeiro), pular+pular (passo neutro).
+- Rotas contrastantes com captura: T7+QUEM (ficha de 2 dias), TND+pular (lista de pendências), T30+IMPREV (Plano B primeiro), pular+pular (passo neutro).
 - Voltar, Editar respostas e troca de resposta, incluindo a restauração da ordem do kit.
 - “Ver o kit e o preço” leva ao card de compra sem passar pelas perguntas.
 - Preço e CTA coerentes. Sem preço riscado, parcelamento ou cronômetro. Nenhum campo de pagamento na landing.

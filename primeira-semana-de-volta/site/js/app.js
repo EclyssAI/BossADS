@@ -39,7 +39,7 @@
   }
   function result() {
     const r = plano(prazo, prioridade);
-    el('story').textContent = 'Cena fictícia · ' + COPY.scenes[r.scene];
+    el('story').textContent = 'Cena fictícia: ' + COPY.scenes[r.scene];
     const actions = el('actions'); actions.replaceChildren();
     const lines = r.neutral
       ? ['Escolha um dia da sua primeira semana e anote quem leva, quem cuida e quem busca. Onde faltar alguém, escreva LACUNA.']

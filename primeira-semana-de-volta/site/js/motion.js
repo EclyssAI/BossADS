@@ -3,7 +3,7 @@
 (() => {
   if (!('IntersectionObserver' in window) || !window.matchMedia) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const els = document.querySelectorAll('.chapter h2, .reveal, .timeline, .ba-card, .sheets details, .reads article, .buy-card, .photo');
+  const els = document.querySelectorAll('.timeline, .photo, .ba-card, .sheets details');
   document.documentElement.classList.add('js-motion');
   const io = new IntersectionObserver(entries => {
     for (const e of entries) {
