@@ -1,0 +1,3 @@
+# Arquivos pagos e dados pessoais: nunca versionar (repositório público).
+_privado/
+*.env
